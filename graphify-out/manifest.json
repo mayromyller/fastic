@@ -1,0 +1,237 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1784504060.0701652,
+    "ast_hash": "dc580fca35a0e98ed20777ede5e545a1",
+    "semantic_hash": "dc580fca35a0e98ed20777ede5e545a1"
+  },
+  ".vscode/settings.json": {
+    "mtime": 1785102985.5291102,
+    "ast_hash": "4d2768bc5002c7c92a03bddde3412a53",
+    "semantic_hash": "4d2768bc5002c7c92a03bddde3412a53"
+  },
+  "App.tsx": {
+    "mtime": 1785103035.1555119,
+    "ast_hash": "579ed3a242ad8ceab550919e786040ba",
+    "semantic_hash": "579ed3a242ad8ceab550919e786040ba"
+  },
+  "app.json": {
+    "mtime": 1785077043.596032,
+    "ast_hash": "e527f06c7aaec7b1e880246dd2c30198",
+    "semantic_hash": "e527f06c7aaec7b1e880246dd2c30198"
+  },
+  "app/_layout.tsx": {
+    "mtime": 1785103371.774844,
+    "ast_hash": "6346dbbf923938d4966410ec801ff29f",
+    "semantic_hash": "6346dbbf923938d4966410ec801ff29f"
+  },
+  "app/historico.tsx": {
+    "mtime": 1784510451.7341866,
+    "ast_hash": "b07b37fe07faaa3f2b1297562305eae4",
+    "semantic_hash": "b07b37fe07faaa3f2b1297562305eae4"
+  },
+  "app/index.tsx": {
+    "mtime": 1784507234.4246438,
+    "ast_hash": "22e6412448bc377180ffc4f627b67658",
+    "semantic_hash": "22e6412448bc377180ffc4f627b67658"
+  },
+  "app/jejum-ativo.tsx": {
+    "mtime": 1784509183.5053942,
+    "ast_hash": "aa0b01c93eb52855cbd6556880714815",
+    "semantic_hash": "aa0b01c93eb52855cbd6556880714815"
+  },
+  "babel.config.js": {
+    "mtime": 1784504171.0088742,
+    "ast_hash": "05b06ed3f7c1992f5c319b5f61f67c54",
+    "semantic_hash": "05b06ed3f7c1992f5c319b5f61f67c54"
+  },
+  "eas.json": {
+    "mtime": 1784516701.167445,
+    "ast_hash": "062d1fbdc74b7dac2842c92fd62e6682",
+    "semantic_hash": "062d1fbdc74b7dac2842c92fd62e6682"
+  },
+  "index.ts": {
+    "mtime": 1784504013.9728088,
+    "ast_hash": "33caa6d28d87fc7e637c033d0d7124b1",
+    "semantic_hash": "33caa6d28d87fc7e637c033d0d7124b1"
+  },
+  "package.json": {
+    "mtime": 1785076828.3627684,
+    "ast_hash": "082ede204c9d08755da90feae6061f56",
+    "semantic_hash": "082ede204c9d08755da90feae6061f56"
+  },
+  "src/components/IconCircle.tsx": {
+    "mtime": 1784507103.0631862,
+    "ast_hash": "71664b25183df2691516409eba595639",
+    "semantic_hash": "71664b25183df2691516409eba595639"
+  },
+  "src/components/PrimaryButton.tsx": {
+    "mtime": 1784512348.6231241,
+    "ast_hash": "fcc39b11c8551aa0b4a41a7c4a334246",
+    "semantic_hash": "fcc39b11c8551aa0b4a41a7c4a334246"
+  },
+  "src/components/iconColors.ts": {
+    "mtime": 1784508033.8865485,
+    "ast_hash": "439ef1010a5ed6bc15c5507164b03121",
+    "semantic_hash": "439ef1010a5ed6bc15c5507164b03121"
+  },
+  "src/features/active-fast/ActiveFastScreen.tsx": {
+    "mtime": 1784513089.2410743,
+    "ast_hash": "38ccd3bc06b5a548f8c8518b7d97e1f7",
+    "semantic_hash": "38ccd3bc06b5a548f8c8518b7d97e1f7"
+  },
+  "src/features/active-fast/FastingRing.tsx": {
+    "mtime": 1784509447.6585453,
+    "ast_hash": "4b09a84929d1ec554f8de3e47b3a8e30",
+    "semantic_hash": "4b09a84929d1ec554f8de3e47b3a8e30"
+  },
+  "src/features/active-fast/useActiveFast.ts": {
+    "mtime": 1784516344.2584665,
+    "ast_hash": "59a0090756a915aabe2c8fefc7edc104",
+    "semantic_hash": "59a0090756a915aabe2c8fefc7edc104"
+  },
+  "src/features/history/HistoryEntryCard.tsx": {
+    "mtime": 1784511204.3402076,
+    "ast_hash": "0336d32a6b0e366bb0b068c290965f03",
+    "semantic_hash": "0336d32a6b0e366bb0b068c290965f03"
+  },
+  "src/features/history/HistoryScreen.tsx": {
+    "mtime": 1784513112.597687,
+    "ast_hash": "78609aef92e205d80e68f3c7934bfc1b",
+    "semantic_hash": "78609aef92e205d80e68f3c7934bfc1b"
+  },
+  "src/features/history/MonthPillSelector.tsx": {
+    "mtime": 1784510419.4538896,
+    "ast_hash": "b7e2c2625798b38db9579cd3a498e4e3",
+    "semantic_hash": "b7e2c2625798b38db9579cd3a498e4e3"
+  },
+  "src/features/history/StatCard.tsx": {
+    "mtime": 1784510472.178762,
+    "ast_hash": "e1e02d03cc7ae1c1d3168bf05bb682a2",
+    "semantic_hash": "e1e02d03cc7ae1c1d3168bf05bb682a2"
+  },
+  "src/features/history/YearPicker.tsx": {
+    "mtime": 1784511837.705457,
+    "ast_hash": "8ca915146c3d1534f286a7124a53cb06",
+    "semantic_hash": "8ca915146c3d1534f286a7124a53cb06"
+  },
+  "src/features/history/useFastingHistory.ts": {
+    "mtime": 1784510413.2100303,
+    "ast_hash": "c497b1722412c2d9d0dee2d02dc81a22",
+    "semantic_hash": "c497b1722412c2d9d0dee2d02dc81a22"
+  },
+  "src/features/protocol-selection/CustomProtocolSheet.tsx": {
+    "mtime": 1784509035.3875833,
+    "ast_hash": "72480104a4bebf451fa6a1afd6196ab8",
+    "semantic_hash": "72480104a4bebf451fa6a1afd6196ab8"
+  },
+  "src/features/protocol-selection/ProtocolCard.tsx": {
+    "mtime": 1784513071.7311416,
+    "ast_hash": "598cb417805af7cd131f4bccbc458879",
+    "semantic_hash": "598cb417805af7cd131f4bccbc458879"
+  },
+  "src/features/protocol-selection/ProtocolSelectionScreen.tsx": {
+    "mtime": 1785103087.0429933,
+    "ast_hash": "f7c202b6bb70394c25499d1658572a75",
+    "semantic_hash": "f7c202b6bb70394c25499d1658572a75"
+  },
+  "src/features/protocol-selection/protocolIcons.ts": {
+    "mtime": 1784507216.115526,
+    "ast_hash": "9ad2f0d6135f57629f5ac2f4d61fd4c1",
+    "semantic_hash": "9ad2f0d6135f57629f5ac2f4d61fd4c1"
+  },
+  "src/features/protocol-selection/useProtocolSelection.ts": {
+    "mtime": 1784507217.8224435,
+    "ast_hash": "09594d9ea18d62c36cec62e66a16a522",
+    "semantic_hash": "09594d9ea18d62c36cec62e66a16a522"
+  },
+  "src/services/notificationService.ts": {
+    "mtime": 1785076866.7189355,
+    "ast_hash": "5c30c93904692d635131e9c9261f7bd9",
+    "semantic_hash": "5c30c93904692d635131e9c9261f7bd9"
+  },
+  "src/store/queries.ts": {
+    "mtime": 1784506724.7969065,
+    "ast_hash": "8fe394853eaa13e292f87a4c56763c2a",
+    "semantic_hash": "8fe394853eaa13e292f87a4c56763c2a"
+  },
+  "src/store/schema.ts": {
+    "mtime": 1784506716.4674969,
+    "ast_hash": "8337ed174eea74f3e3ce0034d9fe79d1",
+    "semantic_hash": "8337ed174eea74f3e3ce0034d9fe79d1"
+  },
+  "src/store/seed.ts": {
+    "mtime": 1784506753.5209072,
+    "ast_hash": "184c64586b07213c44e494dae9151888",
+    "semantic_hash": "184c64586b07213c44e494dae9151888"
+  },
+  "src/store/store.ts": {
+    "mtime": 1784511950.589124,
+    "ast_hash": "7a5ef103d78dd227770a60985182fc99",
+    "semantic_hash": "7a5ef103d78dd227770a60985182fc99"
+  },
+  "src/store/streak.ts": {
+    "mtime": 1784506725.6228483,
+    "ast_hash": "61e1e3783ebe63cf8581177fdd357344",
+    "semantic_hash": "61e1e3783ebe63cf8581177fdd357344"
+  },
+  "src/theme/components.ts": {
+    "mtime": 1784504661.8789136,
+    "ast_hash": "940110fef950ac1c479e37ff046f0228",
+    "semantic_hash": "940110fef950ac1c479e37ff046f0228"
+  },
+  "src/theme/fonts.ts": {
+    "mtime": 1784504649.0596504,
+    "ast_hash": "fc83a38d0191ceca4d276eb23ef61a49",
+    "semantic_hash": "fc83a38d0191ceca4d276eb23ef61a49"
+  },
+  "src/theme/theme.ts": {
+    "mtime": 1784504660.7049806,
+    "ast_hash": "efc3f72d8afcc7fb1bb419267822fadb",
+    "semantic_hash": "efc3f72d8afcc7fb1bb419267822fadb"
+  },
+  "tsconfig.json": {
+    "mtime": 1784504013.954809,
+    "ast_hash": "a5df9ddad82c56de332cbb7d00dd294b",
+    "semantic_hash": "a5df9ddad82c56de332cbb7d00dd294b"
+  },
+  "AGENTS.md": {
+    "mtime": 1784504060.068532,
+    "ast_hash": "963888ec05f17b13375386f058dd621e",
+    "semantic_hash": "963888ec05f17b13375386f058dd621e"
+  },
+  "CLAUDE.md": {
+    "mtime": 1784504060.0701652,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": "5c27369b226fcf2be8a6cfe52224e767"
+  },
+  "assets/android-icon-background.png": {
+    "mtime": 1784504013.9594536,
+    "ast_hash": "2d65569cc0e2afdcea0af9f9902d4173",
+    "semantic_hash": "2d65569cc0e2afdcea0af9f9902d4173"
+  },
+  "assets/android-icon-foreground.png": {
+    "mtime": 1784504013.961533,
+    "ast_hash": "72e71a9c846c6aa4ae32476641a00e18",
+    "semantic_hash": "72e71a9c846c6aa4ae32476641a00e18"
+  },
+  "assets/android-icon-monochrome.png": {
+    "mtime": 1784504013.961809,
+    "ast_hash": "1e097dab989759fc0b69440092ca22cd",
+    "semantic_hash": "1e097dab989759fc0b69440092ca22cd"
+  },
+  "assets/favicon.png": {
+    "mtime": 1784504013.9643111,
+    "ast_hash": "d9f444efbdfbe7931aa93beada07318a",
+    "semantic_hash": "d9f444efbdfbe7931aa93beada07318a"
+  },
+  "assets/icon.png": {
+    "mtime": 1784504013.9724865,
+    "ast_hash": "cb975bba2216ce10a60e6c0ffe9941a2",
+    "semantic_hash": "cb975bba2216ce10a60e6c0ffe9941a2"
+  },
+  "assets/splash-icon.png": {
+    "mtime": 1784504013.9728088,
+    "ast_hash": "97dae5a0e62ad8551d8a31897b425e63",
+    "semantic_hash": "97dae5a0e62ad8551d8a31897b425e63"
+  }
+}

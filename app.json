@@ -1,25 +1,45 @@
 {
   "expo": {
-    "name": "app-jejum",
-    "slug": "app-jejum",
+    "name": "fastic",
+    "slug": "fastic",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "fastic",
+    "platforms": [
+      "android"
+    ],
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F111A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "edgeToEdgeEnabled": true,
+      "package": "com.mmdev11.fastic"
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 35
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "14aeb913-f6f1-4119-ac85-d8fb94c9a1da"
+      }
+    },
+    "owner": "mmdev11"
   }
 }
