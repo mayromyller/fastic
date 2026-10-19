@@ -16,6 +16,8 @@ export function useActiveFast(protocolId: string) {
   const [status, setStatus] = useState<FastStatus>('preparing');
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [endedAt, setEndedAt] = useState<number | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
   const lastNotificationUpdateRef = useRef<number>(0);
@@ -37,6 +39,7 @@ export function useActiveFast(protocolId: string) {
 
       startTimeRef.current = session.startedAt;
       setSessionId(activeId);
+      setStartedAt(session.startedAt);
 
       if (elapsed >= session.targetDurationMs) {
         store.setRow('sessions', activeId, {
@@ -46,6 +49,7 @@ export function useActiveFast(protocolId: string) {
           status: 'completed',
         });
         setStatus('completed');
+        setEndedAt(now);
         setElapsedMs(session.targetDurationMs);
         cancelFastingNotification();
       } else {
@@ -84,6 +88,8 @@ export function useActiveFast(protocolId: string) {
 
     store.setRow('sessions', id, session as any);
     setSessionId(id);
+    setStartedAt(now);
+    setEndedAt(null);
     setStatus('active');
     setElapsedMs(0);
 
@@ -119,6 +125,8 @@ export function useActiveFast(protocolId: string) {
         actualDurationMs: now - existingSession.startedAt,
         status: 'completed',
       });
+      setElapsedMs(now - existingSession.startedAt);
+      setEndedAt(now);
     }
 
     setStatus('completed');
@@ -140,6 +148,8 @@ export function useActiveFast(protocolId: string) {
     elapsedMs,
     remainingMs,
     targetMs,
+    startedAt,
+    endedAt,
     startFast,
     stopFast,
   };

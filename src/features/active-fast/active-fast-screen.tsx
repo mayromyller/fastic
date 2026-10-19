@@ -1,43 +1,43 @@
-import { Box, Text } from '../../theme/components';
-import { FastingRing } from './fasting-dial';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { useActiveFast } from './use-active-fast';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Play, Square, History } from 'lucide-react-native';
-import { Pressable, Alert, BackHandler } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { BackHandler, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useEffect, useState, useCallback } from 'react';
-import { useNavigation } from 'expo-router';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { History } from 'lucide-react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { Box, Text } from '../../theme/components';
+import type { ColorKey } from '../../theme/theme';
+import { duration } from '../../theme/motion';
+import { Button } from '../../components/button';
+import { ConfirmDialog } from '../../components/confirm-dialog';
+import { Digits } from '../../components/digits';
+import { Dock } from '../../components/dock';
+import { TopBar } from '../../components/top-bar';
+import { formatDayTime, formatDurationShort, pad } from '../../utils/format';
+import { FastingDial } from './fasting-dial';
+import { KeyValueRow } from './key-value-row';
+import { useActiveFast } from './use-active-fast';
 
-function formatTimeParts(ms: number) {
-  const totalSeconds = Math.floor(ms / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return {
-    h: String(hours).padStart(2, '0'),
-    m: String(minutes).padStart(2, '0'),
-    s: String(seconds).padStart(2, '0'),
-  };
+const HOUR_MS = 3_600_000;
+
+function splitClock(ms: number): [string, string] {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  return [
+    `${pad(totalSeconds / 3600)}:${pad((totalSeconds / 60) % 60)}`,
+    `:${pad(totalSeconds % 60)}`,
+  ];
 }
 
-function TimeDisplay({ h, m, s }: { h: string; m: string; s: string }) {
-  return (
-    <Box flexDirection="row" alignItems="baseline">
-      <Text variant="heroNumber">{`${h}:${m}`}</Text>
-      <Text variant="heroNumber" style={{ fontSize: 32, marginLeft: 2 }}>{`:${s}`}</Text>
-    </Box>
-  );
-}
+const stateLabel = { preparing: 'Próximo jejum', active: 'Em andamento', completed: 'Encerrado' };
+const stateColor: Record<string, ColorKey> = { preparing: 'inkMuted', active: 'orangeInk', completed: 'window' };
 
 export function ActiveFastScreen() {
   const { protocolId } = useLocalSearchParams<{ protocolId: string }>();
   const router = useRouter();
-  const { protocol, status, progress, remainingMs, startFast, stopFast } = useActiveFast(protocolId);
-  const [ended, setEnded] = useState(false);
   const navigation = useNavigation();
+  const { protocol, status, progress, elapsedMs, remainingMs, targetMs, startedAt, endedAt, startFast, stopFast } =
+    useActiveFast(protocolId);
   const [isScreenFocused, setIsScreenFocused] = useState(true);
+  const [exitDialogVisible, setExitDialogVisible] = useState(false);
 
   useEffect(() => {
     const unsub = navigation.addListener('focus', () => setIsScreenFocused(true));
@@ -45,76 +45,101 @@ export function ActiveFastScreen() {
     return () => { unsub(); unsubBlur(); };
   }, [navigation]);
 
-  const handleStop = useCallback(() => {
-    stopFast();
-    setEnded(true);
-  }, [stopFast]);
+  const goBack = useCallback(() => {
+    if (status === 'active') {
+      setExitDialogVisible(true);
+    } else if (router.canGoBack()) {
+      router.back();
+    }
+  }, [status, router]);
 
-  // Back handler: quando jejum ativo e tela focada, pergunta se quer sair do app
+  // Voltar do Android com jejum ativo e tela focada: pergunta se quer sair do app
   useEffect(() => {
     if (status !== 'active' || !isScreenFocused) return;
 
-    const onBackPress = () => {
-      Alert.alert(
-        'Sair da aplicação',
-        'Deseja sair da aplicação?',
-        [
-          { text: 'Não', style: 'cancel' },
-          { text: 'Sim', onPress: () => BackHandler.exitApp() },
-        ]
-      );
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setExitDialogVisible(true);
       return true;
-    };
-
-    const sub = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    });
     return () => sub.remove();
   }, [status, isScreenFocused]);
 
-  const isPreparing = status === 'preparing';
-  const isCompleted = status === 'completed' || ended;
-  const timeParts = isPreparing
-    ? { h: String((protocol?.fastHours as number) || 16).padStart(2, '0'), m: '00', s: '00' }
-    : formatTimeParts(remainingMs);
-  const ringLabel = isPreparing ? 'PRÓXIMO JEJUM' : isCompleted ? 'ENCERRADO' : 'EM ANDAMENTO';
+  const targetHours = targetMs / HOUR_MS;
+  const now = Date.now();
+  const [hm, seconds] =
+    status === 'preparing'
+      ? [`${pad(targetHours)}:00`, ':00']
+      : splitClock(status === 'active' ? remainingMs : elapsedMs);
+
+  const sub =
+    status === 'preparing' ? `meta de ${targetHours} h` : status === 'active' ? `restantes de ${targetHours} h` : 'de jejum';
+
+  const message =
+    status === 'preparing'
+      ? 'Beba água antes de começar. Durante o jejum, água, chá e café sem açúcar estão liberados.'
+      : status === 'active'
+        ? `Faltam ${formatDurationShort(remainingMs)} para a meta. Beba água ao longo do jejum.`
+        : elapsedMs >= targetMs
+          ? `Parabéns: você completou ${targetHours} h de jejum. Sua janela de alimentação está aberta.`
+          : `Parabéns: você ficou ${formatDurationShort(elapsedMs)} em jejum, ${Math.floor(progress * 100)}% da meta.`;
+
+  const start = startedAt ?? now;
+  const firstKey = status === 'preparing' ? 'Se começar agora' : 'Começou';
+  const secondKey = status === 'completed' ? 'Encerrou' : 'Meta';
+  const secondValue = status === 'completed' ? (endedAt ?? now) : start + targetMs;
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Box flex={1} bg="mainBackground" paddingHorizontal="xl" justifyContent="center" alignItems="center">
-        <Box position="absolute" top={60} right={24}>
-          <PrimaryButton icon={History} onPress={() => router.push('/historico')} variant="compact" />
-        </Box>
+    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+      <Box flex={1} backgroundColor="ground">
+        <TopBar
+          title={(protocol?.label as string) || ''}
+          onBack={goBack}
+          action={{ icon: History, label: 'Histórico', onPress: () => router.push('/historico') }}
+        />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Animated.View key={status} entering={FadeIn.duration(duration.slow)}>
+            <FastingDial progress={progress} targetHours={targetHours} state={status}>
+              <Text variant="label" color={stateColor[status]}>{stateLabel[status]}</Text>
+              <Box flexDirection="row" alignItems="baseline" marginTop="s2" marginBottom="s1">
+                <Digits value={hm} variant="timer" />
+                <Digits value={seconds} variant="timerSeconds" color="inkMuted" />
+              </Box>
+              <Text variant="caption">{sub}</Text>
+            </FastingDial>
+          </Animated.View>
 
-        <Animated.View
-          key={status}
-          entering={FadeIn.duration(500)}
-          exiting={FadeOut.duration(300)}
-        >
-          <FastingRing
-            progress={progress}
-            label={ringLabel}
-            timeDisplay={<TimeDisplay h={timeParts.h} m={timeParts.m} s={timeParts.s} />}
-            isActive={status === 'active'}
-          />
-        </Animated.View>
+          <Box paddingHorizontal="s5" paddingTop="s4" paddingBottom="s4">
+            <Text variant="bodyLg">{message}</Text>
+            <Box marginTop="s6">
+              <KeyValueRow
+                items={[
+                  { label: firstKey, value: formatDayTime(start, now) },
+                  { label: secondKey, value: formatDayTime(secondValue, now) },
+                ]}
+              />
+            </Box>
+          </Box>
+        </ScrollView>
 
-        <Text variant="body" textAlign="center" marginTop="xxl" maxWidth="85%">
-          {isCompleted
-            ? 'Jejum encerrado. Bom trabalho!'
-            : 'Prepare-se para o seu período de jejum. Mantenha-se hidratado.'}
-        </Text>
-
-        <Box marginTop="xxl" width="100%">
-          {isPreparing && (
-            <PrimaryButton label="Começar Jejum" icon={Play} onPress={startFast} />
-          )}
-          {status === 'active' && (
-            <PrimaryButton label="Encerrar Jejum" icon={Square} onPress={handleStop} variant="danger" />
-          )}
-          {isCompleted && (
-            <PrimaryButton label="Encerrado" icon={Square} onPress={() => {}} variant="danger" disabled />
-          )}
-        </Box>
+        <Dock>
+          {status === 'preparing' && <Button label="Começar jejum" onPress={startFast} block />}
+          {status === 'active' && <Button label="Encerrar jejum" variant="danger" onPress={stopFast} block />}
+          {status === 'completed' && <Button label="Encerrado" disabled block />}
+        </Dock>
       </Box>
+
+      <ConfirmDialog
+        visible={exitDialogVisible}
+        title="Sair da aplicação"
+        message="Deseja sair da aplicação? O jejum continua contando."
+        cancelLabel="Não"
+        confirmLabel="Sim"
+        onCancel={() => setExitDialogVisible(false)}
+        onConfirm={() => {
+          setExitDialogVisible(false);
+          BackHandler.exitApp();
+        }}
+      />
     </SafeAreaView>
   );
 }
