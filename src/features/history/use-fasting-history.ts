@@ -34,6 +34,8 @@ export function useFastingHistory() {
     const grouped: Record<string, (SessionRow & { id: string })[]> = {};
 
     Object.entries(sessions).forEach(([id, s]: [string, any]) => {
+      // Sessão em andamento ainda não é histórico: não cria mês no seletor.
+      if (s.status === 'active') return;
       const d = new Date(s.startedAt);
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       if (!grouped[key]) grouped[key] = [];

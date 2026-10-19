@@ -1,152 +1,125 @@
-import { useState, useMemo, useEffect } from 'react';
-import { Pressable } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box, Text } from '../../theme/components';
-import { StatCard } from './StatCard';
-import { MonthPillSelector } from './MonthPillSelector';
-import { HistoryEntryCard } from './session-list-item';
-import { YearPicker } from './YearPicker';
-import { useFastingHistory } from './use-fasting-history';
-import { ArrowLeft, Calendar, Flame } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import { Box, Text } from '../../theme/components';
+import { TopBar } from '../../components/top-bar';
+import { formatDayLabel, formatDuration, formatGoalStatus, MONTHS_LONG } from '../../utils/format';
+import { HistorySummary } from './history-summary';
+import { MonthSheet } from './month-sheet';
+import { PeriodSelector } from './period-selector';
+import { SessionListItem } from './session-list-item';
+import { useFastingHistory } from './use-fasting-history';
+import { YearSheet } from './year-sheet';
 
-function formatDayLabel(dateStr: string): string {
-  const date = new Date(dateStr);
-  const today = new Date();
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
+const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-  if (date.toDateString() === today.toDateString()) return 'Hoje';
-  if (date.toDateString() === yesterday.toDateString()) return 'Ontem';
-
-  const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-  return `${date.getDate()} de ${months[date.getMonth()]}`;
-}
-
-function formatDuration(ms: number): string {
-  const totalMinutes = Math.floor(ms / 60000);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  return `${hours}h ${String(minutes).padStart(2, '0')}m`;
+// Mês atual se o ano tiver sessões nele; senão, o mais recente do ano.
+function pickMonth(monthsOfYear: string[], year: string): string {
+  const current = monthKeyOf(new Date());
+  if (current.startsWith(year) && monthsOfYear.includes(current)) return current;
+  return monthsOfYear[0] ?? (current.startsWith(year) ? current : `${year}-01`);
 }
 
 export function HistoryScreen() {
   const router = useRouter();
   const { totalFasts, currentStreak, sessionsByMonth, protocols } = useFastingHistory();
 
-  const [selectedYear, setSelectedYear] = useState(() => {
-    const now = new Date();
-    return String(now.getFullYear());
-  });
-
-  const sortedMonths = useMemo(() =>
-    Object.keys(sessionsByMonth)
-      .filter((key) => key.startsWith(selectedYear))
-      .sort((a, b) => b.localeCompare(a)),
-    [sessionsByMonth, selectedYear]
-  );
-
-  const [selectedMonth, setSelectedMonth] = useState(sortedMonths[0] || '');
-
-  useEffect(() => {
-    if (sortedMonths.length > 0 && !sortedMonths.includes(selectedMonth)) {
-      setSelectedMonth(sortedMonths[0]);
-    }
-  }, [sortedMonths, selectedMonth]);
-
-  const monthSessions = sessionsByMonth[selectedMonth] || [];
+  const [selectedYear, setSelectedYear] = useState(() => String(new Date().getFullYear()));
+  const [monthSheetVisible, setMonthSheetVisible] = useState(false);
+  const [yearSheetVisible, setYearSheetVisible] = useState(false);
 
   const availableYears = useMemo(() => {
-    const years = new Set<string>();
-    Object.keys(sessionsByMonth).forEach((key) => {
-      years.add(key.split('-')[0]);
-    });
+    const years = new Set(Object.keys(sessionsByMonth).map((key) => key.split('-')[0]));
     return Array.from(years).sort((a, b) => b.localeCompare(a));
   }, [sessionsByMonth]);
 
+  const monthsOfYear = useMemo(
+    () => Object.keys(sessionsByMonth).filter((key) => key.startsWith(selectedYear)).sort((a, b) => b.localeCompare(a)),
+    [sessionsByMonth, selectedYear]
+  );
+
+  const [selectedMonth, setSelectedMonth] = useState(() => pickMonth(monthsOfYear, selectedYear));
+
+  useEffect(() => {
+    if (!monthsOfYear.includes(selectedMonth)) {
+      setSelectedMonth(pickMonth(monthsOfYear, selectedYear));
+    }
+  }, [monthsOfYear, selectedMonth, selectedYear]);
+
+  const monthSessions = useMemo(
+    () => [...(sessionsByMonth[selectedMonth] || [])].sort((a, b) => b.startedAt - a.startedAt),
+    [sessionsByMonth, selectedMonth]
+  );
+
+  const monthName = MONTHS_LONG[parseInt(selectedMonth.split('-')[1], 10) - 1];
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Box flex={1} bg="mainBackground" paddingHorizontal="xl">
-        <Box flexDirection="row" alignItems="center" gap="m" marginTop="xl" marginBottom="m">
-          <Pressable onPress={() => router.back()}>
-            <Box
-              width={40}
-              height={40}
-              borderRadius="pill"
-              backgroundColor="backgroundElevated"
-              justifyContent="center"
-              alignItems="center"
-            >
-              <ArrowLeft size={20} color="#E2E2E9" />
-            </Box>
-          </Pressable>
-          <Text variant="screenTitle" style={{ fontSize: 28 }}>Histórico de Jejum</Text>
-        </Box>
-
-        <Box flexDirection="row" gap="m" marginBottom="xl">
-          <StatCard
-            icon={Calendar}
-            iconColor="#C0C1FF"
-            iconBg="iconBgIndigo"
-            label="Total de Jejuns"
-            value={String(totalFasts)}
-          />
-          <StatCard
-            icon={Flame}
-            iconColor="#FD761A"
-            iconBg="iconBgOrange"
-            label="Sequência Atual"
-            value={String(currentStreak)}
-            suffix="dias"
-          />
-        </Box>
-
-        <Box flexDirection="row" justifyContent="space-between" alignItems="center" marginBottom="m">
-          <Text variant="cardValue" color="textPrimary">Neste Mês</Text>
-          <YearPicker
-            selectedYear={selectedYear}
-            availableYears={availableYears}
-            onSelect={setSelectedYear}
-          />
-        </Box>
-
-        <Box marginBottom="l">
-          <MonthPillSelector
-            selectedMonth={selectedMonth}
-            onSelect={setSelectedMonth}
-            availableMonths={sortedMonths}
-          />
-        </Box>
-
-        <Animated.FlatList
+    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+      <Box flex={1} backgroundColor="ground">
+        <TopBar title="Histórico" onBack={() => router.back()} />
+        <FlatList
           data={monthSessions}
-          keyExtractor={(item: any) => item.id}
-          itemLayoutAnimation={FadeIn.duration(300)}
-          renderItem={({ item }: any) => {
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 20, paddingBottom: 32 }}
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <>
+              <HistorySummary totalFasts={totalFasts} currentStreak={currentStreak} />
+              <PeriodSelector
+                monthName={monthName}
+                year={selectedYear}
+                onOpenMonth={() => setMonthSheetVisible(true)}
+                onOpenYear={() => setYearSheetVisible(true)}
+              />
+            </>
+          }
+          renderItem={({ item }) => {
             const protocol = protocols[item.protocolId] as any;
-            const pct = Math.round((item.actualDurationMs / item.targetDurationMs) * 100);
+            const actualMs = item.actualDurationMs ?? 0;
+            const isInterrupted = item.status === 'interrupted';
+            const metGoal = actualMs >= item.targetDurationMs;
             return (
-              <Animated.View entering={FadeIn.duration(300)}>
-                <Box marginBottom="m">
-                  <HistoryEntryCard
-                    dayLabel={formatDayLabel(new Date(item.startedAt).toISOString())}
-                    duration={formatDuration(item.actualDurationMs)}
-                    protocolLabel={protocol?.label || '16:8'}
-                    completionPct={pct}
-                    status={item.status}
-                  />
-                </Box>
-              </Animated.View>
+              <SessionListItem
+                dayLabel={formatDayLabel(item.startedAt)}
+                protocolLabel={protocol?.label || '16:8'}
+                duration={formatDuration(actualMs)}
+                ratio={actualMs / item.targetDurationMs}
+                statusText={isInterrupted ? 'Interrompido' : formatGoalStatus(actualMs, item.targetDurationMs)}
+                tone={isInterrupted ? 'interrupted' : metGoal ? 'met' : 'below'}
+              />
             );
           }}
           ListEmptyComponent={
-            <Box alignItems="center" paddingVertical="xxl">
-              <Text variant="body" color="textMuted">Nenhuma sessão neste mês</Text>
+            <Box paddingVertical="s12" gap="s1">
+              <Text variant="bodyStrong">Nenhuma sessão neste mês</Text>
+              <Text variant="caption">Escolha outro mês ou ano acima.</Text>
             </Box>
           }
         />
       </Box>
+
+      <MonthSheet
+        visible={monthSheetVisible}
+        year={selectedYear}
+        months={monthsOfYear}
+        selectedMonth={selectedMonth}
+        onSelect={(key) => {
+          setSelectedMonth(key);
+          setMonthSheetVisible(false);
+        }}
+        onDismiss={() => setMonthSheetVisible(false)}
+      />
+      <YearSheet
+        visible={yearSheetVisible}
+        years={availableYears}
+        selectedYear={selectedYear}
+        onSelect={(year) => {
+          setSelectedYear(year);
+          setYearSheetVisible(false);
+        }}
+        onDismiss={() => setYearSheetVisible(false)}
+      />
     </SafeAreaView>
   );
 }

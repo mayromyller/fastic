@@ -1,63 +1,47 @@
+import { CircleCheck, CircleX } from 'lucide-react-native';
 import { Box, Text } from '../../theme/components';
-import { Check, X } from 'lucide-react-native';
+import { palette, type ColorKey } from '../../theme/theme';
 
-interface HistoryEntryCardProps {
+type SessionTone = 'met' | 'below' | 'interrupted';
+
+interface SessionListItemProps {
   dayLabel: string;
-  duration: string;
   protocolLabel: string;
-  completionPct: number;
-  status: 'completed' | 'interrupted';
+  duration: string;
+  ratio: number;
+  statusText: string;
+  tone: SessionTone;
 }
 
-export function HistoryEntryCard({ dayLabel, duration, protocolLabel, completionPct, status }: HistoryEntryCardProps) {
-  const isCompleted = status === 'completed';
+const toneColor: Record<SessionTone, ColorKey> = { met: 'orangeInk', below: 'inkMuted', interrupted: 'danger' };
+
+// Linha de sessão: lista de leitura no ground, sem card, com divisória.
+export function SessionListItem({ dayLabel, protocolLabel, duration, ratio, statusText, tone }: SessionListItemProps) {
+  const isInterrupted = tone === 'interrupted';
+  const Icon = isInterrupted ? CircleX : CircleCheck;
+  const color = toneColor[tone];
 
   return (
-    <Box
-      flexDirection="row"
-      alignItems="center"
-      backgroundColor="backgroundElevated"
-      borderRadius="m"
-      padding="m"
-      gap="m"
-    >
-      <Box
-        width={44}
-        height={44}
-        borderRadius="pill"
-        backgroundColor={isCompleted ? 'successBg' : 'dangerBg'}
-        justifyContent="center"
-        alignItems="center"
-      >
-        {isCompleted ? (
-          <Check size={22} color="#FFFFFF" />
-        ) : (
-          <X size={22} color="#FFFFFF" />
-        )}
-      </Box>
-
-      <Box flex={1}>
-        <Text variant="body" color="textPrimary">{dayLabel}</Text>
-        <Text variant="body" color="textSecondary" marginTop="xxs">{duration}</Text>
-      </Box>
-
-      <Box alignItems="flex-end">
-        <Box
-          paddingHorizontal="xs"
-          paddingVertical="xxs"
-          borderRadius="s"
-          backgroundColor="brandPill"
-          style={{ opacity: 0.2 }}
-        >
-          <Text variant="badge">{protocolLabel}</Text>
+    <Box paddingVertical="s4" gap="s2" borderBottomWidth={1} borderBottomColor="line">
+      <Box flexDirection="row" justifyContent="space-between" alignItems="flex-end" gap="s3">
+        <Box flexShrink={1}>
+          <Text variant="bodyStrong">{dayLabel}</Text>
+          <Text variant="caption">{protocolLabel}</Text>
         </Box>
-        <Text
-          variant="statLabel"
-          color={isCompleted ? 'textMuted' : 'danger'}
-          marginTop="xs"
-        >
-          {isCompleted ? `${completionPct}% da meta` : 'Interrompido'}
-        </Text>
+        <Text variant="numeral" numberOfLines={1}>{duration}</Text>
+      </Box>
+      <Box flexDirection="row" alignItems="center" gap="s3">
+        <Box flex={1} height={4} borderRadius="full" backgroundColor="track" overflow="hidden">
+          <Box
+            height={4}
+            width={`${Math.min(1, Math.max(0, ratio)) * 100}%`}
+            backgroundColor={isInterrupted ? 'danger' : 'orange'}
+          />
+        </Box>
+        <Box flexDirection="row" alignItems="center" gap="s1">
+          <Icon size={16} color={palette[color as keyof typeof palette]} strokeWidth={1.75} />
+          <Text variant="label" color={color}>{statusText}</Text>
+        </Box>
       </Box>
     </Box>
   );
