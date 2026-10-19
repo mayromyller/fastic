@@ -23,7 +23,7 @@ function pickMonth(monthsOfYear: string[], year: string): string {
 
 export function HistoryScreen() {
   const router = useRouter();
-  const { totalFasts, currentStreak, sessionsByMonth, protocols } = useFastingHistory();
+  const { currentStreak, sessionsByMonth, protocols } = useFastingHistory();
 
   const [selectedYear, setSelectedYear] = useState(() => String(new Date().getFullYear()));
   const [monthSheetVisible, setMonthSheetVisible] = useState(false);
@@ -52,6 +52,11 @@ export function HistoryScreen() {
     [sessionsByMonth, selectedMonth]
   );
 
+  const monthTotal = useMemo(
+    () => monthSessions.filter((s) => s.status === 'completed').length,
+    [monthSessions]
+  );
+
   const monthName = MONTHS_LONG[parseInt(selectedMonth.split('-')[1], 10) - 1];
 
   return (
@@ -65,7 +70,7 @@ export function HistoryScreen() {
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <>
-              <HistorySummary totalFasts={totalFasts} currentStreak={currentStreak} />
+              <HistorySummary totalFasts={monthTotal} currentStreak={currentStreak} />
               <PeriodSelector
                 monthName={monthName}
                 year={selectedYear}

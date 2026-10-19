@@ -1,33 +1,24 @@
 import { useMemo } from 'react';
 import { useTable } from 'tinybase/ui-react';
-import { calculateStreak } from '../../store/streak';
+import { calculateStreak, localDayKey } from '../../store/streak';
 import type { SessionRow } from '../../store/schema';
 
 export function useFastingHistory() {
   const sessions = useTable('sessions');
   const protocols = useTable('protocols');
 
-  const totalFasts = useMemo(() => {
-    return Object.values(sessions).filter(
-      (s: any) => s.status === 'completed'
-    ).length;
-  }, [sessions]);
-
   const currentStreak = useMemo(() => {
-    const byDay: Record<string, { date: string; metGoal: boolean }> = {};
+    // O dia conta se alguma sessão encerrada nele bateu a meta; interrompida nunca bate.
+    const metGoalByDay: Record<string, boolean> = {};
 
     Object.values(sessions).forEach((s: any) => {
-      if (s.status !== 'completed') return;
-      const date = new Date(s.startedAt).toISOString().split('T')[0];
-      const pct = (s.actualDurationMs as number) / (s.targetDurationMs as number);
-      byDay[date] = { date, metGoal: pct >= 1 };
+      if (s.status === 'active') return;
+      const day = localDayKey(s.startedAt);
+      const metGoal = s.status === 'completed' && s.actualDurationMs >= s.targetDurationMs;
+      metGoalByDay[day] = metGoalByDay[day] || metGoal;
     });
 
-    const sorted = Object.values(byDay).sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    );
-
-    return calculateStreak(sorted);
+    return calculateStreak(metGoalByDay);
   }, [sessions]);
 
   const sessionsByMonth = useMemo(() => {
@@ -45,5 +36,5 @@ export function useFastingHistory() {
     return grouped;
   }, [sessions]);
 
-  return { totalFasts, currentStreak, sessionsByMonth, protocols };
+  return { currentStreak, sessionsByMonth, protocols };
 }
