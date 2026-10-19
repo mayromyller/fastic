@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 import { Box, Text, Card } from '../../theme/components';
 import { IconCircle } from '../../components/IconCircle';
 import { accentColors } from '../../components/iconColors';
-import { protocolIconMap } from './protocolIcons';
+import { protocolIconMap } from './protocol-icons';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 

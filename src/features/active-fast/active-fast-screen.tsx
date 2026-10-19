@@ -1,7 +1,7 @@
 import { Box, Text } from '../../theme/components';
-import { FastingRing } from './FastingRing';
+import { FastingRing } from './fasting-dial';
 import { PrimaryButton } from '../../components/PrimaryButton';
-import { useActiveFast } from './useActiveFast';
+import { useActiveFast } from './use-active-fast';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Play, Square, History } from 'lucide-react-native';
 import { Pressable, Alert, BackHandler } from 'react-native';
