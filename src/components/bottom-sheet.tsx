@@ -1,15 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet } from 'react-native';
-import Animated, {
-  runOnJS,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useWindowDimensions } from 'react-native';
+import { Host, RNHostView } from '@expo/ui';
+import { Column, ModalBottomSheet, type ModalBottomSheetRef } from '@expo/ui/jetpack-compose';
+import { padding } from '@expo/ui/jetpack-compose/modifiers';
 import { Box, Text } from '../theme/components';
 import { palette } from '../theme/theme';
-import { duration, timing } from '../theme/motion';
 
 interface BottomSheetProps {
   visible: boolean;
@@ -19,52 +14,53 @@ interface BottomSheetProps {
   children: ReactNode;
 }
 
-const OFFSCREEN = 600;
+const SIDE_PADDING = 20;
 
-// Folha inferior sobre véu preto 55%: sobe em 420ms, véu entra em 240ms.
+// Folha inferior nativa (ModalBottomSheet do Material 3, o mesmo do BottomSheet universal do @expo/ui):
+// arraste, véu, toque fora e voltar do Android vêm da plataforma. Usa o componente do Compose direto
+// porque o universal, no SDK 57, não aceita tema claro nem as cores de fundo e do véu.
 export function BottomSheet({ visible, onDismiss, title, caption, children }: BottomSheetProps) {
-  const insets = useSafeAreaInsets();
+  const sheetRef = useRef<ModalBottomSheetRef>(null);
   const [mounted, setMounted] = useState(visible);
-  const progress = useSharedValue(0);
+  const { width } = useWindowDimensions();
 
+  // Fechar por estado (ex.: depois de salvar) anima a saída antes de desmontar.
   useEffect(() => {
     if (visible) {
       setMounted(true);
-      progress.value = withTiming(1, timing(duration.slow));
-    } else if (mounted) {
-      progress.value = withTiming(0, timing(duration.base), (finished) => {
-        if (finished) runOnJS(setMounted)(false);
-      });
+      return;
     }
+    let cancelled = false;
+    sheetRef.current?.hide().then(() => {
+      if (!cancelled) setMounted(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [visible]);
 
-  const scrimStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
-  const sheetStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: (1 - progress.value) * OFFSCREEN }],
-  }));
+  if (!mounted) return null;
 
   return (
-    <Modal visible={mounted} transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={onDismiss}>
-      <Box flex={1} justifyContent="flex-end">
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: palette.scrim }, scrimStyle]}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={onDismiss} accessibilityLabel="Fechar" />
-        </Animated.View>
-        <Animated.View style={sheetStyle}>
-          <Box
-            backgroundColor="surface"
-            borderTopLeftRadius="lg"
-            borderTopRightRadius="lg"
-            paddingTop="s2"
-            paddingHorizontal="s5"
-            style={{ paddingBottom: 24 + insets.bottom }}
-          >
-            <Box width={36} height={4} borderRadius="full" backgroundColor="lineStrong" alignSelf="center" marginBottom="s5" />
-            <Text variant="title">{title}</Text>
-            {caption && <Text variant="caption" marginTop="s1" marginBottom="s2">{caption}</Text>}
-            {children}
-          </Box>
-        </Animated.View>
-      </Box>
-    </Modal>
+    <Host colorScheme="light" style={{ position: 'absolute' }} pointerEvents="none">
+      <ModalBottomSheet
+        ref={sheetRef}
+        onDismissRequest={onDismiss}
+        skipPartiallyExpanded
+        containerColor={palette.surface}
+        scrimColor={palette.scrim}
+      >
+        <Column modifiers={[padding(SIDE_PADDING, 0, SIDE_PADDING, 0)]}>
+          <RNHostView matchContents>
+            {/* Com matchContents o RN mede pelo conteúdo: a largura fixa faz as linhas ocuparem a folha toda. */}
+            <Box width={width - SIDE_PADDING * 2} paddingBottom="s6">
+              <Text variant="title">{title}</Text>
+              {caption && <Text variant="caption" marginTop="s1" marginBottom="s2">{caption}</Text>}
+              {children}
+            </Box>
+          </RNHostView>
+        </Column>
+      </ModalBottomSheet>
+    </Host>
   );
 }
