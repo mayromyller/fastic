@@ -1,72 +1,77 @@
-import { Pressable, StyleSheet } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-  withTiming,
-} from 'react-native-reanimated';
-import { useEffect } from 'react';
-import { Box, Text, Card } from '../../theme/components';
-import { IconCircle } from '../../components/IconCircle';
-import { accentColors } from '../../components/iconColors';
+import { Pressable } from 'react-native';
+import { ChevronRight } from 'lucide-react-native';
+import { Box, Text } from '../../theme/components';
+import { palette } from '../../theme/theme';
+import { Radio } from '../../components/radio';
+import { sentenceCase } from '../../utils/format';
 import { protocolIconMap } from './protocol-icons';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+// O acento do protocolo aparece só na cor do ícone.
+const accentColor: Record<string, string> = {
+  indigo: palette.ink,
+  orange: palette.orangeInk,
+  teal: palette.window,
+  muted: palette.inkFaint,
+};
 
-interface ProtocolCardProps {
+interface ProtocolListItemProps {
   id: string;
   label: string;
   levelLabel: string;
   iconName: string;
   accent: string;
+  isCustom: boolean;
   isSelected: boolean;
   onPress: (id: string) => void;
 }
 
-export function ProtocolCard({ id, label, levelLabel, iconName, accent, isSelected, onPress }: ProtocolCardProps) {
-  const scale = useSharedValue(1);
-  const shadowOpacity = useSharedValue(0);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    shadowOpacity: shadowOpacity.value,
-  }));
-
-  useEffect(() => {
-    shadowOpacity.value = withTiming(isSelected ? 0.3 : 0, { duration: 220 });
-  }, [isSelected]);
-
+export function ProtocolListItem({
+  id,
+  label,
+  levelLabel,
+  iconName,
+  accent,
+  isCustom,
+  isSelected,
+  onPress,
+}: ProtocolListItemProps) {
   const Icon = protocolIconMap[iconName] || protocolIconMap.Clock;
-  const colors = accentColors[accent] || accentColors.muted;
-  const isCustom = accent === 'muted';
+  const isSaved = isCustom && label !== 'Personalizado';
+  const isEmptyCustom = isCustom && !isSaved;
+  const level = isCustom ? (isSaved ? 'Seu protocolo' : 'Crie o seu') : sentenceCase(levelLabel);
 
   return (
-    <AnimatedPressable
-      onPressIn={() => { scale.value = withSpring(0.97); }}
-      onPressOut={() => { scale.value = withSpring(1); }}
+    <Pressable
       onPress={() => onPress(id)}
-      style={[animatedStyle, styles.card]}
+      accessibilityRole={isCustom ? 'button' : 'radio'}
+      accessibilityState={{ selected: isSelected }}
     >
-      <Card
-        variant={isSelected ? 'selected' : isCustom ? 'muted' : undefined}
-        alignItems="center"
-        justifyContent="center"
-        minHeight={180}
-        height={180}
-      >
-        <IconCircle icon={Icon} bgColor={colors.bg} fgColor={colors.fg} size={64} />
-        <Text variant="cardValue" marginTop="m" numberOfLines={1} adjustsFontSizeToFit>{label}</Text>
-        <Text variant="overline" marginTop="xs">{levelLabel}</Text>
-      </Card>
-    </AnimatedPressable>
+      {({ pressed }) => (
+        <Box
+          flexDirection="row"
+          alignItems="center"
+          gap="s4"
+          minHeight={72}
+          paddingVertical="s3"
+          paddingHorizontal="s4"
+          borderRadius="md"
+          backgroundColor={isSelected ? 'orangeTint' : pressed ? 'surfaceRaised' : isEmptyCustom ? 'transparent' : 'surface'}
+          borderWidth={isSelected ? 2 : isEmptyCustom ? 1.5 : 1}
+          borderColor={isSelected ? 'orange' : isEmptyCustom ? 'lineStrong' : 'line'}
+          style={isEmptyCustom && !isSelected ? { borderStyle: 'dashed' } : undefined}
+        >
+          <Icon size={24} color={accentColor[accent] || palette.inkFaint} strokeWidth={1.75} />
+          <Box flex={1} flexDirection="row" alignItems="baseline" flexWrap="wrap" columnGap="s3">
+            <Text variant="numeral" color={isEmptyCustom ? 'inkMuted' : 'ink'}>{label}</Text>
+            <Text variant="bodyStrong" color={isSelected ? 'ink' : 'inkMuted'}>{level}</Text>
+          </Box>
+          {isCustom ? (
+            <ChevronRight size={24} color={palette.inkMuted} strokeWidth={1.75} />
+          ) : (
+            <Radio selected={isSelected} />
+          )}
+        </Box>
+      )}
+    </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    shadowColor: '#8B8DF2',
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 8,
-  },
-});

@@ -1,16 +1,18 @@
-import { FlatList, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box, Text } from '../../theme/components';
-import { ProtocolCard } from './protocol-list-item';
-import { useProtocolSelection } from './use-protocol-selection';
-import { useTable } from 'tinybase/ui-react';
-import Animated, { FadeInDown } from 'react-native-reanimated';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { Play, History } from 'lucide-react-native';
 import { useState } from 'react';
-import { CustomProtocolSheet } from './custom-protocol-sheet';
-import { store } from '../../store/store';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useTable } from 'tinybase/ui-react';
+import { Box, Text } from '../../theme/components';
+import { Button } from '../../components/button';
+import { Dock } from '../../components/dock';
+import { TopBar } from '../../components/top-bar';
+import { store } from '../../store/store';
+import { CustomProtocolSheet } from './custom-protocol-sheet';
+import { ProtocolListItem } from './protocol-list-item';
+import { useProtocolSelection } from './use-protocol-selection';
+
+const CUSTOM_ID = 'protocol-6';
 
 export function ProtocolSelectionScreen() {
   const { selectedId, selectProtocol, startFast } = useProtocolSelection();
@@ -18,10 +20,12 @@ export function ProtocolSelectionScreen() {
   const [sheetVisible, setSheetVisible] = useState(false);
   const router = useRouter();
 
-  const protocolIds = Object.keys(protocols);
+  const custom = protocols[CUSTOM_ID] as any;
+  const customFast = (custom?.fastHours as number) || 16;
+  const customEat = (custom?.eatHours as number) || 8;
 
   const handlePress = (id: string) => {
-    if (id === 'protocol-6') {
+    if (id === CUSTOM_ID) {
       setSheetVisible(true);
     } else {
       selectProtocol(id);
@@ -29,7 +33,7 @@ export function ProtocolSelectionScreen() {
   };
 
   const handleSaveCustom = (fastHours: number, eatHours: number) => {
-    store.setRow('protocols', 'protocol-6', {
+    store.setRow('protocols', CUSTOM_ID, {
       label: `${fastHours}:${eatHours}`,
       levelLabel: 'CRIE O SEU',
       level: 'personalizado',
@@ -39,84 +43,47 @@ export function ProtocolSelectionScreen() {
       accent: 'muted',
     });
     setSheetVisible(false);
-    selectProtocol('protocol-6');
+    selectProtocol(CUSTOM_ID);
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Box flex={1} bg="mainBackground" paddingHorizontal="xl">
-        <FlatList
-          data={protocolIds}
-          numColumns={2}
-          keyExtractor={(id) => id}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.listContent}
-          columnWrapperStyle={styles.columnWrapper}
-          ListHeaderComponent={
-            <>
-              <Text variant="screenTitle" marginTop="xl" textAlign="center">Escolha um jejum</Text>
-              <Text variant="screenSubtitle" marginTop="xs" marginBottom="xl" textAlign="center">
-                Selecione a janela de jejum que melhor se adapta à sua rotina hoje.
-              </Text>
-            </>
-          }
-          ListFooterComponent={
-            <Box marginTop="xl" gap="m" marginBottom="xl">
-              <PrimaryButton
-                label="Começar Jejum"
-                icon={Play}
-                onPress={startFast}
-              />
-              <PrimaryButton
-                label="Consultar Histórico"
-                icon={History}
-                onPress={() => router.push('/historico')}
-                variant="secondary"
-              />
-            </Box>
-          }
-          renderItem={({ item: id, index }) => {
-            const p = protocols[id] as any;
-            return (
-              <Animated.View
-                entering={FadeInDown.delay(index * 40).duration(400)}
-                style={styles.cardContainer}
-              >
-                <ProtocolCard
+    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+      <Box flex={1} backgroundColor="ground">
+        <TopBar logo />
+        <ScrollView contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 20, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
+          <Text variant="titleXl" accessibilityRole="header">Qual jejum hoje?</Text>
+          <Box gap="s2" marginTop="s8">
+            {Object.keys(protocols).map((id) => {
+              const p = protocols[id] as any;
+              return (
+                <ProtocolListItem
+                  key={id}
                   id={id}
                   label={p.label}
                   levelLabel={p.levelLabel}
                   iconName={p.iconName}
                   accent={p.accent}
+                  isCustom={id === CUSTOM_ID}
                   isSelected={selectedId === id}
                   onPress={handlePress}
                 />
-              </Animated.View>
-            );
-          }}
-        />
+              );
+            })}
+          </Box>
+        </ScrollView>
+        <Dock divider>
+          <Button label="Escolher plano" onPress={startFast} block />
+          <Button label="Consultar histórico" variant="ghost" onPress={() => router.push('/historico')} block />
+        </Dock>
       </Box>
 
       <CustomProtocolSheet
         visible={sheetVisible}
+        initialFastHours={customFast}
+        initialEatHours={customEat}
         onDismiss={() => setSheetVisible(false)}
         onSave={handleSaveCustom}
       />
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  listContent: {
-    paddingTop: 8,
-    paddingBottom: 24,
-  },
-  columnWrapper: {
-    justifyContent: 'space-between',
-    marginBottom: 16,
-  },
-  cardContainer: {
-    flex: 1,
-    maxWidth: '48%',
-  },
-});

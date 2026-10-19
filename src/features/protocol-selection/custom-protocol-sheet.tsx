@@ -1,102 +1,130 @@
-import { Modal, TouchableOpacity, View, StyleSheet, Pressable } from 'react-native';
-import { Text } from '../../theme/components';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Pressable } from 'react-native';
+import { Minus, Plus } from 'lucide-react-native';
+import { Box, Text } from '../../theme/components';
+import { palette } from '../../theme/theme';
+import { BottomSheet } from '../../components/bottom-sheet';
+import { Button } from '../../components/button';
+import { Ruler } from '../../components/ruler';
 
 interface CustomProtocolSheetProps {
   visible: boolean;
+  initialFastHours: number;
+  initialEatHours: number;
   onDismiss: () => void;
   onSave: (fastHours: number, eatHours: number) => void;
 }
 
-export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtocolSheetProps) {
-  const [fastHours, setFastHours] = useState(16);
-  const [eatHours, setEatHours] = useState(8);
+interface StepperButtonProps {
+  icon: typeof Plus;
+  label: string;
+  disabled: boolean;
+  onPress: () => void;
+}
 
+function StepperButton({ icon: Icon, label, disabled, onPress }: StepperButtonProps) {
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onDismiss}>
-      <Pressable style={styles.overlay} onPress={onDismiss}>
-        <Pressable style={styles.sheet} onPress={(e) => e.stopPropagation()}>
-          <Text variant="screenTitle" style={{ fontSize: 24, color: '#0F111A' }}>Jejum Personalizado</Text>
-          <Text variant="body" style={{ color: '#33364D' }}>Defina as horas de jejum e alimentação.</Text>
-
-          <View style={styles.row}>
-            <Text variant="body" style={{ color: '#33364D' }}>Horas de Jejum</Text>
-            <View style={styles.stepper}>
-              <TouchableOpacity onPress={() => setFastHours(Math.max(1, fastHours - 1))} activeOpacity={0.6} style={styles.button}>
-                <Text style={styles.buttonText}>-</Text>
-              </TouchableOpacity>
-              <Text style={styles.value}>{fastHours}</Text>
-              <TouchableOpacity onPress={() => setFastHours(fastHours + 1)} activeOpacity={0.6} style={styles.button}>
-                <Text style={styles.buttonText}>+</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <View style={styles.row}>
-            <Text variant="body" style={{ color: '#33364D' }}>Horas de Alimentação</Text>
-            <View style={styles.stepper}>
-              <TouchableOpacity onPress={() => setEatHours(Math.max(1, eatHours - 1))} activeOpacity={0.6} style={styles.button}>
-                <Text style={styles.buttonText}>-</Text>
-              </TouchableOpacity>
-              <Text style={styles.value}>{eatHours}</Text>
-              <TouchableOpacity onPress={() => setEatHours(Math.min(23, eatHours + 1))} activeOpacity={0.6} style={styles.button}>
-                <Text style={styles.buttonText}>+</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <PrimaryButton
-            label="Salvar Protocolo"
-            onPress={() => onSave(fastHours, eatHours)}
-          />
-        </Pressable>
-      </Pressable>
-    </Modal>
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}>
+      {({ pressed }) => (
+        <Box
+          width={44}
+          height={44}
+          borderRadius="md"
+          borderWidth={1.5}
+          borderColor={disabled ? 'line' : 'lineStrong'}
+          backgroundColor={pressed ? 'surfaceRaised' : 'transparent'}
+          alignItems="center"
+          justifyContent="center"
+        >
+          <Icon size={24} color={disabled ? palette.inkFaint : palette.ink} strokeWidth={1.75} />
+        </Box>
+      )}
+    </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 24,
-    gap: 20,
-  },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  stepper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  button: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    backgroundColor: '#2B2E42',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  value: {
-    width: 48,
-    textAlign: 'center',
-    fontSize: 36,
-    fontWeight: '800',
-    color: '#0F111A',
-  },
-});
+interface StepperRowProps {
+  label: string;
+  unitLabel: string;
+  value: number;
+  min: number;
+  max?: number;
+  onChange: (value: number) => void;
+  divider?: boolean;
+}
+
+function StepperRow({ label, unitLabel, value, min, max, onChange, divider }: StepperRowProps) {
+  return (
+    <Box
+      flexDirection="row"
+      alignItems="center"
+      justifyContent="space-between"
+      paddingVertical="s3"
+      borderTopWidth={divider ? 1 : 0}
+      borderTopColor="line"
+    >
+      <Text variant="body">{label}</Text>
+      <Box flexDirection="row" alignItems="center" gap="s2">
+        <StepperButton
+          icon={Minus}
+          label={`Menos ${unitLabel}`}
+          disabled={value <= min}
+          onPress={() => onChange(Math.max(min, value - 1))}
+        />
+        <Box minWidth={64} alignItems="center">
+          <Text variant="numeral">{value} h</Text>
+        </Box>
+        <StepperButton
+          icon={Plus}
+          label={`Mais ${unitLabel}`}
+          disabled={max !== undefined && value >= max}
+          onPress={() => onChange(max !== undefined ? Math.min(max, value + 1) : value + 1)}
+        />
+      </Box>
+    </Box>
+  );
+}
+
+export function CustomProtocolSheet({
+  visible,
+  initialFastHours,
+  initialEatHours,
+  onDismiss,
+  onSave,
+}: CustomProtocolSheetProps) {
+  const [fastHours, setFastHours] = useState(initialFastHours);
+  const [eatHours, setEatHours] = useState(initialEatHours);
+
+  useEffect(() => {
+    if (visible) {
+      setFastHours(initialFastHours);
+      setEatHours(initialEatHours);
+    }
+  }, [visible]);
+
+  return (
+    <BottomSheet
+      visible={visible}
+      onDismiss={onDismiss}
+      title="Jejum personalizado"
+      caption={`${fastHours} h de jejum, ${eatHours} h de alimentação`}
+    >
+      <Box marginTop="s2">
+        <StepperRow label="Horas de jejum" unitLabel="horas de jejum" value={fastHours} min={1} onChange={setFastHours} />
+        <StepperRow
+          label="Horas de alimentação"
+          unitLabel="horas de alimentação"
+          value={eatHours}
+          min={1}
+          max={23}
+          onChange={setEatHours}
+          divider
+        />
+      </Box>
+      <Box marginTop="s4" marginBottom="s6">
+        <Ruler fastHours={fastHours} eatHours={eatHours} on />
+      </Box>
+      <Button label="Salvar protocolo" onPress={() => onSave(fastHours, eatHours)} block />
+    </BottomSheet>
+  );
+}
