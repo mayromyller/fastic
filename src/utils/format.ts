@@ -53,13 +53,12 @@ export function formatDayTime(ts: number, now = Date.now()): string {
   return `${WEEKDAYS[new Date(ts).getDay()]}, ${clock}`;
 }
 
-/** "Hoje", "Ontem", "14 de out." */
-export function formatDayLabel(ts: number, now = Date.now()): string {
+/** Bloco de data da lista: { day: "14", caption: "hoje" | "ontem" | "out." } */
+export function formatDayBadge(ts: number, now = Date.now()): { day: string; caption: string } {
   const diff = daysBetween(ts, now);
-  if (diff === 0) return 'Hoje';
-  if (diff === 1) return 'Ontem';
   const d = new Date(ts);
-  return `${d.getDate()} de ${MONTHS_SHORT[d.getMonth()]}`;
+  const caption = diff === 0 ? 'hoje' : diff === 1 ? 'ontem' : MONTHS_SHORT[d.getMonth()];
+  return { day: String(d.getDate()), caption };
 }
 
 /** "Meta atingida", "Meta atingida · +2 h além", "73% da meta" */

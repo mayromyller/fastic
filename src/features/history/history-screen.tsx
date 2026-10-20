@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Box, Text } from '../../theme/components';
 import { TopBar } from '../../components/top-bar';
-import { formatDayLabel, formatDuration, formatGoalStatus, MONTHS_LONG } from '../../utils/format';
+import { formatDayBadge, formatDuration, formatGoalStatus, MONTHS_LONG } from '../../utils/format';
 import { HistorySummary } from './history-summary';
 import { MonthSheet } from './month-sheet';
 import { PeriodSelector } from './period-selector';
@@ -77,6 +77,7 @@ export function HistoryScreen() {
                 onOpenMonth={() => setMonthSheetVisible(true)}
                 onOpenYear={() => setYearSheetVisible(true)}
               />
+              <Box height={16} />
             </>
           }
           renderItem={({ item }) => {
@@ -84,12 +85,13 @@ export function HistoryScreen() {
             const actualMs = item.actualDurationMs ?? 0;
             const isInterrupted = item.status === 'interrupted';
             const metGoal = actualMs >= item.targetDurationMs;
+            const badge = formatDayBadge(item.startedAt);
             return (
               <SessionListItem
-                dayLabel={formatDayLabel(item.startedAt)}
+                day={badge.day}
+                dayCaption={badge.caption}
                 protocolLabel={protocol?.label || '16:8'}
                 duration={formatDuration(actualMs)}
-                ratio={actualMs / item.targetDurationMs}
                 statusText={isInterrupted ? 'Interrompido' : formatGoalStatus(actualMs, item.targetDurationMs)}
                 tone={isInterrupted ? 'interrupted' : metGoal ? 'met' : 'below'}
               />
