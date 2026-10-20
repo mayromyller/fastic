@@ -72,7 +72,7 @@ export function ProtocolSelectionScreen() {
           </Box>
         </ScrollView>
         <Dock divider>
-          <Button label="Escolher plano" onPress={startFast} block />
+          <Button label={`Selecionar ${(protocols[selectedId]?.label as string) ?? ''}`} onPress={startFast} block />
           <Button label="Consultar histórico" variant="ghost" onPress={() => router.push('/historico')} block />
         </Dock>
       </Box>

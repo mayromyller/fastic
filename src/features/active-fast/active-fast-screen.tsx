@@ -122,7 +122,7 @@ export function ActiveFastScreen() {
         </ScrollView>
 
         <Dock>
-          {status === 'preparing' && <Button label="Começar jejum" onPress={startFast} block />}
+          {status === 'preparing' && <Button label={`Começar ${(protocol?.label as string) || 'jejum'}`} onPress={startFast} block />}
           {status === 'active' && <Button label="Encerrar jejum" variant="danger" onPress={stopFast} block />}
           {status === 'completed' && <Button label="Encerrado" disabled block />}
         </Dock>
