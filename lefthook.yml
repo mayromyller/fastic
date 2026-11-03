@@ -1,0 +1,28 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,ts,tsx}"
+      run: bun run lint:fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: oxfmt
+      run: bun run oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: tsc
+      glob: "*.{ts,tsx}"
+      run: bun x tsc --noEmit
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,ts,tsx}"
+      run: bun run lint --no-error-on-unmatched-pattern {push_files}
+
+    - name: oxfmt
+      run: bun run oxfmt:check --no-error-on-unmatched-pattern {push_files}
+
+    - name: tsc
+      run: bun x tsc --noEmit
