@@ -115,7 +115,7 @@ O redesign **só melhora a interface**. Ele não cria funcionalidades, não remo
 | Regras de negócio | `src/store/streak.ts`, `src/features/*/use*.ts`            | Cálculo de sequência, total, progresso, retomada de sessão e criação e encerramento de sessão                                                                                        |
 | Serviços          | `src/services/notificationService.ts`                      | Canal, id e conteúdo da notificação de progresso                                                                                                                                     |
 | Rotas             | `app/*.tsx`                                                | Os caminhos `/`, `/jejum-ativo` (com o parâmetro `protocolId`) e `/historico`                                                                                                        |
-| Plataforma        | `app.json`                                                 | Só Android, tema escuro único, pacote `com.mmdev11.fastic`                                                                                                                           |
+| Plataforma        | `app.config.ts`                                            | Só Android, tema escuro único, pacote `com.mmdev11.fastic`                                                                                                                           |
 
 Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, um dado novo para exibir), trate isso como uma feature à parte, fora do redesign.
 
@@ -185,7 +185,7 @@ Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, 
 
 ## Observações
 
-- Plataforma alvo: só Android (`app.json` → `platforms: ["android"]`, pacote `com.mmdev11.fastic`).
+- Plataforma alvo: só Android (`app.config.ts` → `platforms: ["android"]`, pacote `com.mmdev11.fastic`).
 - O status `interrupted` existe no schema, mas hoje o botão **Encerrar Jejum** sempre grava a sessão como `completed`. A diferença entre meta batida ou não aparece só pela % exibida no histórico.
 - Na inicialização, sessões cujo id começa com `test-` são apagadas do banco.
 - Corrigir esses pontos muda regra de negócio, então isso fica **fora do escopo do redesign**. Trate em uma tarefa separada.
