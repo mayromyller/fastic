@@ -1,18 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
-import { useRow, useTable } from 'tinybase/ui-react';
+import { useRow } from 'tinybase/ui-react';
 import { store } from '../../store/store';
+import { findActiveSession } from '../../store/sessions';
 import type { SessionRow } from '../../store/schema';
-import {
-  startFastingNotification,
-  updateFastingNotification,
-  cancelFastingNotification,
-} from '../../services/notificationService';
+import { startFastingNotification, cancelFastingNotification } from '../../services/notificationService';
 
 type FastStatus = 'preparing' | 'active' | 'completed';
 
 export function useActiveFast(protocolId: string) {
   const protocol = useRow('protocols', protocolId);
-  const sessions = useTable('sessions');
   const [status, setStatus] = useState<FastStatus>('preparing');
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -20,20 +16,15 @@ export function useActiveFast(protocolId: string) {
   const [endedAt, setEndedAt] = useState<number | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
-  const lastNotificationUpdateRef = useRef<number>(0);
 
   const targetMs = ((protocol?.fastHours as number) || 16) * 60 * 60 * 1000;
 
   // Restaurar sessão ativa ao montar
   useEffect(() => {
-    const sessionIds = Object.keys(sessions);
-    const activeId = sessionIds.find((id) => {
-      const s = sessions[id] as any;
-      return s?.status === 'active' && s?.protocolId === protocolId;
-    });
+    const active = findActiveSession(store, protocolId);
 
-    if (activeId) {
-      const session = sessions[activeId] as any;
+    if (active) {
+      const { id: activeId, ...session } = active;
       const now = Date.now();
       const elapsed = now - session.startedAt;
 
@@ -56,17 +47,16 @@ export function useActiveFast(protocolId: string) {
         setStatus('active');
         setElapsedMs(elapsed);
 
-        const protocolLabel = (protocol?.label as string) || 'Jejum';
-        startFastingNotification(protocolLabel, session.targetDurationMs);
+        // Repõe a notificação fixa caso o usuário a tenha dispensado com o app fechado.
+        startFastingNotification({
+          protocolId,
+          protocolLabel: (protocol?.label as string) || 'Jejum',
+          startedAt: session.startedAt,
+          targetMs: session.targetDurationMs,
+        });
 
         intervalRef.current = setInterval(() => {
-          const currentElapsed = Date.now() - session.startedAt;
-          setElapsedMs(currentElapsed);
-
-          if (Date.now() - lastNotificationUpdateRef.current >= 30_000) {
-            lastNotificationUpdateRef.current = Date.now();
-            updateFastingNotification(protocolLabel, currentElapsed, session.targetDurationMs);
-          }
+          setElapsedMs(Date.now() - session.startedAt);
         }, 1000);
       }
     }
@@ -93,18 +83,15 @@ export function useActiveFast(protocolId: string) {
     setStatus('active');
     setElapsedMs(0);
 
-    const protocolLabel = (protocol?.label as string) || 'Jejum';
-    startFastingNotification(protocolLabel, targetMs);
-    lastNotificationUpdateRef.current = Date.now();
+    startFastingNotification({
+      protocolId,
+      protocolLabel: (protocol?.label as string) || 'Jejum',
+      startedAt: now,
+      targetMs,
+    });
 
     intervalRef.current = setInterval(() => {
-      const currentElapsed = Date.now() - now;
-      setElapsedMs(currentElapsed);
-
-      if (Date.now() - lastNotificationUpdateRef.current >= 30_000) {
-        lastNotificationUpdateRef.current = Date.now();
-        updateFastingNotification(protocolLabel, currentElapsed, targetMs);
-      }
+      setElapsedMs(Date.now() - now);
     }, 1000);
   };
 

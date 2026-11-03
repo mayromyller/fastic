@@ -1,32 +1,26 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import FastingNotification from '../../modules/fasting-notification';
 
-const CHANNEL_ID = 'fasting-timer';
-const NOTIFICATION_ID = 'fasting-progress';
+const GOAL_CHANNEL_ID = 'fasting-goal';
+const GOAL_NOTIFICATION_ID = 'fasting-goal';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
   }),
 });
 
-function formatRemainingTime(ms: number): string {
-  const totalSeconds = Math.floor(ms / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-}
+export const activeFastPath = (protocolId: string) => `/jejum-ativo?protocolId=${encodeURIComponent(protocolId)}`;
 
-async function ensureChannel() {
+async function ensureGoalChannel() {
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Timer de Jejum',
-      importance: Notifications.AndroidImportance.LOW,
-      vibrationPattern: [],
-      sound: null,
+    await Notifications.setNotificationChannelAsync(GOAL_CHANNEL_ID, {
+      name: 'Meta de jejum',
+      importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
 }
@@ -36,45 +30,41 @@ export async function requestNotificationPermission() {
   return status;
 }
 
-export async function startFastingNotification(
-  protocolLabel: string,
-  targetMs: number,
-) {
-  await ensureChannel();
-
-  await Notifications.scheduleNotificationAsync({
-    identifier: NOTIFICATION_ID,
-    content: {
-      title: 'Jejum em andamento',
-      body: `${protocolLabel} — ${formatRemainingTime(targetMs)} restante`,
-      data: { type: 'fasting-progress' },
-      ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
-    },
-    trigger: null,
-  });
+interface FastingNotificationInput {
+  protocolId: string;
+  protocolLabel: string;
+  startedAt: number;
+  targetMs: number;
 }
 
-export async function updateFastingNotification(
-  protocolLabel: string,
-  elapsedMs: number,
-  targetMs: number,
-) {
-  const remaining = Math.max(targetMs - elapsedMs, 0);
+// Notificação fixa com o tempo restante (cronômetro nativo) + aviso agendado para quando a meta for atingida.
+// As duas usam id fixo: chamar de novo substitui, sem duplicar.
+export async function startFastingNotification({ protocolId, protocolLabel, startedAt, targetMs }: FastingNotificationInput) {
+  const endsAt = startedAt + targetMs;
+  const path = activeFastPath(protocolId);
 
-  await Notifications.cancelScheduledNotificationAsync(NOTIFICATION_ID);
+  await FastingNotification.showOngoing({
+    title: 'Jejum em andamento',
+    body: `${protocolLabel} · restante até a meta`,
+    endsAt,
+    deepLink: `fastic:/${path}`,
+  });
 
+  if (endsAt <= Date.now()) return;
+
+  await ensureGoalChannel();
   await Notifications.scheduleNotificationAsync({
-    identifier: NOTIFICATION_ID,
+    identifier: GOAL_NOTIFICATION_ID,
     content: {
-      title: 'Jejum em andamento',
-      body: `${protocolLabel} — ${formatRemainingTime(remaining)} restante`,
-      data: { type: 'fasting-progress' },
-      ...(Platform.OS === 'android' ? { channelId: CHANNEL_ID } : {}),
+      title: 'Meta atingida',
+      body: `Você completou o jejum ${protocolLabel}. Sua janela de alimentação está aberta.`,
+      data: { url: path },
     },
-    trigger: null,
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: endsAt, channelId: GOAL_CHANNEL_ID },
   });
 }
 
 export async function cancelFastingNotification() {
-  await Notifications.cancelScheduledNotificationAsync(NOTIFICATION_ID);
+  await FastingNotification.cancelOngoing();
+  await Notifications.cancelScheduledNotificationAsync(GOAL_NOTIFICATION_ID);
 }
