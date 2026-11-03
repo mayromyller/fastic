@@ -6,10 +6,14 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Provider } from 'tinybase/ui-react';
 import { BrandLogo } from '../src/components/brand-logo';
+import { useResumeActiveFast } from '../src/features/active-fast/use-resume-active-fast';
 import { requestNotificationPermission } from '../src/services/notificationService';
 import { initStore, store } from '../src/store/store';
 import { useCustomFonts } from '../src/theme/fonts';
 import theme, { palette } from '../src/theme/theme';
+
+// Ao abrir direto no jejum (deep link da notificação), a escolha de protocolo fica embaixo no stack.
+export const unstable_settings = { initialRouteName: 'index' };
 
 export default function RootLayout() {
   const { loaded: fontsLoaded } = useCustomFonts();
@@ -19,6 +23,8 @@ export default function RootLayout() {
     initStore().then(() => setStoreReady(true));
     requestNotificationPermission();
   }, []);
+
+  useResumeActiveFast(fontsLoaded && storeReady);
 
   // Carregamento: continua o splash nativo laranja com o lockup branco.
   if (!fontsLoaded || !storeReady) {
@@ -42,7 +48,10 @@ export default function RootLayout() {
                 headerShown: false,
                 contentStyle: { backgroundColor: palette.ground },
               }}
-            />
+            >
+              {/* Mesmo id: o link da notificação volta para o jejum já aberto em vez de empilhar outro. */}
+              <Stack.Screen name="jejum-ativo" dangerouslySingular={(_, params) => params?.protocolId as string | undefined} />
+            </Stack>
           </LucideProvider>
         </ThemeProvider>
       </Provider>
