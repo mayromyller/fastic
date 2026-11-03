@@ -1,8 +1,9 @@
 {
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "biomejs.biome",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSaveMode": "file",
   "editor.codeActionsOnSave": {
-    "source.fixAll.biome": "always",
-    "source.sortImports.biome": "always"
+    "source.fixAll.oxc": "always",
+    "source.sortImports.oxc": "always"
   }
 }

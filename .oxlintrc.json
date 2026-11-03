@@ -1,0 +1,79 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "import", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "builtin": true
+  },
+  "settings": {
+    "react": {
+      "version": "19.2"
+    }
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "warn"
+  },
+  "ignorePatterns": [
+    "android/**",
+    "ios/**",
+    ".expo/**",
+    "graphify-out/**",
+    "modules/*/android/build/**"
+  ],
+  "rules": {
+    "eslint/eqeqeq": ["error", "smart"],
+    "eslint/no-console": ["warn", { "allow": ["warn", "error"] }],
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "eslint/no-var": "error",
+    "eslint/prefer-const": "error",
+
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-non-null-assertion": "warn",
+
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/exhaustive-effect-dependencies": "off",
+    "react/jsx-key": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/no-unstable-nested-components": "error",
+    "react/self-closing-comp": "warn",
+    "react/style-prop-object": "off",
+    "react/immutability": "off",
+    "react/purity": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-self-import": "error",
+    "import/no-named-as-default-member": "off",
+
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "unicorn/no-array-sort": "off",
+
+    "promise/always-return": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.config.js", "*.config.ts"],
+      "env": { "node": true, "commonjs": true }
+    },
+    {
+      "files": ["App.tsx", "src/services/notificationService.ts"],
+      "rules": { "unicorn/filename-case": "off" }
+    }
+  ]
+}
