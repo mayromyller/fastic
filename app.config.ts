@@ -4,7 +4,7 @@ const BRAND_COLOR = "#F25914";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "fastic",
+  name: "Fastic",
   slug: "fastic",
   owner: "mmdev11",
   version: "1.0.0",
