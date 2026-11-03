@@ -54,26 +54,27 @@ O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de prog
 ## Estrutura
 
 ```
-app/                      # apenas rotas (expo-router)
-├─ _layout.tsx            # carrega fontes, inicializa store, pede permissão de notificação,
-│                         # providers (TinyBase, Restyle, Lucide) e Stack raiz
-├─ index.tsx              # → ProtocolSelectionScreen
-├─ jejum-ativo.tsx        # → ActiveFastScreen
-└─ historico.tsx          # → HistoryScreen
+app/                       # telas (expo-router): só renderizam, com a lógica vinda de um view-model
+├─ _layout.tsx             # carrega fontes, inicializa store, pede permissão de notificação,
+│                          # providers (TinyBase, Restyle, Lucide), Stack raiz e retomada do jejum
+├─ index.tsx               # escolha do protocolo
+├─ jejum-ativo.tsx         # jejum ativo
+└─ historico.tsx           # histórico
 
-src/
-├─ features/
-│  ├─ protocol-selection/ # tela 1: cards, sheet personalizado, hook de seleção
-│  ├─ active-fast/        # tela 2: FastingRing (SVG animado) e useActiveFast (timer + sessão)
-│  └─ history/            # tela 3: StatCard, MonthPillSelector, YearPicker, lista, useFastingHistory
-├─ components/            # PrimaryButton, IconCircle, cores de ícones
-├─ store/                 # store TinyBase, schema, seed dos protocolos, cálculo de sequência
-├─ services/              # notificationService (notificação de progresso do jejum)
-└─ theme/                 # tema Restyle (cores, espaçamentos, variantes de texto) e fontes
+src/                       # importado sempre pelo alias @/
+├─ features/               # só lógica (.ts), por domínio
+│  ├─ protocols/           # protocolo personalizado e view-model da escolha de protocolo
+│  ├─ fasting/             # sessão ativa, timer, retomada e view-model do jejum ativo
+│  └─ history/             # agrupamento por mês, sequência e view-model do histórico
+├─ components/
+│  ├─ ui/                  # componentes compartilhados (Button, TopBar, Dock, BottomSheet…)
+│  └─ screens/<tela>/      # componentes usados por uma tela só
+├─ store/                  # store TinyBase, schema, seed dos protocolos e queries
+├─ services/               # notificationService (notificação fixa e aviso de meta)
+├─ theme/                  # tema Restyle (cores, espaçamentos, variantes de texto), fontes e movimento
+└─ utils/                  # formatação de datas e durações
 
-docs/etapas/              # roteiro de implementação em 11 etapas (00-INDEX → 10-integracao-final)
-references/               # capturas de tela de referência das 3 telas
-project.md                # especificação completa do app (prompt original de implementação)
+modules/fasting-notification/  # módulo nativo (Kotlin) da notificação fixa com cronômetro
 ```
 
 ## Modelo de dados
@@ -103,7 +104,7 @@ O redesign **só melhora a interface**. Ele não cria funcionalidades, não remo
 - Cores, tipografia, espaçamentos, raios, sombras, ícones (a forma, não o significado) e o tema Restyle (`src/theme/`).
 - O layout de cada tela: hierarquia visual, posição dos elementos, tamanhos e grade (desde que nenhum elemento listado abaixo suma).
 - Animações e microinterações (Reanimated), incluindo trocar, melhorar ou acrescentar transições.
-- Componentes visuais em `src/components/` e os `.tsx` de `src/features/*`: podem ser reescritos, divididos ou trocados por `@expo/ui`.
+- Componentes visuais em `src/components/` e o JSX das telas em `app/*.tsx`: podem ser reescritos, divididos ou trocados por `@expo/ui`.
 - Textos de apoio (subtítulos, mensagens) podem ser polidos, mas sempre em pt-BR e com o mesmo sentido.
 - Acessibilidade e legibilidade: contraste, áreas de toque, `accessibilityLabel`.
 
@@ -112,9 +113,9 @@ O redesign **só melhora a interface**. Ele não cria funcionalidades, não remo
 | Camada            | Arquivos                                                   | Por quê                                                                                                                                                                              |
 | ----------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Schema e dados    | `src/store/schema.ts`, `store.ts`, `seed.ts`, `queries.ts` | Tabelas `protocols` e `sessions`, os campos, os ids dos protocolos (`protocol-1` … `protocol-6`) e o banco `jejum.db` precisam ser compatíveis com os dados que já estão no aparelho |
-| Regras de negócio | `src/store/streak.ts`, `src/features/*/use*.ts`            | Cálculo de sequência, total, progresso, retomada de sessão e criação e encerramento de sessão                                                                                        |
+| Regras de negócio | `src/features/**/*.ts`                                     | Cálculo de sequência, total, progresso, retomada de sessão e criação e encerramento de sessão                                                                                        |
 | Serviços          | `src/services/notificationService.ts`                      | Canal, id e conteúdo da notificação de progresso                                                                                                                                     |
-| Rotas             | `app/*.tsx`                                                | Os caminhos `/`, `/jejum-ativo` (com o parâmetro `protocolId`) e `/historico`                                                                                                        |
+| Rotas             | nomes dos arquivos em `app/`                               | Os caminhos `/`, `/jejum-ativo` (com o parâmetro `protocolId`) e `/historico`                                                                                                        |
 | Plataforma        | `app.config.ts`                                            | Só Android, tema escuro único, pacote `com.mmdev11.fastic`                                                                                                                           |
 
 Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, um dado novo para exibir), trate isso como uma feature à parte, fora do redesign.
@@ -178,7 +179,7 @@ Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, 
 ### Checklist de aceite do redesign
 
 - [ ] Todos os itens 1.x, 2.x, 3.x e G.x acima continuam presentes e se comportando igual.
-- [ ] Nenhum arquivo da tabela "O que não pode mudar" foi alterado (`git diff --stat` só mostra `src/theme/`, `src/components/`, `src/features/**/*.tsx` e assets).
+- [ ] Nenhum arquivo da tabela "O que não pode mudar" foi alterado (`git diff --stat` só mostra `src/theme/`, `src/components/`, `app/*.tsx` e assets).
 - [ ] Dados que já estavam no aparelho aparecem corretamente depois da atualização: protocolos, protocolo personalizado salvo e histórico.
 - [ ] Os estados pouco vistos também foram desenhados: folha personalizada, seletor de ano aberto, jejum em andamento, jejum encerrado, item "Interrompido", lista vazia e tela de carregamento.
 - [ ] As capturas em `screenshot/` servem como base para comparar o antes e o depois.
