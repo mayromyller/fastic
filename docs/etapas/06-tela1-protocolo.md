@@ -11,13 +11,13 @@ Implementar a `ProtocolSelectionScreen` completa: grid 2x3 de `ProtocolCard` com
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `src/features/protocol-selection/ProtocolSelectionScreen.tsx` | Criar | Tela principal: SafeAreaView + ScrollView + grid |
-| `src/features/protocol-selection/ProtocolCard.tsx` | Criar | Card individual com IconCircle, valor, label |
-| `src/features/protocol-selection/CustomProtocolSheet.tsx` | Criar | BottomSheet Expo UI para criar protocolo personalizado |
-| `src/features/protocol-selection/useProtocolSelection.ts` | Criar | Hook: estado de seleção + navegação |
-| `app/index.tsx` | Modificar | Substituir placeholder por ProtocolSelectionScreen |
+| Arquivo                                                       | Ação      | Descrição                                              |
+| ------------------------------------------------------------- | --------- | ------------------------------------------------------ |
+| `src/features/protocol-selection/ProtocolSelectionScreen.tsx` | Criar     | Tela principal: SafeAreaView + ScrollView + grid       |
+| `src/features/protocol-selection/ProtocolCard.tsx`            | Criar     | Card individual com IconCircle, valor, label           |
+| `src/features/protocol-selection/CustomProtocolSheet.tsx`     | Criar     | BottomSheet Expo UI para criar protocolo personalizado |
+| `src/features/protocol-selection/useProtocolSelection.ts`     | Criar     | Hook: estado de seleção + navegação                    |
+| `app/index.tsx`                                               | Modificar | Substituir placeholder por ProtocolSelectionScreen     |
 
 ## Implementação
 
@@ -25,11 +25,16 @@ Implementar a `ProtocolSelectionScreen` completa: grid 2x3 de `ProtocolCard` com
 
 ```ts
 // src/features/protocol-selection/protocolIcons.ts
-import { Sun, Clock, Flame, Zap, Brain, SlidersHorizontal } from 'lucide-react-native';
-import type { LucideIcon } from 'lucide-react-native';
+import { Sun, Clock, Flame, Zap, Brain, SlidersHorizontal } from "lucide-react-native";
+import type { LucideIcon } from "lucide-react-native";
 
 export const protocolIconMap: Record<string, LucideIcon> = {
-  Sun, Clock, Flame, Zap, Brain, SlidersHorizontal,
+  Sun,
+  Clock,
+  Flame,
+  Zap,
+  Brain,
+  SlidersHorizontal,
 };
 ```
 
@@ -37,11 +42,11 @@ export const protocolIconMap: Record<string, LucideIcon> = {
 
 ```ts
 // src/features/protocol-selection/useProtocolSelection.ts
-import { useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useState } from "react";
+import { useRouter } from "expo-router";
 
 export function useProtocolSelection() {
-  const [selectedId, setSelectedId] = useState<string>('protocol-2'); // 16:8 pré-selecionado
+  const [selectedId, setSelectedId] = useState<string>("protocol-2"); // 16:8 pré-selecionado
   const router = useRouter();
 
   const selectProtocol = (protocolId: string) => {
@@ -49,7 +54,7 @@ export function useProtocolSelection() {
   };
 
   const startFast = () => {
-    router.push({ pathname: '/jejum-ativo', params: { protocolId: selectedId } });
+    router.push({ pathname: "/jejum-ativo", params: { protocolId: selectedId } });
   };
 
   return { selectedId, selectProtocol, startFast };
@@ -60,18 +65,18 @@ export function useProtocolSelection() {
 
 ```tsx
 // src/features/protocol-selection/ProtocolCard.tsx
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
   withTiming,
   useEffect,
-} from 'react-native-reanimated';
-import { Box, Text, Card } from '../../theme/components';
-import { IconCircle } from '../../components/IconCircle';
-import { accentColors } from '../../components/iconColors';
-import { protocolIconMap } from './protocolIcons';
+} from "react-native-reanimated";
+import { Box, Text, Card } from "../../theme/components";
+import { IconCircle } from "../../components/IconCircle";
+import { accentColors } from "../../components/iconColors";
+import { protocolIconMap } from "./protocolIcons";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -85,7 +90,15 @@ interface ProtocolCardProps {
   onPress: (id: string) => void;
 }
 
-export function ProtocolCard({ id, label, levelLabel, iconName, accent, isSelected, onPress }: ProtocolCardProps) {
+export function ProtocolCard({
+  id,
+  label,
+  levelLabel,
+  iconName,
+  accent,
+  isSelected,
+  onPress,
+}: ProtocolCardProps) {
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -94,24 +107,32 @@ export function ProtocolCard({ id, label, levelLabel, iconName, accent, isSelect
 
   const Icon = protocolIconMap[iconName] || protocolIconMap.Clock;
   const colors = accentColors[accent] || accentColors.muted;
-  const isCustom = accent === 'muted';
+  const isCustom = accent === "muted";
 
   return (
     <AnimatedPressable
-      onPressIn={() => { scale.value = withSpring(0.97); }}
-      onPressOut={() => { scale.value = withSpring(1); }}
+      onPressIn={() => {
+        scale.value = withSpring(0.97);
+      }}
+      onPressOut={() => {
+        scale.value = withSpring(1);
+      }}
       onPress={() => onPress(id)}
       style={animatedStyle}
     >
       <Card
-        variant={isSelected ? 'selected' : isCustom ? 'muted' : 'defaults'}
+        variant={isSelected ? "selected" : isCustom ? "muted" : "defaults"}
         style={isSelected ? styles.selectedGlow : undefined}
         alignItems="center"
         minHeight={160}
       >
         <IconCircle icon={Icon} bgColor={colors.bg} fgColor={colors.fg} size={64} />
-        <Text variant="cardValue" marginTop="m">{label}</Text>
-        <Text variant="overline" marginTop="xs">{levelLabel}</Text>
+        <Text variant="cardValue" marginTop="m">
+          {label}
+        </Text>
+        <Text variant="overline" marginTop="xs">
+          {levelLabel}
+        </Text>
       </Card>
     </AnimatedPressable>
   );
@@ -119,7 +140,7 @@ export function ProtocolCard({ id, label, levelLabel, iconName, accent, isSelect
 
 const styles = StyleSheet.create({
   selectedGlow: {
-    shadowColor: '#8B8DF2',
+    shadowColor: "#8B8DF2",
     shadowOpacity: 0.3,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 0 },
@@ -132,17 +153,17 @@ const styles = StyleSheet.create({
 
 ```tsx
 // src/features/protocol-selection/ProtocolSelectionScreen.tsx
-import { ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box, Text } from '../../theme/components';
-import { ProtocolCard } from './ProtocolCard';
-import { useProtocolSelection } from './useProtocolSelection';
-import { useTable } from 'tinybase/ui-react';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Box, Text } from "../../theme/components";
+import { ProtocolCard } from "./ProtocolCard";
+import { useProtocolSelection } from "./useProtocolSelection";
+import { useTable } from "tinybase/ui-react";
+import Animated, { FadeInDown } from "react-native-reanimated";
 
 export function ProtocolSelectionScreen() {
   const { selectedId, selectProtocol } = useProtocolSelection();
-  const protocols = useTable('protocols');
+  const protocols = useTable("protocols");
 
   const protocolIds = Object.keys(protocols);
 
@@ -150,7 +171,9 @@ export function ProtocolSelectionScreen() {
     <SafeAreaView style={{ flex: 1 }}>
       <Box flex={1} bg="mainBackground" paddingHorizontal="xl">
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text variant="screenTitle" marginTop="xl">Escolha um jejum</Text>
+          <Text variant="screenTitle" marginTop="xl">
+            Escolha um jejum
+          </Text>
           <Text variant="screenSubtitle" marginTop="xs" marginBottom="xl">
             Selecione a janela de jejum que melhor se adapta à sua rotina hoje.
           </Text>
@@ -162,7 +185,7 @@ export function ProtocolSelectionScreen() {
                 <Animated.View
                   key={id}
                   entering={FadeInDown.delay(index * 40).duration(400)}
-                  style={{ width: '48%' }}
+                  style={{ width: "48%" }}
                 >
                   <ProtocolCard
                     id={id}
@@ -190,12 +213,12 @@ O card "Personalizado" ao ser tocado abre um BottomSheet nativo do Android com c
 
 ```tsx
 // src/features/protocol-selection/CustomProtocolSheet.tsx
-import { Host } from '@expo/ui/jetpack-compose';
-import { BottomSheet } from '@expo/ui/jetpack-compose/BottomSheet';
-import { Box, Text } from '../../theme/components';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { useState } from 'react';
-import { Pressable } from 'react-native';
+import { Host } from "@expo/ui/jetpack-compose";
+import { BottomSheet } from "@expo/ui/jetpack-compose/BottomSheet";
+import { Box, Text } from "../../theme/components";
+import { PrimaryButton } from "../../components/PrimaryButton";
+import { useState } from "react";
+import { Pressable } from "react-native";
 
 interface CustomProtocolSheetProps {
   visible: boolean;
@@ -209,12 +232,11 @@ export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtoc
 
   return (
     <Host style={{ flex: 1 }}>
-      <BottomSheet
-        visible={visible}
-        onDismiss={onDismiss}
-      >
+      <BottomSheet visible={visible} onDismiss={onDismiss}>
         <Box padding="xl" gap="l">
-          <Text variant="screenTitle" style={{ fontSize: 24 }}>Jejum Personalizado</Text>
+          <Text variant="screenTitle" style={{ fontSize: 24 }}>
+            Jejum Personalizado
+          </Text>
           <Text variant="body">Defina as horas de jejum e alimentação.</Text>
 
           {/* Campos de entrada — usando Restyle + Pressable para +/- */}
@@ -223,13 +245,29 @@ export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtoc
               <Text variant="body">Horas de Jejum</Text>
               <Box flexDirection="row" alignItems="center" gap="m">
                 <Pressable onPress={() => setFastHours(Math.max(1, fastHours - 1))}>
-                  <Box width={36} height={36} borderRadius="s" backgroundColor="cardBackground" justifyContent="center" alignItems="center">
+                  <Box
+                    width={36}
+                    height={36}
+                    borderRadius="s"
+                    backgroundColor="cardBackground"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
                     <Text variant="buttonLabel">-</Text>
                   </Box>
                 </Pressable>
-                <Text variant="statNumber" style={{ width: 48, textAlign: 'center' }}>{fastHours}</Text>
+                <Text variant="statNumber" style={{ width: 48, textAlign: "center" }}>
+                  {fastHours}
+                </Text>
                 <Pressable onPress={() => setFastHours(fastHours + 1)}>
-                  <Box width={36} height={36} borderRadius="s" backgroundColor="cardBackground" justifyContent="center" alignItems="center">
+                  <Box
+                    width={36}
+                    height={36}
+                    borderRadius="s"
+                    backgroundColor="cardBackground"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
                     <Text variant="buttonLabel">+</Text>
                   </Box>
                 </Pressable>
@@ -240,13 +278,29 @@ export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtoc
               <Text variant="body">Horas de Alimentação</Text>
               <Box flexDirection="row" alignItems="center" gap="m">
                 <Pressable onPress={() => setEatHours(Math.max(1, eatHours - 1))}>
-                  <Box width={36} height={36} borderRadius="s" backgroundColor="cardBackground" justifyContent="center" alignItems="center">
+                  <Box
+                    width={36}
+                    height={36}
+                    borderRadius="s"
+                    backgroundColor="cardBackground"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
                     <Text variant="buttonLabel">-</Text>
                   </Box>
                 </Pressable>
-                <Text variant="statNumber" style={{ width: 48, textAlign: 'center' }}>{eatHours}</Text>
+                <Text variant="statNumber" style={{ width: 48, textAlign: "center" }}>
+                  {eatHours}
+                </Text>
                 <Pressable onPress={() => setEatHours(Math.min(23, eatHours + 1))}>
-                  <Box width={36} height={36} borderRadius="s" backgroundColor="cardBackground" justifyContent="center" alignItems="center">
+                  <Box
+                    width={36}
+                    height={36}
+                    borderRadius="s"
+                    backgroundColor="cardBackground"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
                     <Text variant="buttonLabel">+</Text>
                   </Box>
                 </Pressable>
@@ -254,10 +308,7 @@ export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtoc
             </Box>
           </Box>
 
-          <PrimaryButton
-            label="Salvar Protocolo"
-            onPress={() => onSave(fastHours, eatHours)}
-          />
+          <PrimaryButton label="Salvar Protocolo" onPress={() => onSave(fastHours, eatHours)} />
         </Box>
       </BottomSheet>
     </Host>
@@ -271,7 +322,7 @@ export function CustomProtocolSheet({ visible, onDismiss, onSave }: CustomProtoc
 
 ```tsx
 // app/index.tsx
-import { ProtocolSelectionScreen } from '../src/features/protocol-selection/ProtocolSelectionScreen';
+import { ProtocolSelectionScreen } from "../src/features/protocol-selection/ProtocolSelectionScreen";
 
 export default function ProtocolSelection() {
   return <ProtocolSelectionScreen />;
@@ -292,6 +343,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] 6 cards renderizados em grid 2x3
 - [ ] Card "16:8" aparece pré-selecionado com borda `#8B8DF2`
 - [ ] Card "Personalizado" tem opacidade ~0.6 e não exibe valor numérico

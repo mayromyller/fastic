@@ -10,12 +10,12 @@ Nenhuma etapa anterior. Esta é a primeira etapa.
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `fastic/` | Criar | Projeto Expo via `create-expo-app` |
+| Arquivo                  | Ação      | Descrição                                                     |
+| ------------------------ | --------- | ------------------------------------------------------------- |
+| `fastic/`                | Criar     | Projeto Expo via `create-expo-app`                            |
 | `fastic/babel.config.js` | Modificar | Adicionar `react-native-reanimated/plugin` como último plugin |
-| `fastic/tsconfig.json` | Verificar | `strict: true` habilitado |
-| `fastic/app.json` | Verificar | Configuração Android, statusBar light, edge-to-edge |
+| `fastic/tsconfig.json`   | Verificar | `strict: true` habilitado                                     |
+| `fastic/app.json`        | Verificar | Configuração Android, statusBar light, edge-to-edge           |
 
 ## Implementação
 
@@ -49,8 +49,8 @@ bun add @shopify/restyle tinybase lucide-react-native
 module.exports = function (api) {
   api.cache(true);
   return {
-    presets: ['babel-preset-expo'],
-    plugins: ['react-native-reanimated/plugin'], // MUST be last
+    presets: ["babel-preset-expo"],
+    plugins: ["react-native-reanimated/plugin"], // MUST be last
   };
 };
 ```
@@ -72,10 +72,7 @@ module.exports = function (api) {
       },
       "edgeToEdgeEnabled": true
     },
-    "plugins": [
-      "expo-router",
-      "expo-font"
-    ]
+    "plugins": ["expo-router", "expo-font"]
   }
 }
 ```
@@ -104,6 +101,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] `npx expo start` não retorna erros
 - [ ] `react-native-reanimated/plugin` é o último item do array `plugins`
 - [ ] `expo-router/entry` está configurado no `main` do package.json

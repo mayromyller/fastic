@@ -10,11 +10,11 @@ Implementar o tema completo do `@shopify/restyle` com cores, tipografia, espaça
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `src/theme/theme.ts` | Criar | Tema completo: palette, colors, spacing, borderRadii, textVariants, cardVariants |
-| `src/theme/components.ts` | Criar | Box, Text, Card exportados com tipagem do tema |
-| `src/theme/fonts.ts` | Criar | Carregamento das fontes Plus Jakarta Sans + Hanken Grotesk |
+| Arquivo                   | Ação  | Descrição                                                                        |
+| ------------------------- | ----- | -------------------------------------------------------------------------------- |
+| `src/theme/theme.ts`      | Criar | Tema completo: palette, colors, spacing, borderRadii, textVariants, cardVariants |
+| `src/theme/components.ts` | Criar | Box, Text, Card exportados com tipagem do tema                                   |
+| `src/theme/fonts.ts`      | Criar | Carregamento das fontes Plus Jakarta Sans + Hanken Grotesk                       |
 
 ## Implementação
 
@@ -22,15 +22,12 @@ Implementar o tema completo do `@shopify/restyle` com cores, tipografia, espaça
 
 ```ts
 // src/theme/fonts.ts
-import {
-  useFonts,
-  PlusJakartaSans_800ExtraBold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+import { useFonts, PlusJakartaSans_800ExtraBold } from "@expo-google-fonts/plus-jakarta-sans";
 import {
   HankenGrotesk_400Regular,
   HankenGrotesk_500Medium,
   HankenGrotesk_700Bold,
-} from '@expo-google-fonts/hanken-grotesk';
+} from "@expo-google-fonts/hanken-grotesk";
 
 export function useCustomFonts() {
   const [loaded, error] = useFonts({
@@ -59,42 +56,42 @@ Copiar o conteúdo completo da seção 4 do project.md para `src/theme/theme.ts`
 
 ```ts
 // src/theme/theme.ts
-import { createTheme } from '@shopify/restyle';
+import { createTheme } from "@shopify/restyle";
 
 const palette = {
-  mainBackground: '#0F111A',
-  backgroundElevated: '#1A1C29',
-  cardDefault: '#2B2E42',
-  cardMuted: '#272A3D',
-  cardBorderDefault: '#33364D',
-  statCardBackground: '#1E293B',
-  ringTrackBackground: '#2B2C37',
+  mainBackground: "#0F111A",
+  backgroundElevated: "#1A1C29",
+  cardDefault: "#2B2E42",
+  cardMuted: "#272A3D",
+  cardBorderDefault: "#33364D",
+  statCardBackground: "#1E293B",
+  ringTrackBackground: "#2B2C37",
 
-  indigo50: '#E1E0FF',
-  indigo100: '#C0C1FF',
-  indigoRing: '#BCC2FF',
-  indigoBorder: '#8B8DF2',
-  indigoButton: '#6063EE',
-  indigoPill: '#4648D4',
+  indigo50: "#E1E0FF",
+  indigo100: "#C0C1FF",
+  indigoRing: "#BCC2FF",
+  indigoBorder: "#8B8DF2",
+  indigoButton: "#6063EE",
+  indigoPill: "#4648D4",
 
-  orangeIconBg: '#FFDBCA',
-  orangeIconFg: '#9D4300',
-  orangeStreak: '#FD761A',
+  orangeIconBg: "#FFDBCA",
+  orangeIconFg: "#9D4300",
+  orangeStreak: "#FD761A",
 
-  tealIconBg: '#ACEDFF',
-  tealIconFg: '#006577',
+  tealIconBg: "#ACEDFF",
+  tealIconFg: "#006577",
 
-  greenBg: '#34D399',
-  green: '#10B981',
+  greenBg: "#34D399",
+  green: "#10B981",
 
-  redBg: '#FFDAD6',
-  red: '#BA1A1A',
+  redBg: "#FFDAD6",
+  red: "#BA1A1A",
 
-  white: '#FFFFFF',
-  gray100: '#E2E2E9',
-  gray200: '#C7C6D4',
-  gray300: '#94A3B8',
-  gray400: '#6B7280',
+  white: "#FFFFFF",
+  gray100: "#E2E2E9",
+  gray200: "#C7C6D4",
+  gray300: "#94A3B8",
+  gray400: "#6B7280",
 };
 
 const theme = createTheme({
@@ -127,7 +124,7 @@ const theme = createTheme({
     danger: palette.red,
     dangerBg: palette.redBg,
     white: palette.white,
-    transparent: 'transparent',
+    transparent: "transparent",
   },
   spacing: {
     xxs: 4,
@@ -147,30 +144,36 @@ const theme = createTheme({
     pill: 999,
   },
   textVariants: {
-    screenTitle: { fontSize: 32, fontWeight: '800', color: 'textPrimary', lineHeight: 38 },
-    screenSubtitle: { fontSize: 16, fontWeight: '400', color: 'textSecondary', lineHeight: 22 },
-    heroNumber: { fontSize: 64, fontWeight: '800', color: 'textPrimary' },
-    statNumber: { fontSize: 36, fontWeight: '800', color: 'textPrimary' },
-    statLabel: { fontSize: 14, fontWeight: '500', color: 'textMuted' },
-    cardValue: { fontSize: 28, fontWeight: '800', color: 'textPrimary' },
-    overline: { fontSize: 12, fontWeight: '700', color: 'textLabel', letterSpacing: 0.8, textTransform: 'uppercase' },
-    body: { fontSize: 16, fontWeight: '400', color: 'textSecondary', lineHeight: 22 },
-    badge: { fontSize: 13, fontWeight: '700', color: 'brandPrimaryLight' },
-    buttonLabel: { fontSize: 16, fontWeight: '700', color: 'white' },
-    linkLabel: { fontSize: 15, fontWeight: '500', color: 'textSecondary' },
-    defaults: { fontSize: 16, color: 'textPrimary' },
+    screenTitle: { fontSize: 32, fontWeight: "800", color: "textPrimary", lineHeight: 38 },
+    screenSubtitle: { fontSize: 16, fontWeight: "400", color: "textSecondary", lineHeight: 22 },
+    heroNumber: { fontSize: 64, fontWeight: "800", color: "textPrimary" },
+    statNumber: { fontSize: 36, fontWeight: "800", color: "textPrimary" },
+    statLabel: { fontSize: 14, fontWeight: "500", color: "textMuted" },
+    cardValue: { fontSize: 28, fontWeight: "800", color: "textPrimary" },
+    overline: {
+      fontSize: 12,
+      fontWeight: "700",
+      color: "textLabel",
+      letterSpacing: 0.8,
+      textTransform: "uppercase",
+    },
+    body: { fontSize: 16, fontWeight: "400", color: "textSecondary", lineHeight: 22 },
+    badge: { fontSize: 13, fontWeight: "700", color: "brandPrimaryLight" },
+    buttonLabel: { fontSize: 16, fontWeight: "700", color: "white" },
+    linkLabel: { fontSize: 15, fontWeight: "500", color: "textSecondary" },
+    defaults: { fontSize: 16, color: "textPrimary" },
   },
   cardVariants: {
     defaults: {
-      borderRadius: 'xl',
-      padding: 'l',
-      backgroundColor: 'cardBackground',
+      borderRadius: "xl",
+      padding: "l",
+      backgroundColor: "cardBackground",
       borderWidth: 1,
-      borderColor: 'cardBorderDefault',
+      borderColor: "cardBorderDefault",
     },
-    selected: { borderWidth: 2, borderColor: 'cardBorderSelected' },
-    muted: { backgroundColor: 'cardBackgroundMuted', opacity: 0.6, borderWidth: 0 },
-    stat: { backgroundColor: 'statCardBackground', borderWidth: 0 },
+    selected: { borderWidth: 2, borderColor: "cardBorderSelected" },
+    muted: { backgroundColor: "cardBackgroundMuted", opacity: 0.6, borderWidth: 0 },
+    stat: { backgroundColor: "statCardBackground", borderWidth: 0 },
   },
 });
 
@@ -182,33 +185,39 @@ export default theme;
 
 ```ts
 // src/theme/components.ts
-import { createBox, createText, createRestyleComponent, createVariant, VariantProps } from '@shopify/restyle';
-import type { ComponentProps } from 'react';
-import { Theme } from './theme';
+import {
+  createBox,
+  createText,
+  createRestyleComponent,
+  createVariant,
+  VariantProps,
+} from "@shopify/restyle";
+import type { ComponentProps } from "react";
+import { Theme } from "./theme";
 
 export const Box = createBox<Theme>();
 export const Text = createText<Theme>();
 
 export const Card = createRestyleComponent<
-  VariantProps<Theme, 'cardVariants'> & ComponentProps<typeof Box>,
+  VariantProps<Theme, "cardVariants"> & ComponentProps<typeof Box>,
   Theme
->([createVariant({ themeKey: 'cardVariants' })], Box);
+>([createVariant({ themeKey: "cardVariants" })], Box);
 ```
 
 ### 4. Mapeamento de fontes por variante
 
-| textVariant | fontFamily | fontWeight | Uso |
-|---|---|---|---|
-| `screenTitle` | PlusJakartaSans_800ExtraBold | 800 | Títulos de tela |
-| `heroNumber` | PlusJakartaSans_800ExtraBold | 800 | Número grande do ring |
-| `statNumber` | PlusJakartaSans_800ExtraBold | 800 | Stats do histórico |
-| `cardValue` | PlusJakartaSans_800ExtraBold | 800 | Valores nos cards |
-| `overline` | HankenGrotesk_700Bold | 700 | Labels uppercase |
-| `body` | HankenGrotesk_400Regular | 400 | Texto corrido |
-| `badge` | HankenGrotesk_700Bold | 700 | Badges de protocolo |
-| `buttonLabel` | HankenGrotesk_700Bold | 700 | Botões |
-| `linkLabel` | HankenGrotesk_500Medium | 500 | Links secundários |
-| `statLabel` | HankenGrotesk_500Medium | 500 | Labels dos stats (NÃO uppercase) |
+| textVariant   | fontFamily                   | fontWeight | Uso                              |
+| ------------- | ---------------------------- | ---------- | -------------------------------- |
+| `screenTitle` | PlusJakartaSans_800ExtraBold | 800        | Títulos de tela                  |
+| `heroNumber`  | PlusJakartaSans_800ExtraBold | 800        | Número grande do ring            |
+| `statNumber`  | PlusJakartaSans_800ExtraBold | 800        | Stats do histórico               |
+| `cardValue`   | PlusJakartaSans_800ExtraBold | 800        | Valores nos cards                |
+| `overline`    | HankenGrotesk_700Bold        | 700        | Labels uppercase                 |
+| `body`        | HankenGrotesk_400Regular     | 400        | Texto corrido                    |
+| `badge`       | HankenGrotesk_700Bold        | 700        | Badges de protocolo              |
+| `buttonLabel` | HankenGrotesk_700Bold        | 700        | Botões                           |
+| `linkLabel`   | HankenGrotesk_500Medium      | 500        | Links secundários                |
+| `statLabel`   | HankenGrotesk_500Medium      | 500        | Labels dos stats (NÃO uppercase) |
 
 ## Validação
 
@@ -225,6 +234,7 @@ export const Card = createRestyleComponent<
 ```
 
 Checklist:
+
 - [ ] Fundo renderiza com cor `#0F111A`
 - [ ] Título usa Plus Jakarta Sans (verificar visualmente)
 - [ ] Card com variant `selected` mostra borda indigo + glow

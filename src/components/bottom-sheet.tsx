@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useWindowDimensions } from 'react-native';
-import { Host, RNHostView } from '@expo/ui';
-import { Column, ModalBottomSheet, type ModalBottomSheetRef } from '@expo/ui/jetpack-compose';
-import { padding } from '@expo/ui/jetpack-compose/modifiers';
-import { Box, Text } from '../theme/components';
-import { palette } from '../theme/theme';
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useWindowDimensions } from "react-native";
+import { Host, RNHostView } from "@expo/ui";
+import { Column, ModalBottomSheet, type ModalBottomSheetRef } from "@expo/ui/jetpack-compose";
+import { padding } from "@expo/ui/jetpack-compose/modifiers";
+import { Box, Text } from "../theme/components";
+import { palette } from "../theme/theme";
 
 interface BottomSheetProps {
   visible: boolean;
@@ -42,7 +42,7 @@ export function BottomSheet({ visible, onDismiss, title, caption, children }: Bo
   if (!mounted) return null;
 
   return (
-    <Host colorScheme="light" style={{ position: 'absolute' }} pointerEvents="none">
+    <Host colorScheme="light" style={{ position: "absolute" }} pointerEvents="none">
       <ModalBottomSheet
         ref={sheetRef}
         onDismissRequest={onDismiss}
@@ -55,7 +55,11 @@ export function BottomSheet({ visible, onDismiss, title, caption, children }: Bo
             {/* Com matchContents o RN mede pelo conteúdo: a largura fixa faz as linhas ocuparem a folha toda. */}
             <Box width={width - SIDE_PADDING * 2} paddingBottom="s6">
               <Text variant="title">{title}</Text>
-              {caption && <Text variant="caption" marginTop="s1" marginBottom="s2">{caption}</Text>}
+              {caption && (
+                <Text variant="caption" marginTop="s1" marginBottom="s2">
+                  {caption}
+                </Text>
+              )}
               {children}
             </Box>
           </RNHostView>

@@ -1,4 +1,4 @@
-import { Easing, ReduceMotion } from 'react-native-reanimated';
+import { Easing, ReduceMotion } from "react-native-reanimated";
 
 // Movimento do DS: ease-out expo, sem mola nem overshoot. Reduce motion = corte seco.
 export const duration = {

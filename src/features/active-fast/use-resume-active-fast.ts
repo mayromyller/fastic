@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
-import * as Notifications from 'expo-notifications';
-import { usePathname, useRootNavigationState, useRouter, type Href } from 'expo-router';
-import { activeFastPath } from '../../services/notificationService';
-import { findActiveSession } from '../../store/sessions';
-import { store } from '../../store/store';
+import { useCallback, useEffect, useRef } from "react";
+import * as Notifications from "expo-notifications";
+import { usePathname, useRootNavigationState, useRouter, type Href } from "expo-router";
+import { activeFastPath } from "../../services/notificationService";
+import { findActiveSession } from "../../store/sessions";
+import { store } from "../../store/store";
 
 // Leva o usuário ao jejum em andamento ao abrir o app (ícone ou notificação),
 // em vez de começar na escolha de protocolo.
@@ -20,10 +20,10 @@ export function useResumeActiveFast(appReady: boolean) {
   // O deep link da notificação fixa pode já ter aberto a tela: não empilha outra.
   const openActiveFast = useCallback(
     (path: string) => {
-      if (pathnameRef.current === '/jejum-ativo') return;
+      if (pathnameRef.current === "/jejum-ativo") return;
       router.push(path as Href);
     },
-    [router]
+    [router],
   );
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export function useResumeActiveFast(appReady: boolean) {
 
     const handle = (response: Notifications.NotificationResponse) => {
       const url = response.notification.request.content.data?.url;
-      if (typeof url !== 'string') return;
+      if (typeof url !== "string") return;
       Notifications.clearLastNotificationResponse();
       openActiveFast(url);
     };

@@ -1,1 +1,209 @@
-{".claude/settings.json":{"size":71,"mtime_ns":1784504060070165140,"word_count":7,"hashes":{".claude/settings.json":"b208feacaf028aad748a0e7b59ccdc34056374d0af8a217950af458521a94656"}},".vscode/settings.json":{"size":194,"mtime_ns":1785102985529110272,"word_count":13,"hashes":{".vscode/settings.json":"4ca3ac18a229aa9aec24dba92ab3808c3a72c8dd0d050d53d89ea189bf8478e1"}},"AGENTS.md":{"size":118,"mtime_ns":1784504060068532041,"word_count":15,"hashes":{"agents.md":"4c7405bbbe573df3e8f5f97f5b19f1f81491c2ccd464de5644ac1c5480078bb7"}},"App.tsx":{"size":422,"mtime_ns":1785103035155511862,"word_count":51},"CLAUDE.md":{"size":11,"mtime_ns":1784504060070165140,"word_count":1,"hashes":{"claude.md":"1bc407b3dec76c32f03d0e5e2d064ceae04ede1709e79f8ce2383f5b4092e7a6"}},"app.json":{"size":1021,"mtime_ns":1785077043596031903,"word_count":70,"hashes":{"app.json":"60cf96d85f85f2752536fa9083703dd7c7612d53ee2751121d4589616f5eedc9"}},"app/_layout.tsx":{"size":1585,"mtime_ns":1785103371774844009,"word_count":158},"app/historico.tsx":{"size":138,"mtime_ns":1784510451734186569,"word_count":15},"app/index.tsx":{"size":189,"mtime_ns":1784507234424643739,"word_count":15},"app/jejum-ativo.tsx":{"size":154,"mtime_ns":1784509183505394192,"word_count":15},"assets/android-icon-background.png":{"size":17549,"mtime_ns":1784504013959453670,"word_count":717,"hashes":{"assets/android-icon-background.png":"8ea3e49e0e2b4d5b2b179c8e08dca98e0f1879857b7c55e391103763f5961adf"}},"assets/android-icon-foreground.png":{"size":78796,"mtime_ns":1784504013961533170,"word_count":3187,"hashes":{"assets/android-icon-foreground.png":"7ffada7181215247a8b14591e027e5df15418c94aeefe6e63d4bf785d61a7b8b"}},"assets/android-icon-monochrome.png":{"size":4140,"mtime_ns":1784504013961808922,"word_count":128,"hashes":{"assets/android-icon-monochrome.png":"b163145721a91d060110565c2b5f1146ee44799bef850c3321a59a1c9acca8ae"}},"assets/favicon.png":{"size":1129,"mtime_ns":1784504013964311098,"word_count":38,"hashes":{"assets/favicon.png":"359ec07063e18c564d16a1e83335f25e95987a61ecc684a1f8a44b6418421b92"}},"assets/icon.png":{"size":393493,"mtime_ns":1784504013972486608,"word_count":14079,"hashes":{"assets/icon.png":"dcf71b90777360f6a9c3922f3d391a4e12ab081ed55d4faa4c878e5022b922bd"}},"assets/splash-icon.png":{"size":17547,"mtime_ns":1784504013972808856,"word_count":709,"hashes":{"assets/splash-icon.png":"a6413e5cf66f24aed9738b12101288412ae954ca474abb1b22f499cfb5c670a6"}},"babel.config.js":{"size":157,"mtime_ns":1784504171008874232,"word_count":14},"eas.json":{"size":344,"mtime_ns":1784516701167444864,"word_count":35,"hashes":{"eas.json":"4e9458592c91a73757a4b57265dff6c98b1b23c64354c64fe89fa482a2b731dd"}},"index.ts":{"size":307,"mtime_ns":1784504013972808856,"word_count":43},"package.json":{"size":1120,"mtime_ns":1785076828362768397,"word_count":80,"hashes":{"package.json":"68658514e94065bf4b0d252c033f50bc4a886ee4d56fe1773765dd70ef449dbd"}},"src/components/IconCircle.tsx":{"size":629,"mtime_ns":1784507103063186218,"word_count":69},"src/components/PrimaryButton.tsx":{"size":2006,"mtime_ns":1784512348623124086,"word_count":212},"src/components/iconColors.ts":{"size":361,"mtime_ns":1784508033886548596,"word_count":53},"src/features/active-fast/ActiveFastScreen.tsx":{"size":4496,"mtime_ns":1784513089241074247,"word_count":458},"src/features/active-fast/FastingRing.tsx":{"size":2818,"mtime_ns":1784509447658545297,"word_count":252},"src/features/active-fast/useActiveFast.ts":{"size":4347,"mtime_ns":1784516344258466429,"word_count":395},"src/features/history/HistoryEntryCard.tsx":{"size":1704,"mtime_ns":1784511204340207670,"word_count":131},"src/features/history/HistoryScreen.tsx":{"size":5401,"mtime_ns":1784513112597687035,"word_count":414},"src/features/history/MonthPillSelector.tsx":{"size":1351,"mtime_ns":1784510419453889566,"word_count":115},"src/features/history/StatCard.tsx":{"size":1035,"mtime_ns":1784510472178761893,"word_count":92},"src/features/history/YearPicker.tsx":{"size":3709,"mtime_ns":1784511837705456943,"word_count":281},"src/features/history/useFastingHistory.ts":{"size":1607,"mtime_ns":1784510413210030310,"word_count":186},"src/features/protocol-selection/CustomProtocolSheet.tsx":{"size":3449,"mtime_ns":1784509035387583290,"word_count":274},"src/features/protocol-selection/ProtocolCard.tsx":{"size":2212,"mtime_ns":1784513071731141619,"word_count":220},"src/features/protocol-selection/ProtocolSelectionScreen.tsx":{"size":3863,"mtime_ns":1785103087042993312,"word_count":304},"src/features/protocol-selection/protocolIcons.ts":{"size":260,"mtime_ns":1784507216115526011,"word_count":32},"src/features/protocol-selection/useProtocolSelection.ts":{"size":477,"mtime_ns":1784507217822443384,"word_count":57},"src/services/notificationService.ts":{"size":2350,"mtime_ns":1785076866718935562,"word_count":222},"src/store/queries.ts":{"size":488,"mtime_ns":1784506724796906447,"word_count":45},"src/store/schema.ts":{"size":647,"mtime_ns":1784506716467496883,"word_count":78},"src/store/seed.ts":{"size":1506,"mtime_ns":1784506753520907198,"word_count":152},"src/store/store.ts":{"size":803,"mtime_ns":1784511950589123916,"word_count":83},"src/store/streak.ts":{"size":229,"mtime_ns":1784506725622848169,"word_count":31},"src/theme/components.ts":{"size":457,"mtime_ns":1784504661878913572,"word_count":49},"src/theme/fonts.ts":{"size":463,"mtime_ns":1784504649059650417,"word_count":35},"src/theme/theme.ts":{"size":4448,"mtime_ns":1784504660704980522,"word_count":354},"tsconfig.json":{"size":85,"mtime_ns":1784504013954808965,"word_count":9,"hashes":{"tsconfig.json":"dde05123ac706434479f044f0a4099a4fbedef1077e4421a1f0c27e873bfe41f"}}}
+{
+  ".claude/settings.json": {
+    "size": 71,
+    "mtime_ns": 1784504060070165140,
+    "word_count": 7,
+    "hashes": {
+      ".claude/settings.json": "b208feacaf028aad748a0e7b59ccdc34056374d0af8a217950af458521a94656"
+    }
+  },
+  ".vscode/settings.json": {
+    "size": 194,
+    "mtime_ns": 1785102985529110272,
+    "word_count": 13,
+    "hashes": {
+      ".vscode/settings.json": "4ca3ac18a229aa9aec24dba92ab3808c3a72c8dd0d050d53d89ea189bf8478e1"
+    }
+  },
+  "AGENTS.md": {
+    "size": 118,
+    "mtime_ns": 1784504060068532041,
+    "word_count": 15,
+    "hashes": { "agents.md": "4c7405bbbe573df3e8f5f97f5b19f1f81491c2ccd464de5644ac1c5480078bb7" }
+  },
+  "App.tsx": { "size": 422, "mtime_ns": 1785103035155511862, "word_count": 51 },
+  "CLAUDE.md": {
+    "size": 11,
+    "mtime_ns": 1784504060070165140,
+    "word_count": 1,
+    "hashes": { "claude.md": "1bc407b3dec76c32f03d0e5e2d064ceae04ede1709e79f8ce2383f5b4092e7a6" }
+  },
+  "app.json": {
+    "size": 1021,
+    "mtime_ns": 1785077043596031903,
+    "word_count": 70,
+    "hashes": { "app.json": "60cf96d85f85f2752536fa9083703dd7c7612d53ee2751121d4589616f5eedc9" }
+  },
+  "app/_layout.tsx": { "size": 1585, "mtime_ns": 1785103371774844009, "word_count": 158 },
+  "app/historico.tsx": { "size": 138, "mtime_ns": 1784510451734186569, "word_count": 15 },
+  "app/index.tsx": { "size": 189, "mtime_ns": 1784507234424643739, "word_count": 15 },
+  "app/jejum-ativo.tsx": { "size": 154, "mtime_ns": 1784509183505394192, "word_count": 15 },
+  "assets/android-icon-background.png": {
+    "size": 17549,
+    "mtime_ns": 1784504013959453670,
+    "word_count": 717,
+    "hashes": {
+      "assets/android-icon-background.png": "8ea3e49e0e2b4d5b2b179c8e08dca98e0f1879857b7c55e391103763f5961adf"
+    }
+  },
+  "assets/android-icon-foreground.png": {
+    "size": 78796,
+    "mtime_ns": 1784504013961533170,
+    "word_count": 3187,
+    "hashes": {
+      "assets/android-icon-foreground.png": "7ffada7181215247a8b14591e027e5df15418c94aeefe6e63d4bf785d61a7b8b"
+    }
+  },
+  "assets/android-icon-monochrome.png": {
+    "size": 4140,
+    "mtime_ns": 1784504013961808922,
+    "word_count": 128,
+    "hashes": {
+      "assets/android-icon-monochrome.png": "b163145721a91d060110565c2b5f1146ee44799bef850c3321a59a1c9acca8ae"
+    }
+  },
+  "assets/favicon.png": {
+    "size": 1129,
+    "mtime_ns": 1784504013964311098,
+    "word_count": 38,
+    "hashes": {
+      "assets/favicon.png": "359ec07063e18c564d16a1e83335f25e95987a61ecc684a1f8a44b6418421b92"
+    }
+  },
+  "assets/icon.png": {
+    "size": 393493,
+    "mtime_ns": 1784504013972486608,
+    "word_count": 14079,
+    "hashes": {
+      "assets/icon.png": "dcf71b90777360f6a9c3922f3d391a4e12ab081ed55d4faa4c878e5022b922bd"
+    }
+  },
+  "assets/splash-icon.png": {
+    "size": 17547,
+    "mtime_ns": 1784504013972808856,
+    "word_count": 709,
+    "hashes": {
+      "assets/splash-icon.png": "a6413e5cf66f24aed9738b12101288412ae954ca474abb1b22f499cfb5c670a6"
+    }
+  },
+  "babel.config.js": { "size": 157, "mtime_ns": 1784504171008874232, "word_count": 14 },
+  "eas.json": {
+    "size": 344,
+    "mtime_ns": 1784516701167444864,
+    "word_count": 35,
+    "hashes": { "eas.json": "4e9458592c91a73757a4b57265dff6c98b1b23c64354c64fe89fa482a2b731dd" }
+  },
+  "index.ts": { "size": 307, "mtime_ns": 1784504013972808856, "word_count": 43 },
+  "package.json": {
+    "size": 1120,
+    "mtime_ns": 1785076828362768397,
+    "word_count": 80,
+    "hashes": { "package.json": "68658514e94065bf4b0d252c033f50bc4a886ee4d56fe1773765dd70ef449dbd" }
+  },
+  "src/components/IconCircle.tsx": {
+    "size": 629,
+    "mtime_ns": 1784507103063186218,
+    "word_count": 69
+  },
+  "src/components/PrimaryButton.tsx": {
+    "size": 2006,
+    "mtime_ns": 1784512348623124086,
+    "word_count": 212
+  },
+  "src/components/iconColors.ts": {
+    "size": 361,
+    "mtime_ns": 1784508033886548596,
+    "word_count": 53
+  },
+  "src/features/active-fast/ActiveFastScreen.tsx": {
+    "size": 4496,
+    "mtime_ns": 1784513089241074247,
+    "word_count": 458
+  },
+  "src/features/active-fast/FastingRing.tsx": {
+    "size": 2818,
+    "mtime_ns": 1784509447658545297,
+    "word_count": 252
+  },
+  "src/features/active-fast/useActiveFast.ts": {
+    "size": 4347,
+    "mtime_ns": 1784516344258466429,
+    "word_count": 395
+  },
+  "src/features/history/HistoryEntryCard.tsx": {
+    "size": 1704,
+    "mtime_ns": 1784511204340207670,
+    "word_count": 131
+  },
+  "src/features/history/HistoryScreen.tsx": {
+    "size": 5401,
+    "mtime_ns": 1784513112597687035,
+    "word_count": 414
+  },
+  "src/features/history/MonthPillSelector.tsx": {
+    "size": 1351,
+    "mtime_ns": 1784510419453889566,
+    "word_count": 115
+  },
+  "src/features/history/StatCard.tsx": {
+    "size": 1035,
+    "mtime_ns": 1784510472178761893,
+    "word_count": 92
+  },
+  "src/features/history/YearPicker.tsx": {
+    "size": 3709,
+    "mtime_ns": 1784511837705456943,
+    "word_count": 281
+  },
+  "src/features/history/useFastingHistory.ts": {
+    "size": 1607,
+    "mtime_ns": 1784510413210030310,
+    "word_count": 186
+  },
+  "src/features/protocol-selection/CustomProtocolSheet.tsx": {
+    "size": 3449,
+    "mtime_ns": 1784509035387583290,
+    "word_count": 274
+  },
+  "src/features/protocol-selection/ProtocolCard.tsx": {
+    "size": 2212,
+    "mtime_ns": 1784513071731141619,
+    "word_count": 220
+  },
+  "src/features/protocol-selection/ProtocolSelectionScreen.tsx": {
+    "size": 3863,
+    "mtime_ns": 1785103087042993312,
+    "word_count": 304
+  },
+  "src/features/protocol-selection/protocolIcons.ts": {
+    "size": 260,
+    "mtime_ns": 1784507216115526011,
+    "word_count": 32
+  },
+  "src/features/protocol-selection/useProtocolSelection.ts": {
+    "size": 477,
+    "mtime_ns": 1784507217822443384,
+    "word_count": 57
+  },
+  "src/services/notificationService.ts": {
+    "size": 2350,
+    "mtime_ns": 1785076866718935562,
+    "word_count": 222
+  },
+  "src/store/queries.ts": { "size": 488, "mtime_ns": 1784506724796906447, "word_count": 45 },
+  "src/store/schema.ts": { "size": 647, "mtime_ns": 1784506716467496883, "word_count": 78 },
+  "src/store/seed.ts": { "size": 1506, "mtime_ns": 1784506753520907198, "word_count": 152 },
+  "src/store/store.ts": { "size": 803, "mtime_ns": 1784511950589123916, "word_count": 83 },
+  "src/store/streak.ts": { "size": 229, "mtime_ns": 1784506725622848169, "word_count": 31 },
+  "src/theme/components.ts": { "size": 457, "mtime_ns": 1784504661878913572, "word_count": 49 },
+  "src/theme/fonts.ts": { "size": 463, "mtime_ns": 1784504649059650417, "word_count": 35 },
+  "src/theme/theme.ts": { "size": 4448, "mtime_ns": 1784504660704980522, "word_count": 354 },
+  "tsconfig.json": {
+    "size": 85,
+    "mtime_ns": 1784504013954808965,
+    "word_count": 9,
+    "hashes": {
+      "tsconfig.json": "dde05123ac706434479f044f0a4099a4fbedef1077e4421a1f0c27e873bfe41f"
+    }
+  }
+}

@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Pressable } from 'react-native';
-import { Minus, Plus } from 'lucide-react-native';
-import { Box, Text } from '../../theme/components';
-import { palette } from '../../theme/theme';
-import { BottomSheet } from '../../components/bottom-sheet';
-import { Button } from '../../components/button';
-import { Ruler } from '../../components/ruler';
+import { useEffect, useState } from "react";
+import { Pressable } from "react-native";
+import { Minus, Plus } from "lucide-react-native";
+import { Box, Text } from "../../theme/components";
+import { palette } from "../../theme/theme";
+import { BottomSheet } from "../../components/bottom-sheet";
+import { Button } from "../../components/button";
+import { Ruler } from "../../components/ruler";
 
 interface CustomProtocolSheetProps {
   visible: boolean;
@@ -24,15 +24,20 @@ interface StepperButtonProps {
 
 function StepperButton({ icon: Icon, label, disabled, onPress }: StepperButtonProps) {
   return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
       {({ pressed }) => (
         <Box
           width={44}
           height={44}
           borderRadius="md"
           borderWidth={1.5}
-          borderColor={disabled ? 'line' : 'lineStrong'}
-          backgroundColor={pressed ? 'surfaceRaised' : 'transparent'}
+          borderColor={disabled ? "line" : "lineStrong"}
+          backgroundColor={pressed ? "surfaceRaised" : "transparent"}
           alignItems="center"
           justifyContent="center"
         >
@@ -110,7 +115,13 @@ export function CustomProtocolSheet({
       caption={`${fastHours} h de jejum, ${eatHours} h de alimentação`}
     >
       <Box marginTop="s2">
-        <StepperRow label="Horas de jejum" unitLabel="horas de jejum" value={fastHours} min={1} onChange={setFastHours} />
+        <StepperRow
+          label="Horas de jejum"
+          unitLabel="horas de jejum"
+          value={fastHours}
+          min={1}
+          onChange={setFastHours}
+        />
         <StepperRow
           label="Horas de alimentação"
           unitLabel="horas de alimentação"

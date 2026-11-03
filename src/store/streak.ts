@@ -1,7 +1,7 @@
 // Chave do dia no fuso local (YYYY-MM-DD), a mesma base do agrupamento por mês.
 export function localDayKey(ts: number): string {
   const d = new Date(ts);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 // Dias seguidos, de hoje para trás, em que a meta foi batida. Um dia sem sessão quebra a

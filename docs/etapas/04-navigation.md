@@ -11,12 +11,12 @@ Configurar o Expo Router com Stack raiz (header oculto), ThemeProvider do Restyl
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `app/_layout.tsx` | Criar | Stack raiz + ThemeProvider + TinyBase Provider + initStore |
-| `app/index.tsx` | Criar | Rota "/" → placeholder da Tela 1 |
-| `app/jejum-ativo.tsx` | Criar | Rota "/jejum-ativo" → placeholder da Tela 2 |
-| `app/historico.tsx` | Criar | Rota "/historico" → placeholder da Tela 3 |
+| Arquivo               | Ação  | Descrição                                                  |
+| --------------------- | ----- | ---------------------------------------------------------- |
+| `app/_layout.tsx`     | Criar | Stack raiz + ThemeProvider + TinyBase Provider + initStore |
+| `app/index.tsx`       | Criar | Rota "/" → placeholder da Tela 1                           |
+| `app/jejum-ativo.tsx` | Criar | Rota "/jejum-ativo" → placeholder da Tela 2                |
+| `app/historico.tsx`   | Criar | Rota "/historico" → placeholder da Tela 3                  |
 
 ## Implementação
 
@@ -24,15 +24,15 @@ Configurar o Expo Router com Stack raiz (header oculto), ThemeProvider do Restyl
 
 ```tsx
 // app/_layout.tsx
-import { Stack } from 'expo-router';
-import { ThemeProvider } from '@shopify/restyle';
-import { Provider } from 'tinybase/ui-react';
-import { store, initStore } from '../src/store/store';
-import theme from '../src/theme/theme';
-import { useCustomFonts } from '../src/theme/fonts';
-import { useEffect, useState } from 'react';
-import { Box } from '../src/theme/components';
-import { ActivityIndicator } from 'react-native';
+import { Stack } from "expo-router";
+import { ThemeProvider } from "@shopify/restyle";
+import { Provider } from "tinybase/ui-react";
+import { store, initStore } from "../src/store/store";
+import theme from "../src/theme/theme";
+import { useCustomFonts } from "../src/theme/fonts";
+import { useEffect, useState } from "react";
+import { Box } from "../src/theme/components";
+import { ActivityIndicator } from "react-native";
 
 export default function RootLayout() {
   const { loaded: fontsLoaded } = useCustomFonts();
@@ -64,13 +64,15 @@ export default function RootLayout() {
 
 ```tsx
 // app/index.tsx
-import { Box, Text } from '../src/theme/components';
+import { Box, Text } from "../src/theme/components";
 
 export default function ProtocolSelection() {
   return (
     <Box flex={1} bg="mainBackground" padding="xl" justifyContent="center">
       <Text variant="screenTitle">Escolha um jejum</Text>
-      <Text variant="screenSubtitle" marginTop="xs">Tela 1 — Em implementação</Text>
+      <Text variant="screenSubtitle" marginTop="xs">
+        Tela 1 — Em implementação
+      </Text>
     </Box>
   );
 }
@@ -78,8 +80,8 @@ export default function ProtocolSelection() {
 
 ```tsx
 // app/jejum-ativo.tsx
-import { Box, Text } from '../src/theme/components';
-import { useLocalSearchParams } from 'expo-router';
+import { Box, Text } from "../src/theme/components";
+import { useLocalSearchParams } from "expo-router";
 
 export default function ActiveFast() {
   const { protocolId } = useLocalSearchParams<{ protocolId: string }>();
@@ -87,7 +89,9 @@ export default function ActiveFast() {
   return (
     <Box flex={1} bg="mainBackground" justifyContent="center" alignItems="center">
       <Text variant="screenTitle">Próximo Jejum</Text>
-      <Text variant="body" marginTop="s">Protocolo: {protocolId}</Text>
+      <Text variant="body" marginTop="s">
+        Protocolo: {protocolId}
+      </Text>
     </Box>
   );
 }
@@ -95,13 +99,15 @@ export default function ActiveFast() {
 
 ```tsx
 // app/historico.tsx
-import { Box, Text } from '../src/theme/components';
+import { Box, Text } from "../src/theme/components";
 
 export default function History() {
   return (
     <Box flex={1} bg="mainBackground" padding="xl" justifyContent="center">
       <Text variant="screenTitle">Histórico de Jejum</Text>
-      <Text variant="body" marginTop="s">Tela 3 — Em implementação</Text>
+      <Text variant="body" marginTop="s">
+        Tela 3 — Em implementação
+      </Text>
     </Box>
   );
 }
@@ -120,6 +126,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] Rota `/` renderiza placeholder Tela 1
 - [ ] Rota `/jejum-ativo` lê `protocolId` via params
 - [ ] Rota `/historico` renderiza placeholder Tela 3

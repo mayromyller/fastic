@@ -1,4 +1,4 @@
-import { Box, Text } from '../../theme/components';
+import { Box, Text } from "../../theme/components";
 
 interface HistorySummaryProps {
   totalFasts: number;
@@ -18,14 +18,20 @@ export function HistorySummary({ totalFasts, currentStreak }: HistorySummaryProp
     >
       <Box>
         <Text variant="summary">{totalFasts}</Text>
-        <Text variant="caption" marginTop="s1">Total de jejuns</Text>
+        <Text variant="caption" marginTop="s1">
+          Total de jejuns
+        </Text>
       </Box>
       <Box>
         <Box flexDirection="row" alignItems="baseline" gap="s1">
           <Text variant="summary">{currentStreak}</Text>
-          <Text variant="body" color="inkMuted">{currentStreak === 1 ? 'dia' : 'dias'}</Text>
+          <Text variant="body" color="inkMuted">
+            {currentStreak === 1 ? "dia" : "dias"}
+          </Text>
         </Box>
-        <Text variant="caption" marginTop="s1">Sequência atual</Text>
+        <Text variant="caption" marginTop="s1">
+          Sequência atual
+        </Text>
       </Box>
     </Box>
   );

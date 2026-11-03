@@ -3,6 +3,7 @@
 > **Como usar este documento:** cole este arquivo inteiro como prompt para um agente de codificação (Claude Code ou similar). Ele contém todo o contexto visual e técnico necessário para implementar as 3 telas abaixo **sem depender das imagens originais** — cores, textos, ícones, dados e comportamento foram extraídos e documentados explicitamente. Onde uma informação não podia ser extraída com certeza absoluta (espaçamento exato, alguns estados de tela), isso está sinalizado como estimativa ou extrapolação, nunca apresentado como fato.
 >
 > **Imagens de referência:** as capturas de tela originais estão na pasta `references/`:
+>
 > - `references/Html → Body.png` — Tela 1: Seleção de Protocolo
 > - `references/Html → Body-1.png` — Tela 2: Cronômetro / Próximo Jejum
 > - `references/Html → Body-2.png` — Tela 3: Histórico de Jejum
@@ -29,18 +30,18 @@ Implemente um aplicativo Expo em TypeScript chamado `fastic` seguindo todas as e
 
 ## 2. Stack técnica obrigatória
 
-| Camada | Tecnologia | Observação |
-|---|---|---|
-| Framework | Expo (managed workflow) | SDK 56 ou superior — é a versão mínima em que a API do Expo UI é estável |
-| Linguagem | TypeScript | `strict: true` |
-| Navegação | `expo-router` | roteamento por arquivo |
-| Design system | `@shopify/restyle` | tema tipado, `createBox`, `createText`, `createVariant` |
-| Componentes nativos | `@expo/ui` (`@expo/ui/jetpack-compose` e/ou camada universal) | renderiza Jetpack Compose real no Android |
-| Animações | `react-native-reanimated` (latest) | worklets, `useSharedValue`, `useAnimatedProps` |
-| Persistência local | `tinybase` + `tinybase/persisters/persister-expo-sqlite` + `expo-sqlite` | Store reativo persistido em SQLite local |
-| Ícones | `lucide-react-native` | traço fino/geométrico, compatível com o estilo de referência |
-| Fontes | **Plus Jakarta Sans** (títulos e números grandes) + **Hanken Grotesk** (demais textos) | fontes customizadas via expo-font |
-| Gerenciador de pacotes | Bun | |
+| Camada                 | Tecnologia                                                                             | Observação                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Framework              | Expo (managed workflow)                                                                | SDK 56 ou superior — é a versão mínima em que a API do Expo UI é estável |
+| Linguagem              | TypeScript                                                                             | `strict: true`                                                           |
+| Navegação              | `expo-router`                                                                          | roteamento por arquivo                                                   |
+| Design system          | `@shopify/restyle`                                                                     | tema tipado, `createBox`, `createText`, `createVariant`                  |
+| Componentes nativos    | `@expo/ui` (`@expo/ui/jetpack-compose` e/ou camada universal)                          | renderiza Jetpack Compose real no Android                                |
+| Animações              | `react-native-reanimated` (latest)                                                     | worklets, `useSharedValue`, `useAnimatedProps`                           |
+| Persistência local     | `tinybase` + `tinybase/persisters/persister-expo-sqlite` + `expo-sqlite`               | Store reativo persistido em SQLite local                                 |
+| Ícones                 | `lucide-react-native`                                                                  | traço fino/geométrico, compatível com o estilo de referência             |
+| Fontes                 | **Plus Jakarta Sans** (títulos e números grandes) + **Hanken Grotesk** (demais textos) | fontes customizadas via expo-font                                        |
+| Gerenciador de pacotes | Bun                                                                                    |                                                                          |
 
 ### Setup inicial
 
@@ -65,6 +66,7 @@ bun add react-native-reanimated@latest
 ```
 
 Notas de setup:
+
 - Adicione `react-native-reanimated/plugin` como **último** item do array `plugins` em `babel.config.js`.
 - Como o projeto usa `@expo/ui` e `expo-sqlite` (módulos nativos), o Expo Go pode não cobrir 100% do fluxo — valide cedo se um **development build** (`npx expo run:android` ou EAS Build) será necessário.
 - Configure edge-to-edge no Android (o SDK recente do Expo já direciona para isso por padrão) e defina a status bar com ícones claros (`style="light"`), já que o fundo do app é escuro.
@@ -121,24 +123,24 @@ fastic/
 
 Duas famílias de fontes são utilizadas com divisão clara de responsabilidade:
 
-| Fonte | Uso |
-|---|---|
-| **Plus Jakarta Sans** | Títulos de tela, números grandes, valores de protocolo |
-| **Hanken Grotesk** | Todo o restante (subtítulos, labels, badges, corpo de texto, botões) |
+| Fonte                 | Uso                                                                  |
+| --------------------- | -------------------------------------------------------------------- |
+| **Plus Jakarta Sans** | Títulos de tela, números grandes, valores de protocolo               |
+| **Hanken Grotesk**    | Todo o restante (subtítulos, labels, badges, corpo de texto, botões) |
 
 **Mapeamento por tela:**
 
-| Tela | Elemento | Fonte |
-|---|---|---|
-| Tela 1 | Título "Escolha um jejum" | Plus Jakarta Sans |
-| Tela 1 | Valores dos cards (13:11, 16:8, 18:6, 20:4, 36h) | Plus Jakarta Sans |
-| Tela 1 | "Personalizado" | Plus Jakarta Sans |
-| Tela 1 | Labels (INICIANTE, INTERMEDIÁRIO, etc.) | Hanken Grotesk |
-| Tela 2 | Número do cronômetro (16h) | Plus Jakarta Sans |
-| Tela 2 | Label "PRÓXIMO JEJUM", texto de apoio, botão, link | Hanken Grotesk |
-| Tela 3 | Título "Histórico de Jejum" | Plus Jakarta Sans |
-| Tela 3 | Números de "Total de Jejuns" e "Sequência Atual" | Plus Jakarta Sans |
-| Tela 3 | Demais textos (labels, badges, status, pills) | Hanken Grotesk |
+| Tela   | Elemento                                           | Fonte             |
+| ------ | -------------------------------------------------- | ----------------- |
+| Tela 1 | Título "Escolha um jejum"                          | Plus Jakarta Sans |
+| Tela 1 | Valores dos cards (13:11, 16:8, 18:6, 20:4, 36h)   | Plus Jakarta Sans |
+| Tela 1 | "Personalizado"                                    | Plus Jakarta Sans |
+| Tela 1 | Labels (INICIANTE, INTERMEDIÁRIO, etc.)            | Hanken Grotesk    |
+| Tela 2 | Número do cronômetro (16h)                         | Plus Jakarta Sans |
+| Tela 2 | Label "PRÓXIMO JEJUM", texto de apoio, botão, link | Hanken Grotesk    |
+| Tela 3 | Título "Histórico de Jejum"                        | Plus Jakarta Sans |
+| Tela 3 | Números de "Total de Jejuns" e "Sequência Atual"   | Plus Jakarta Sans |
+| Tela 3 | Demais textos (labels, badges, status, pills)      | Hanken Grotesk    |
 
 > **Nota:** na definição dos `textVariants` do tema Restyle, mapeie `fontFamily` de cada variante para a família correta (ex.: `screenTitle`, `heroNumber`, `statNumber`, `cardValue` → `'PlusJakartaSans_800ExtraBold'`; o resto → `'HankenGrotesk_400Regular'` ou `_500Medium`/_`700Bold` conforme o peso).
 
@@ -146,49 +148,49 @@ Duas famílias de fontes são utilizadas com divisão clara de responsabilidade:
 
 ```ts
 // src/theme/theme.ts
-import { createTheme } from '@shopify/restyle';
+import { createTheme } from "@shopify/restyle";
 
 const palette = {
   // Fundos (escuro, quase-preto azulado)
-  mainBackground: '#0F111A',
-  backgroundElevated: '#1A1C29',
-  cardDefault: '#2B2E42',
-  cardMuted: '#272A3D',
-  cardBorderDefault: '#33364D',
-  statCardBackground: '#1E293B',
-  ringTrackBackground: '#2B2C37',
+  mainBackground: "#0F111A",
+  backgroundElevated: "#1A1C29",
+  cardDefault: "#2B2E42",
+  cardMuted: "#272A3D",
+  cardBorderDefault: "#33364D",
+  statCardBackground: "#1E293B",
+  ringTrackBackground: "#2B2C37",
 
   // Indigo / roxo — cor de marca e estado "selecionado"
-  indigo50: '#E1E0FF',
-  indigo100: '#C0C1FF',
-  indigoRing: '#BCC2FF',
-  indigoBorder: '#8B8DF2',
-  indigoButton: '#6063EE',
-  indigoPill: '#4648D4',
+  indigo50: "#E1E0FF",
+  indigo100: "#C0C1FF",
+  indigoRing: "#BCC2FF",
+  indigoBorder: "#8B8DF2",
+  indigoButton: "#6063EE",
+  indigoPill: "#4648D4",
 
   // Laranja / pêssego — protocolos avançado e guerreiro
-  orangeIconBg: '#FFDBCA',
-  orangeIconFg: '#9D4300',
-  orangeStreak: '#FD761A',
+  orangeIconBg: "#FFDBCA",
+  orangeIconFg: "#9D4300",
+  orangeStreak: "#FD761A",
 
   // Teal / ciano — protocolo monge
-  tealIconBg: '#ACEDFF',
-  tealIconFg: '#006577',
+  tealIconBg: "#ACEDFF",
+  tealIconFg: "#006577",
 
   // Verde — sucesso / meta atingida
-  greenBg: '#34D399',
-  green: '#10B981',
+  greenBg: "#34D399",
+  green: "#10B981",
 
   // Vermelho — interrompido / erro
-  redBg: '#FFDAD6',
-  red: '#BA1A1A',
+  redBg: "#FFDAD6",
+  red: "#BA1A1A",
 
   // Neutros / texto
-  white: '#FFFFFF',
-  gray100: '#E2E2E9',
-  gray200: '#C7C6D4',
-  gray300: '#94A3B8',
-  gray400: '#6B7280',
+  white: "#FFFFFF",
+  gray100: "#E2E2E9",
+  gray200: "#C7C6D4",
+  gray300: "#94A3B8",
+  gray400: "#6B7280",
 };
 
 const theme = createTheme({
@@ -227,7 +229,7 @@ const theme = createTheme({
     dangerBg: palette.redBg,
 
     white: palette.white,
-    transparent: 'transparent',
+    transparent: "transparent",
   },
   spacing: {
     xxs: 4,
@@ -247,24 +249,36 @@ const theme = createTheme({
     pill: 999,
   },
   textVariants: {
-    screenTitle: { fontSize: 32, fontWeight: '800', color: 'textPrimary', lineHeight: 38 },
-    screenSubtitle: { fontSize: 16, fontWeight: '400', color: 'textSecondary', lineHeight: 22 },
-    heroNumber: { fontSize: 64, fontWeight: '800', color: 'textPrimary' },
-    statNumber: { fontSize: 36, fontWeight: '800', color: 'textPrimary' },
-    statLabel: { fontSize: 14, fontWeight: '500', color: 'textMuted' }, // caixa normal, NÃO uppercase
-    cardValue: { fontSize: 28, fontWeight: '800', color: 'textPrimary' },
-    overline: { fontSize: 12, fontWeight: '700', color: 'textLabel', letterSpacing: 0.8, textTransform: 'uppercase' },
-    body: { fontSize: 16, fontWeight: '400', color: 'textSecondary', lineHeight: 22 },
-    badge: { fontSize: 13, fontWeight: '700', color: 'brandPrimaryLight' },
-    buttonLabel: { fontSize: 16, fontWeight: '700', color: 'white' },
-    linkLabel: { fontSize: 15, fontWeight: '500', color: 'textSecondary' },
-    defaults: { fontSize: 16, color: 'textPrimary' },
+    screenTitle: { fontSize: 32, fontWeight: "800", color: "textPrimary", lineHeight: 38 },
+    screenSubtitle: { fontSize: 16, fontWeight: "400", color: "textSecondary", lineHeight: 22 },
+    heroNumber: { fontSize: 64, fontWeight: "800", color: "textPrimary" },
+    statNumber: { fontSize: 36, fontWeight: "800", color: "textPrimary" },
+    statLabel: { fontSize: 14, fontWeight: "500", color: "textMuted" }, // caixa normal, NÃO uppercase
+    cardValue: { fontSize: 28, fontWeight: "800", color: "textPrimary" },
+    overline: {
+      fontSize: 12,
+      fontWeight: "700",
+      color: "textLabel",
+      letterSpacing: 0.8,
+      textTransform: "uppercase",
+    },
+    body: { fontSize: 16, fontWeight: "400", color: "textSecondary", lineHeight: 22 },
+    badge: { fontSize: 13, fontWeight: "700", color: "brandPrimaryLight" },
+    buttonLabel: { fontSize: 16, fontWeight: "700", color: "white" },
+    linkLabel: { fontSize: 15, fontWeight: "500", color: "textSecondary" },
+    defaults: { fontSize: 16, color: "textPrimary" },
   },
   cardVariants: {
-    defaults: { borderRadius: 'xl', padding: 'l', backgroundColor: 'cardBackground', borderWidth: 1, borderColor: 'cardBorderDefault' },
-    selected: { borderWidth: 2, borderColor: 'cardBorderSelected' },
-    muted: { backgroundColor: 'cardBackgroundMuted', opacity: 0.6, borderWidth: 0 },
-    stat: { backgroundColor: 'statCardBackground', borderWidth: 0 },
+    defaults: {
+      borderRadius: "xl",
+      padding: "l",
+      backgroundColor: "cardBackground",
+      borderWidth: 1,
+      borderColor: "cardBorderDefault",
+    },
+    selected: { borderWidth: 2, borderColor: "cardBorderSelected" },
+    muted: { backgroundColor: "cardBackgroundMuted", opacity: 0.6, borderWidth: 0 },
+    stat: { backgroundColor: "statCardBackground", borderWidth: 0 },
   },
 });
 
@@ -274,17 +288,23 @@ export default theme;
 
 ```ts
 // src/theme/components.ts
-import { createBox, createText, createRestyleComponent, createVariant, VariantProps } from '@shopify/restyle';
-import type { ComponentProps } from 'react';
-import { Theme } from './theme';
+import {
+  createBox,
+  createText,
+  createRestyleComponent,
+  createVariant,
+  VariantProps,
+} from "@shopify/restyle";
+import type { ComponentProps } from "react";
+import { Theme } from "./theme";
 
 export const Box = createBox<Theme>();
 export const Text = createText<Theme>();
 
 export const Card = createRestyleComponent<
-  VariantProps<Theme, 'cardVariants'> & ComponentProps<typeof Box>,
+  VariantProps<Theme, "cardVariants"> & ComponentProps<typeof Box>,
   Theme
->([createVariant({ themeKey: 'cardVariants' })], Box);
+>([createVariant({ themeKey: "cardVariants" })], Box);
 ```
 
 ---
@@ -293,25 +313,30 @@ export const Card = createRestyleComponent<
 
 ```ts
 // src/store/schema.ts
-export type ProtocolAccent = 'indigo' | 'orange' | 'teal' | 'muted';
+export type ProtocolAccent = "indigo" | "orange" | "teal" | "muted";
 export type ProtocolLevel =
-  | 'iniciante' | 'intermediario' | 'avancado' | 'guerreiro' | 'monge' | 'personalizado';
+  | "iniciante"
+  | "intermediario"
+  | "avancado"
+  | "guerreiro"
+  | "monge"
+  | "personalizado";
 
 export interface ProtocolRow {
-  label: string;            // ex: "16:8", "36h", "Personalizado"
-  levelLabel: string;       // ex: "INTERMEDIÁRIO", "CRIE O SEU"
+  label: string; // ex: "16:8", "36h", "Personalizado"
+  levelLabel: string; // ex: "INTERMEDIÁRIO", "CRIE O SEU"
   level: ProtocolLevel;
-  fastHours: number;        // horas de jejum-alvo
-  eatHours: number | null;  // null para "36h" e "personalizado"
-  iconName: string;         // nome do ícone lucide, ex: "Clock"
+  fastHours: number; // horas de jejum-alvo
+  eatHours: number | null; // null para "36h" e "personalizado"
+  iconName: string; // nome do ícone lucide, ex: "Clock"
   accent: ProtocolAccent;
 }
 
-export type SessionStatus = 'active' | 'completed' | 'interrupted';
+export type SessionStatus = "active" | "completed" | "interrupted";
 
 export interface SessionRow {
   protocolId: string;
-  startedAt: number;         // epoch ms
+  startedAt: number; // epoch ms
   endedAt: number | null;
   targetDurationMs: number;
   actualDurationMs: number | null;
@@ -321,45 +346,45 @@ export interface SessionRow {
 
 ```ts
 // src/store/store.ts
-import { createStore } from 'tinybase';
-import { createExpoSqlitePersister } from 'tinybase/persisters/persister-expo-sqlite';
-import { openDatabaseSync } from 'expo-sqlite';
+import { createStore } from "tinybase";
+import { createExpoSqlitePersister } from "tinybase/persisters/persister-expo-sqlite";
+import { openDatabaseSync } from "expo-sqlite";
 
 export const store = createStore();
 
-const db = openDatabaseSync('jejum.db');
+const db = openDatabaseSync("jejum.db");
 
 export const persister = createExpoSqlitePersister(store, db, {
-  mode: 'tabular',
+  mode: "tabular",
   tables: {
-    load: { protocols: 'protocols', sessions: 'sessions' },
-    save: { protocols: 'protocols', sessions: 'sessions' },
+    load: { protocols: "protocols", sessions: "sessions" },
+    save: { protocols: "protocols", sessions: "sessions" },
   },
 });
 
 export async function initStore() {
-  await persister.load();      // carrega o que já existe no SQLite
-  persister.startAutoSave();   // toda mudança no Store é gravada automaticamente
+  await persister.load(); // carrega o que já existe no SQLite
+  persister.startAutoSave(); // toda mudança no Store é gravada automaticamente
 }
 ```
 
 ```ts
 // src/store/queries.ts
-import { createQueries } from 'tinybase';
-import { store } from './store';
+import { createQueries } from "tinybase";
+import { store } from "./store";
 
 export const queries = createQueries(store);
 
 // Agrupamento de sessões por mês/ano, para alimentar o MonthPillSelector e a lista da Tela 3
-queries.setQueryDefinition('sessionsByMonth', 'sessions', ({ select }) => {
-  select('protocolId');
-  select('startedAt');
-  select('actualDurationMs');
-  select('status');
+queries.setQueryDefinition("sessionsByMonth", "sessions", ({ select }) => {
+  select("protocolId");
+  select("startedAt");
+  select("actualDurationMs");
+  select("status");
   select((getCell) => {
-    const d = new Date(getCell('startedAt') as number);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  }).as('monthKey');
+    const d = new Date(getCell("startedAt") as number);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }).as("monthKey");
 });
 ```
 
@@ -391,9 +416,10 @@ Use os hooks de `tinybase/ui-react` (`Provider`, `useCreateStore`, `useTable`, `
 - **`app/historico.tsx`** → `HistoryScreen`.
 
 **Ponto em aberto (não há referência visual para isso):** as imagens não mostram uma tab bar nem um botão explícito levando à tela de Histórico. Duas opções razoáveis:
+
 1. Um ícone de histórico no cabeçalho da tela de Cronômetro (mais simples, cabe no escopo atual);
 2. Uma `Tabs` do Expo Router, se o app crescer para mais telas no futuro.
-Escolha a opção 1 para este escopo, mas trate como decisão de produto a confirmar.
+   Escolha a opção 1 para este escopo, mas trate como decisão de produto a confirmar.
 
 ---
 
@@ -408,6 +434,7 @@ Escolha a opção 1 para este escopo, mas trate como decisão de produto a confi
 3. Grid de 2 colunas × 3 linhas de `ProtocolCard`, `gap: 'm'` (16).
 
 **`ProtocolCard` — especificação visual:**
+
 - Container: `Card` variant `defaults` (borderRadius `xl`/24, padding `l`/20), proporção levemente mais alta que larga (~1:1.15).
 - Estado **selecionado** (aplica-se por padrão ao card "16:8" nesta referência): variant adicional `selected` — borda de 2px cor `cardBorderSelected` (#8B8DF2) **+** glow externo: `shadowColor: '#8B8DF2', shadowOpacity: 0.3, shadowRadius: 16, shadowOffset: {width: 0, height: 0}, elevation: 8`.
 - `IconCircle`: círculo de 64dp, centralizado, `marginBottom: 'm'`.
@@ -416,14 +443,14 @@ Escolha a opção 1 para este escopo, mas trate como decisão de produto a confi
 
 **Dados dos 6 cards (seed padrão):**
 
-| Protocolo | Rótulo | Ícone (lucide) | Cor do ícone | Estado |
-|---|---|---|---|---|
-| 13:11 | INICIANTE | `Sun` | indigo (bg `#E1E0FF` / fg `#6063EE`) | normal |
-| 16:8 | INTERMEDIÁRIO | `Clock` | indigo | **selecionado por padrão** |
-| 18:6 | AVANÇADO | `Flame` | laranja (bg `#FFDBCA` / fg `#9D4300`) | normal |
-| 20:4 | GUERREIRO | `Zap` | laranja | normal |
-| 36h | MONGE | `Brain` | teal (bg `#ACEDFF` / fg `#006577`) | normal |
-| Personalizado | CRIE O SEU | `SlidersHorizontal` | neutro/muted (bg `#33364D`, fg cinza claro) | card com opacidade ~0.6, sem valor numérico |
+| Protocolo     | Rótulo        | Ícone (lucide)      | Cor do ícone                                | Estado                                      |
+| ------------- | ------------- | ------------------- | ------------------------------------------- | ------------------------------------------- |
+| 13:11         | INICIANTE     | `Sun`               | indigo (bg `#E1E0FF` / fg `#6063EE`)        | normal                                      |
+| 16:8          | INTERMEDIÁRIO | `Clock`             | indigo                                      | **selecionado por padrão**                  |
+| 18:6          | AVANÇADO      | `Flame`             | laranja (bg `#FFDBCA` / fg `#9D4300`)       | normal                                      |
+| 20:4          | GUERREIRO     | `Zap`               | laranja                                     | normal                                      |
+| 36h           | MONGE         | `Brain`             | teal (bg `#ACEDFF` / fg `#006577`)          | normal                                      |
+| Personalizado | CRIE O SEU    | `SlidersHorizontal` | neutro/muted (bg `#33364D`, fg cinza claro) | card com opacidade ~0.6, sem valor numérico |
 
 **Interação:** `Pressable` + Reanimated — `scale` para 0.97 no `onPressIn`, `withSpring` de volta no `onPressOut`; troca de `borderColor`/`shadowOpacity` animada com `withTiming` (~220ms) ao selecionar. Tocar em um card navega para a Tela 2 levando o `protocolId`.
 
@@ -449,6 +476,7 @@ O card **"Personalizado"** não tem referência visual para o fluxo de criação
 2. **Em andamento** (após tocar "Começar Jejum"): grava uma nova `SessionRow` com `status: 'active'`; o anel passa a preencher progressivamente (`elapsed / targetDurationMs`); o número central passa a mostrar o tempo **restante** (contagem regressiva), atualizado a cada minuto; o botão principal muda para algo como "Encerrar Jejum" (ação secundária, ex.: outline vermelho).
 
 **`FastingRing` — implementação recomendada:**
+
 - Base: `react-native-svg` com dois `<Circle>` sobrepostos (trilha + progresso), usando `Animated.createAnimatedComponent(Circle)` do Reanimated para animar `strokeDashoffset` via `useAnimatedProps`.
 - Anime a UI a cada tick (ex.: a cada minuto), não literalmente ao longo de 16h contínuas — o valor de progresso é recalculado e a transição entre os dois valores é que é suavizada com `withTiming`.
 - Alternativa: `@shopify/react-native-skia` para um glow mais rico nativamente (mais trabalho, use apenas se o glow via `shadow*` do SVG/View não for suficiente).
@@ -475,12 +503,12 @@ O card **"Personalizado"** não tem referência visual para o fluxo de criação
 
 Dados de exemplo vistos na referência (útil para popular um seed/mock durante o desenvolvimento):
 
-| Dia | Duração | Protocolo | Status |
-|---|---|---|---|
-| Hoje | 16h 05m | 16:8 | Completo — 100% da meta |
-| Ontem | 16h 20m | 16:8 | Completo — 102% da meta |
-| 24 de Mai | 15h 45m | 16:8 | Completo — 98% da meta |
-| 23 de Mai | 12h 10m | 16:8 | Interrompido |
+| Dia       | Duração | Protocolo | Status                  |
+| --------- | ------- | --------- | ----------------------- |
+| Hoje      | 16h 05m | 16:8      | Completo — 100% da meta |
+| Ontem     | 16h 20m | 16:8      | Completo — 102% da meta |
+| 24 de Mai | 15h 45m | 16:8      | Completo — 98% da meta  |
+| 23 de Mai | 12h 10m | 16:8      | Interrompido            |
 
 ---
 
@@ -498,17 +526,17 @@ Dados de exemplo vistos na referência (útil para popular um seed/mock durante 
 
 A linguagem visual das 3 telas é **inteiramente autoral** (cores de marca específicas, glow, bordas customizadas) — os componentes nativos do `@expo/ui` seguem Material 3 do Jetpack Compose e não reproduzem esse visual sem sobrescrever fortemente os estilos, o que anula a vantagem de usar um componente nativo. Por isso a maior parte da interface visível nas 3 telas deve ser **Restyle puro**, reservando o Expo UI para pontos de interação onde o comportamento nativo do sistema é o que o usuário já espera:
 
-| Elemento | Implementação recomendada | Por quê |
-|---|---|---|
-| `ProtocolCard` (Tela 1) | Restyle (`Pressable` + `Card`) | Visual 100% customizado — borda e glow exatos |
-| Botão "Começar Jejum" | Restyle (`Pressable` + `Card`/`Box`) | Pill roxo com cor de marca exata; um `Button` nativo seguiria Material 3 |
-| Anel de progresso | `react-native-svg` + Reanimated (fora de Restyle e Expo UI) | Nenhuma das duas libs desenha SVG animado |
-| Switch "lembrete ativo" (dentro do modal de lembrete) | **Expo UI** `Switch` (`@expo/ui/jetpack-compose`) | Controle padrão do sistema — usuário já reconhece o toggle nativo do Android |
-| Seletor de horário do lembrete | **Expo UI** `DateTimePicker` | Picker nativo é mais familiar e acessível do que reconstruir um customizado |
-| Sheet "Personalizado" (criar protocolo customizado) | Container **Expo UI** `BottomSheet`, campos internos em Restyle | Bottom sheet nativo tem gestos/physics caros de replicar manualmente |
-| Seletor de ano ("2024") | **Expo UI** `Picker` | Nativo, rápido de implementar, comportamento já conhecido pelo usuário |
-| Botão "Carregar mais meses" | Restyle | Precisa casar com o outline/tema customizado |
-| Badges de status/protocolo | Restyle (`Box` + `Text`) | Puramente decorativo, sem interação nativa a ganhar |
+| Elemento                                              | Implementação recomendada                                       | Por quê                                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `ProtocolCard` (Tela 1)                               | Restyle (`Pressable` + `Card`)                                  | Visual 100% customizado — borda e glow exatos                                |
+| Botão "Começar Jejum"                                 | Restyle (`Pressable` + `Card`/`Box`)                            | Pill roxo com cor de marca exata; um `Button` nativo seguiria Material 3     |
+| Anel de progresso                                     | `react-native-svg` + Reanimated (fora de Restyle e Expo UI)     | Nenhuma das duas libs desenha SVG animado                                    |
+| Switch "lembrete ativo" (dentro do modal de lembrete) | **Expo UI** `Switch` (`@expo/ui/jetpack-compose`)               | Controle padrão do sistema — usuário já reconhece o toggle nativo do Android |
+| Seletor de horário do lembrete                        | **Expo UI** `DateTimePicker`                                    | Picker nativo é mais familiar e acessível do que reconstruir um customizado  |
+| Sheet "Personalizado" (criar protocolo customizado)   | Container **Expo UI** `BottomSheet`, campos internos em Restyle | Bottom sheet nativo tem gestos/physics caros de replicar manualmente         |
+| Seletor de ano ("2024")                               | **Expo UI** `Picker`                                            | Nativo, rápido de implementar, comportamento já conhecido pelo usuário       |
+| Botão "Carregar mais meses"                           | Restyle                                                         | Precisa casar com o outline/tema customizado                                 |
+| Badges de status/protocolo                            | Restyle (`Box` + `Text`)                                        | Puramente decorativo, sem interação nativa a ganhar                          |
 
 **Regra geral:** elemento puramente visual/de marca → Restyle. Elemento cuja interação o usuário já espera se comportar como o sistema operacional (toggle, seleção de data/hora, bottom sheet com gestos) → Expo UI.
 
@@ -518,26 +546,27 @@ Todo componente `@expo/ui` deve estar dentro de um `Host` (obrigatório pela pr�
 
 ## 10. Ícones (`lucide-react-native`)
 
-| Uso | Ícone |
-|---|---|
-| Sol (13:11) | `Sun` |
-| Relógio (16:8) | `Clock` |
-| Chama (18:6; também "sequência" na Tela 3) | `Flame` |
-| Raio (20:4) | `Zap` |
-| Cérebro (36h) | `Brain` |
-| Ajustes (Personalizado) | `SlidersHorizontal` |
-| Voltar (Histórico) | `ArrowLeft` |
-| Sino (Definir lembrete) | `Bell` |
-| Play (Começar Jejum) | `Play` |
-| Calendário (Total de Jejuns) | `Calendar` |
-| Check (sessão completa) | `Check` |
-| X (sessão interrompida) | `X` |
+| Uso                                        | Ícone               |
+| ------------------------------------------ | ------------------- |
+| Sol (13:11)                                | `Sun`               |
+| Relógio (16:8)                             | `Clock`             |
+| Chama (18:6; também "sequência" na Tela 3) | `Flame`             |
+| Raio (20:4)                                | `Zap`               |
+| Cérebro (36h)                              | `Brain`             |
+| Ajustes (Personalizado)                    | `SlidersHorizontal` |
+| Voltar (Histórico)                         | `ArrowLeft`         |
+| Sino (Definir lembrete)                    | `Bell`              |
+| Play (Começar Jejum)                       | `Play`              |
+| Calendário (Total de Jejuns)               | `Calendar`          |
+| Check (sessão completa)                    | `Check`             |
+| X (sessão interrompida)                    | `X`                 |
 
 ---
 
 ## 11. Fora do escopo visual desta entrega
 
 Estes pontos são necessários para o app funcionar, mas **não existe imagem de referência** para eles — trate como decisões de produto a validar, não como specs pixel-perfect:
+
 - Modal/sheet de "Definir lembrete" (Tela 2).
 - Fluxo de criação de protocolo personalizado (card "Personalizado", Tela 1).
 - Seletor de ano ao tocar em "2024" (Tela 3).
@@ -566,67 +595,67 @@ Preservado para conferência, caso quaisquer decisões de consolidação tomadas
 
 ### Tela 1 — Escolha um Jejum
 
-| Hex | Opacidade | Papel provável |
-|---|---|---|
-| `#C7C4D7` | 100% | Texto secundário/subtítulo |
-| `#E1E2F6` | 100% | Fundo do círculo de ícone (variação clara) |
-| `#151722` | 100% | Fundo da tela |
-| `#2B2E42` | 100% | Fundo do card não selecionado |
-| `#8B8DF2` | 100% | Borda do card selecionado |
-| Linear | 100% | Gradiente linear (brilho) — não crítico |
-| `#9D4300` | 100% | Ícone chama/raio |
-| `#E1E0FF` | 100% | Fundo do círculo de ícone (indigo) |
-| `#FFDBCA` | 100% | Fundo do círculo de ícone (laranja) |
-| `#000000` | 0% | Base de sombra (transparente) |
-| `#006577` | 100% | Ícone cérebro (monge) |
-| `#1A1C29` | 100% | Superfície elevada alternativa |
-| `#272A3D` | 100% | Fundo do card "Personalizado" |
-| `#33364D` | 100% | Borda padrão (não selecionada) |
-| Linear | 100% | Gradiente linear (2ª instância) |
-| `#8B8DF2` | 5% | Glow externo do card selecionado |
-| `#ACEDFF` | 100% | Fundo do círculo de ícone (teal) |
-| `#FFFFFF` | 100% | Texto principal |
+| Hex       | Opacidade | Papel provável                             |
+| --------- | --------- | ------------------------------------------ |
+| `#C7C4D7` | 100%      | Texto secundário/subtítulo                 |
+| `#E1E2F6` | 100%      | Fundo do círculo de ícone (variação clara) |
+| `#151722` | 100%      | Fundo da tela                              |
+| `#2B2E42` | 100%      | Fundo do card não selecionado              |
+| `#8B8DF2` | 100%      | Borda do card selecionado                  |
+| Linear    | 100%      | Gradiente linear (brilho) — não crítico    |
+| `#9D4300` | 100%      | Ícone chama/raio                           |
+| `#E1E0FF` | 100%      | Fundo do círculo de ícone (indigo)         |
+| `#FFDBCA` | 100%      | Fundo do círculo de ícone (laranja)        |
+| `#000000` | 0%        | Base de sombra (transparente)              |
+| `#006577` | 100%      | Ícone cérebro (monge)                      |
+| `#1A1C29` | 100%      | Superfície elevada alternativa             |
+| `#272A3D` | 100%      | Fundo do card "Personalizado"              |
+| `#33364D` | 100%      | Borda padrão (não selecionada)             |
+| Linear    | 100%      | Gradiente linear (2ª instância)            |
+| `#8B8DF2` | 5%        | Glow externo do card selecionado           |
+| `#ACEDFF` | 100%      | Fundo do círculo de ícone (teal)           |
+| `#FFFFFF` | 100%      | Texto principal                            |
 
 ### Tela 2 — Próximo Jejum
 
-| Hex | Opacidade | Papel provável |
-|---|---|---|
-| `#BCC2FF` | 100% | Cor do anel de progresso |
-| `#0F111A` | 100% | Fundo da tela |
-| `#2B2C37` | 100% | Trilha de fundo do anel |
-| `#E1E0FF` | 100% | Texto do label "PRÓXIMO JEJUM" |
-| `#000000` | 0% | Base de sombra (transparente) |
-| `#6063EE` | 100% | Fundo do botão "Começar Jejum" |
-| `#C7C6D4` | 100% | Texto de apoio |
-| `#E2E2E9` | 100% | Texto do link "Definir lembrete" |
-| `#FFFFFF` | 100% | Número "16h" e texto do botão |
-| `#FFFFFF` | 0.2% | Destaque/borda sutil |
+| Hex       | Opacidade | Papel provável                   |
+| --------- | --------- | -------------------------------- |
+| `#BCC2FF` | 100%      | Cor do anel de progresso         |
+| `#0F111A` | 100%      | Fundo da tela                    |
+| `#2B2C37` | 100%      | Trilha de fundo do anel          |
+| `#E1E0FF` | 100%      | Texto do label "PRÓXIMO JEJUM"   |
+| `#000000` | 0%        | Base de sombra (transparente)    |
+| `#6063EE` | 100%      | Fundo do botão "Começar Jejum"   |
+| `#C7C6D4` | 100%      | Texto de apoio                   |
+| `#E2E2E9` | 100%      | Texto do link "Definir lembrete" |
+| `#FFFFFF` | 100%      | Número "16h" e texto do botão    |
+| `#FFFFFF` | 0.2%      | Destaque/borda sutil             |
 
 ### Tela 3 — Histórico de Jejum
 
-| Hex | Opacidade | Papel provável |
-|---|---|---|
-| `#94A3B8` | 100% | Label dos cards de estatística |
-| `#F8FAFC` | 100% | Não identificado com certeza no recorte |
-| `#FFFFFF` | 5% | Overlay sutil sobre cards |
-| `#1E293B` | 100% | Fundo dos cards de estatística |
-| `#F2F3FF` | 10% | Tint sutil (glow do ícone calendário) |
-| `#4648D4` | 30% | Glow do badge/pill selecionado |
-| `#FFFFFF` | 10% | Borda sutil de cards |
-| `#4648D4` | 20% | Fundo do badge "16:8" (translúcido) |
-| `#C0C1FF` | 100% | Ícone calendário |
-| `#CBD5E1` | 100% | Texto "X% da meta" |
-| `#10B981` | 10% | Glow do círculo de check |
-| `#34D399` | 80% | Fundo do círculo de check |
-| `#4648D4` | 100% | Pill de mês selecionado |
-| `#BA1A1A` | 100% | Texto/ícone "Interrompido" |
-| `#FFFFFF` | 100% | Números e valores principais |
-| `#0F172A` | 100% | Fundo da tela |
-| `#0F172A` | 80% | Superfície de card sobre o fundo |
-| `#10B981` | 20% | Tom alternativo de verde |
-| `#34D399` | 100% | Ícone de check (sólido) |
-| Linear | 100% | Gradiente linear |
-| `#6B7280` | 100% | Pills de mês não selecionados |
-| Linear | 100% | Gradiente linear (2ª instância) |
-| `#FD761A` | 100% | Ícone de chama (sequência) |
-| `#FFDAD6` | 20% | Fundo do círculo "X" (interrompido) |
+| Hex       | Opacidade | Papel provável                          |
+| --------- | --------- | --------------------------------------- |
+| `#94A3B8` | 100%      | Label dos cards de estatística          |
+| `#F8FAFC` | 100%      | Não identificado com certeza no recorte |
+| `#FFFFFF` | 5%        | Overlay sutil sobre cards               |
+| `#1E293B` | 100%      | Fundo dos cards de estatística          |
+| `#F2F3FF` | 10%       | Tint sutil (glow do ícone calendário)   |
+| `#4648D4` | 30%       | Glow do badge/pill selecionado          |
+| `#FFFFFF` | 10%       | Borda sutil de cards                    |
+| `#4648D4` | 20%       | Fundo do badge "16:8" (translúcido)     |
+| `#C0C1FF` | 100%      | Ícone calendário                        |
+| `#CBD5E1` | 100%      | Texto "X% da meta"                      |
+| `#10B981` | 10%       | Glow do círculo de check                |
+| `#34D399` | 80%       | Fundo do círculo de check               |
+| `#4648D4` | 100%      | Pill de mês selecionado                 |
+| `#BA1A1A` | 100%      | Texto/ícone "Interrompido"              |
+| `#FFFFFF` | 100%      | Números e valores principais            |
+| `#0F172A` | 100%      | Fundo da tela                           |
+| `#0F172A` | 80%       | Superfície de card sobre o fundo        |
+| `#10B981` | 20%       | Tom alternativo de verde                |
+| `#34D399` | 100%      | Ícone de check (sólido)                 |
+| Linear    | 100%      | Gradiente linear                        |
+| `#6B7280` | 100%      | Pills de mês não selecionados           |
+| Linear    | 100%      | Gradiente linear (2ª instância)         |
+| `#FD761A` | 100%      | Ícone de chama (sequência)              |
+| `#FFDAD6` | 20%       | Fundo do círculo "X" (interrompido)     |

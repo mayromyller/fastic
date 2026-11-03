@@ -1,6 +1,6 @@
-import { Pressable } from 'react-native';
-import { Box, Text } from '../../theme/components';
-import { Radio } from '../../components/radio';
+import { Pressable } from "react-native";
+import { Box, Text } from "../../theme/components";
+import { Radio } from "../../components/radio";
 
 interface Option {
   key: string;
@@ -11,7 +11,7 @@ interface OptionListProps {
   options: Option[];
   selectedKey: string;
   onSelect: (key: string) => void;
-  variant: 'bodyStrong' | 'numeral';
+  variant: "bodyStrong" | "numeral";
 }
 
 // Lista de escolha única usada nas folhas de mês e de ano.
@@ -35,7 +35,7 @@ export function OptionList({ options, selectedKey, onSelect, variant }: OptionLi
                 justifyContent="space-between"
                 borderBottomWidth={1}
                 borderBottomColor="line"
-                backgroundColor={pressed ? 'surfaceRaised' : 'transparent'}
+                backgroundColor={pressed ? "surfaceRaised" : "transparent"}
               >
                 <Text variant={variant}>{option.label}</Text>
                 <Radio selected={selected} />

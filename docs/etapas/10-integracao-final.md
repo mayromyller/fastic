@@ -11,25 +11,31 @@ Executar o checklist completo de aceite (seção 12 do project.md), validar o fl
 ## Checklist de Aceite (seção 12 do project.md)
 
 ### Cores
+
 - [ ] As 3 telas usam as cores exatas listadas na seção 4
 - [ ] Conferir com color picker sobre capturas reais do app rodando
 
 ### Tela 1
+
 - [ ] Card "16:8" aparece pré-selecionado na primeira renderização
 - [ ] Card "Personalizado" tem opacidade reduzida e não exibe valor numérico
 
 ### Tela 2
+
 - [ ] O anel anima corretamente de 0% a 100%
 - [ ] Texto central atualiza quando o jejum está ativo
 
 ### Tela 3
+
 - [ ] Labels dos StatCard estão em caixa normal — NÃO uppercase
 
 ### Dados
+
 - [ ] Sessões persistem entre reinícios do app (fechar e reabrir)
 - [ ] "Sequência Atual" recalcula ao completar ou interromper
 
 ### Geral
+
 - [ ] Todos os textos em pt-BR, idênticos aos do project.md
 - [ ] Nenhum código condiciona comportamento por `Platform.OS === 'ios'`
 - [ ] Tema aplicado via único `ThemeProvider`, sem estilos inline divergindo
@@ -69,29 +75,29 @@ Após validação, verificar:
 
 ```tsx
 // app/_layout.tsx — adicionar se necessário
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from "expo-status-bar";
 
 // Dentro do return:
-<StatusBar style="light" />
+<StatusBar style="light" />;
 ```
 
 ### Textos pt-BR
 
 Verificar que todos os textos estão idênticos ao project.md:
 
-| Tela | Texto | Esperado |
-|---|---|---|
-| 1 | Título | "Escolha um jejum" |
-| 1 | Subtítulo | "Selecione a janela de jejum que melhor se adapta à sua rotina hoje." |
-| 1 | Labels | INICIANTE, INTERMEDIÁRIO, AVANÇADO, GUERREIRO, MONGE, CRIE O SEU |
-| 2 | Label ring | "PRÓXIMO JEJUM" |
-| 2 | Botão | "Começar Jejum" |
-| 2 | Link | "Definir lembrete" |
-| 2 | Texto apoio | "Prepare-se para o seu período de jejum. Mantenha-se hidratado." |
-| 3 | Título | "Histórico de Jejum" |
-| 3 | Stat labels | "Total de Jejuns", "Sequência Atual" |
-| 3 | Seção | "Neste Mês" |
-| 3 | Botão | "Carregar mais meses" |
+| Tela | Texto       | Esperado                                                              |
+| ---- | ----------- | --------------------------------------------------------------------- |
+| 1    | Título      | "Escolha um jejum"                                                    |
+| 1    | Subtítulo   | "Selecione a janela de jejum que melhor se adapta à sua rotina hoje." |
+| 1    | Labels      | INICIANTE, INTERMEDIÁRIO, AVANÇADO, GUERREIRO, MONGE, CRIE O SEU      |
+| 2    | Label ring  | "PRÓXIMO JEJUM"                                                       |
+| 2    | Botão       | "Começar Jejum"                                                       |
+| 2    | Link        | "Definir lembrete"                                                    |
+| 2    | Texto apoio | "Prepare-se para o seu período de jejum. Mantenha-se hidratado."      |
+| 3    | Título      | "Histórico de Jejum"                                                  |
+| 3    | Stat labels | "Total de Jejuns", "Sequência Atual"                                  |
+| 3    | Seção       | "Neste Mês"                                                           |
+| 3    | Botão       | "Carregar mais meses"                                                 |
 
 ### Nenhum Platform.OS
 

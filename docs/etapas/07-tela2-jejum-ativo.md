@@ -11,13 +11,13 @@ Implementar a `ActiveFastScreen` completa: `FastingRing` (SVG animado com Reanim
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `src/features/active-fast/ActiveFastScreen.tsx` | Criar | Tela completa: ring + timer + botão |
-| `src/features/active-fast/FastingRing.tsx` | Criar | Anel SVG com progresso animado |
-| `src/features/active-fast/ReminderSheet.tsx` | Criar | BottomSheet Expo UI com Switch + DateTimePicker |
-| `src/features/active-fast/useActiveFast.ts` | Criar | Hook: estado do jejum, timer, start/stop |
-| `app/jejum-ativo.tsx` | Modificar | Substituir placeholder por ActiveFastScreen |
+| Arquivo                                         | Ação      | Descrição                                       |
+| ----------------------------------------------- | --------- | ----------------------------------------------- |
+| `src/features/active-fast/ActiveFastScreen.tsx` | Criar     | Tela completa: ring + timer + botão             |
+| `src/features/active-fast/FastingRing.tsx`      | Criar     | Anel SVG com progresso animado                  |
+| `src/features/active-fast/ReminderSheet.tsx`    | Criar     | BottomSheet Expo UI com Switch + DateTimePicker |
+| `src/features/active-fast/useActiveFast.ts`     | Criar     | Hook: estado do jejum, timer, start/stop        |
+| `app/jejum-ativo.tsx`                           | Modificar | Substituir placeholder por ActiveFastScreen     |
 
 ## Implementação
 
@@ -25,16 +25,16 @@ Implementar a `ActiveFastScreen` completa: `FastingRing` (SVG animado com Reanim
 
 ```ts
 // src/features/active-fast/useActiveFast.ts
-import { useState, useEffect, useRef } from 'react';
-import { useRow } from 'tinybase/ui-react';
-import { store } from '../../store/store';
-import type { SessionRow } from '../../store/schema';
+import { useState, useEffect, useRef } from "react";
+import { useRow } from "tinybase/ui-react";
+import { store } from "../../store/store";
+import type { SessionRow } from "../../store/schema";
 
-type FastStatus = 'preparing' | 'active' | 'completed';
+type FastStatus = "preparing" | "active" | "completed";
 
 export function useActiveFast(protocolId: string) {
-  const protocol = useRow('protocols', protocolId);
-  const [status, setStatus] = useState<FastStatus>('preparing');
+  const protocol = useRow("protocols", protocolId);
+  const [status, setStatus] = useState<FastStatus>("preparing");
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -53,12 +53,12 @@ export function useActiveFast(protocolId: string) {
       endedAt: null,
       targetDurationMs: targetMs,
       actualDurationMs: null,
-      status: 'active',
+      status: "active",
     };
 
-    store.setRow('sessions', id, session);
+    store.setRow("sessions", id, session);
     setSessionId(id);
-    setStatus('active');
+    setStatus("active");
     setElapsedMs(0);
 
     intervalRef.current = setInterval(() => {
@@ -74,16 +74,16 @@ export function useActiveFast(protocolId: string) {
 
     if (sessionId) {
       const now = Date.now();
-      const existingSession = store.getRow('sessions', sessionId) as SessionRow;
-      store.setRow('sessions', sessionId, {
+      const existingSession = store.getRow("sessions", sessionId) as SessionRow;
+      store.setRow("sessions", sessionId, {
         ...existingSession,
         endedAt: now,
         actualDurationMs: now - existingSession.startedAt,
-        status: 'completed',
+        status: "completed",
       });
     }
 
-    setStatus('completed');
+    setStatus("completed");
   };
 
   useEffect(() => {
@@ -112,8 +112,8 @@ export function useActiveFast(protocolId: string) {
 
 ```tsx
 // src/features/active-fast/FastingRing.tsx
-import { View } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import { View } from "react-native";
+import Svg, { Circle } from "react-native-svg";
 import Animated, {
   useSharedValue,
   useAnimatedProps,
@@ -122,8 +122,8 @@ import Animated, {
   withSequence,
   Easing,
   useAnimatedStyle,
-} from 'react-native-reanimated';
-import { Box, Text } from '../../theme/components';
+} from "react-native-reanimated";
+import { Box, Text } from "../../theme/components";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -154,12 +154,9 @@ export function FastingRing({ progress, label, timeDisplay, isActive = false }: 
   useEffect(() => {
     if (isActive) {
       glowOpacity.value = withRepeat(
-        withSequence(
-          withTiming(0.45, { duration: 2000 }),
-          withTiming(0.25, { duration: 2000 })
-        ),
+        withSequence(withTiming(0.45, { duration: 2000 }), withTiming(0.25, { duration: 2000 })),
         -1,
-        true
+        true,
       );
     } else {
       glowOpacity.value = withTiming(0.25, { duration: 300 });
@@ -183,7 +180,7 @@ export function FastingRing({ progress, label, timeDisplay, isActive = false }: 
           {
             width: ringSize,
             height: ringSize,
-            shadowColor: '#BCC2FF',
+            shadowColor: "#BCC2FF",
             shadowRadius: 24,
             shadowOffset: { width: 0, height: 0 },
           },
@@ -218,8 +215,12 @@ export function FastingRing({ progress, label, timeDisplay, isActive = false }: 
 
       {/* Centro do anel */}
       <Box position="absolute" alignItems="center">
-        <Text variant="overline" color="brandPrimaryLight">{label}</Text>
-        <Text variant="heroNumber" marginTop="xs">{timeDisplay}</Text>
+        <Text variant="overline" color="brandPrimaryLight">
+          {label}
+        </Text>
+        <Text variant="heroNumber" marginTop="xs">
+          {timeDisplay}
+        </Text>
       </Box>
     </Box>
   );
@@ -230,42 +231,49 @@ export function FastingRing({ progress, label, timeDisplay, isActive = false }: 
 
 ```tsx
 // src/features/active-fast/ActiveFastScreen.tsx
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box, Text } from '../../theme/components';
-import { FastingRing } from './FastingRing';
-import { ReminderSheet } from './ReminderSheet';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { useActiveFast } from './useActiveFast';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Play, Square, Bell, History } from 'lucide-react-native';
-import { Pressable } from 'react-native';
-import { useState } from 'react';
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Box, Text } from "../../theme/components";
+import { FastingRing } from "./FastingRing";
+import { ReminderSheet } from "./ReminderSheet";
+import { PrimaryButton } from "../../components/PrimaryButton";
+import { useActiveFast } from "./useActiveFast";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { Play, Square, Bell, History } from "lucide-react-native";
+import { Pressable } from "react-native";
+import { useState } from "react";
 
 function formatTime(ms: number): string {
   const totalMinutes = Math.floor(ms / 60000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return `${hours}h ${String(minutes).padStart(2, '0')}m`;
+  return `${hours}h ${String(minutes).padStart(2, "0")}m`;
 }
 
 export function ActiveFastScreen() {
   const { protocolId } = useLocalSearchParams<{ protocolId: string }>();
   const router = useRouter();
-  const { protocol, status, progress, remainingMs, startFast, stopFast } = useActiveFast(protocolId);
+  const { protocol, status, progress, remainingMs, startFast, stopFast } =
+    useActiveFast(protocolId);
   const [showReminder, setShowReminder] = useState(false);
 
-  const isPreparing = status === 'preparing';
+  const isPreparing = status === "preparing";
   const timeDisplay = isPreparing
     ? `${(protocol?.fastHours as number) || 16}h`
     : formatTime(remainingMs);
-  const ringLabel = isPreparing ? 'PRÓXIMO JEJUM' : 'EM ANDAMENTO';
+  const ringLabel = isPreparing ? "PRÓXIMO JEJUM" : "EM ANDAMENTO";
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <Box flex={1} bg="mainBackground" paddingHorizontal="xl" justifyContent="center" alignItems="center">
+      <Box
+        flex={1}
+        bg="mainBackground"
+        paddingHorizontal="xl"
+        justifyContent="center"
+        alignItems="center"
+      >
         {/* Botão histórico no canto superior */}
         <Box position="absolute" top={60} right={24}>
-          <Pressable onPress={() => router.push('/historico')}>
+          <Pressable onPress={() => router.push("/historico")}>
             <Box
               width={40}
               height={40}
@@ -283,7 +291,7 @@ export function ActiveFastScreen() {
           progress={progress}
           label={ringLabel}
           timeDisplay={timeDisplay}
-          isActive={status === 'active'}
+          isActive={status === "active"}
         />
 
         <Text variant="body" textAlign="center" marginTop="xxl" maxWidth="85%">
@@ -294,7 +302,12 @@ export function ActiveFastScreen() {
           {isPreparing ? (
             <PrimaryButton label="Começar Jejum" icon={Play} onPress={startFast} />
           ) : (
-            <PrimaryButton label="Encerrar Jejum" icon={Square} onPress={stopFast} variant="danger" />
+            <PrimaryButton
+              label="Encerrar Jejum"
+              icon={Square}
+              onPress={stopFast}
+              variant="danger"
+            />
           )}
         </Box>
 
@@ -302,15 +315,14 @@ export function ActiveFastScreen() {
           <Pressable onPress={() => setShowReminder(true)}>
             <Box flexDirection="row" alignItems="center" gap="xs">
               <Bell size={16} color="#E2E2E9" />
-              <Text variant="linkLabel" color="textSecondary">Definir lembrete</Text>
+              <Text variant="linkLabel" color="textSecondary">
+                Definir lembrete
+              </Text>
             </Box>
           </Pressable>
         </Box>
 
-        <ReminderSheet
-          visible={showReminder}
-          onDismiss={() => setShowReminder(false)}
-        />
+        <ReminderSheet visible={showReminder} onDismiss={() => setShowReminder(false)} />
       </Box>
     </SafeAreaView>
   );
@@ -323,12 +335,12 @@ Segundo a seção 9 do project.md, o Switch e o DateTimePicker usam `@expo/ui` p
 
 ```tsx
 // src/features/active-fast/ReminderSheet.tsx
-import { Host } from '@expo/ui/jetpack-compose';
-import { BottomSheet } from '@expo/ui/jetpack-compose/BottomSheet';
-import { Switch } from '@expo/ui/jetpack-compose/Switch';
-import { DateTimePicker } from '@expo/ui/jetpack-compose/DateTimePicker';
-import { Box, Text } from '../../theme/components';
-import { useState } from 'react';
+import { Host } from "@expo/ui/jetpack-compose";
+import { BottomSheet } from "@expo/ui/jetpack-compose/BottomSheet";
+import { Switch } from "@expo/ui/jetpack-compose/Switch";
+import { DateTimePicker } from "@expo/ui/jetpack-compose/DateTimePicker";
+import { Box, Text } from "../../theme/components";
+import { useState } from "react";
 
 interface ReminderSheetProps {
   visible: boolean;
@@ -343,19 +355,20 @@ export function ReminderSheet({ visible, onDismiss }: ReminderSheetProps) {
     <Host style={{ flex: 1 }}>
       <BottomSheet visible={visible} onDismiss={onDismiss}>
         <Box padding="xl" gap="l">
-          <Text variant="screenTitle" style={{ fontSize: 24 }}>Lembrete</Text>
+          <Text variant="screenTitle" style={{ fontSize: 24 }}>
+            Lembrete
+          </Text>
 
           <Box flexDirection="row" justifyContent="space-between" alignItems="center">
             <Text variant="body">Ativar lembrete</Text>
-            <Switch
-              value={reminderEnabled}
-              onValueChange={setReminderEnabled}
-            />
+            <Switch value={reminderEnabled} onValueChange={setReminderEnabled} />
           </Box>
 
           {reminderEnabled && (
             <Box gap="m">
-              <Text variant="body" color="textMuted">Horário do lembrete</Text>
+              <Text variant="body" color="textMuted">
+                Horário do lembrete
+              </Text>
               <DateTimePicker
                 value={reminderTime}
                 mode="time"
@@ -376,7 +389,7 @@ export function ReminderSheet({ visible, onDismiss }: ReminderSheetProps) {
 
 ```tsx
 // app/jejum-ativo.tsx
-import { ActiveFastScreen } from '../src/features/active-fast/ActiveFastScreen';
+import { ActiveFastScreen } from "../src/features/active-fast/ActiveFastScreen";
 
 export default function ActiveFast() {
   return <ActiveFastScreen />;
@@ -399,6 +412,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] Ring renderiza com 300-320dp de diâmetro
 - [ ] Trilha de fundo em `#2B2C37`
 - [ ] Anel de progresso em `#BCC2FF` com glow

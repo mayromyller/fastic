@@ -1,4 +1,4 @@
-import { Box } from '../theme/components';
+import { Box } from "../theme/components";
 
 interface RulerProps {
   fastHours: number | null;
@@ -15,8 +15,10 @@ export function Ruler({ fastHours, eatHours, on = false, height = 8 }: RulerProp
 
   return (
     <Box flexDirection="row" height={height} style={{ gap: 3 }} accessibilityElementsHidden>
-      <Box flex={fastHours} borderRadius="sm" backgroundColor={on ? 'orange' : 'lineStrong'} />
-      {!!eatHours && <Box flex={eatHours} borderRadius="sm" backgroundColor={on ? 'windowMark' : 'track'} />}
+      <Box flex={fastHours} borderRadius="sm" backgroundColor={on ? "orange" : "lineStrong"} />
+      {!!eatHours && (
+        <Box flex={eatHours} borderRadius="sm" backgroundColor={on ? "windowMark" : "track"} />
+      )}
     </Box>
   );
 }

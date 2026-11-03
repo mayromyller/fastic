@@ -1,11 +1,11 @@
-export type ProtocolAccent = 'indigo' | 'orange' | 'teal' | 'muted';
+export type ProtocolAccent = "indigo" | "orange" | "teal" | "muted";
 export type ProtocolLevel =
-  | 'iniciante'
-  | 'intermediario'
-  | 'avancado'
-  | 'guerreiro'
-  | 'monge'
-  | 'personalizado';
+  | "iniciante"
+  | "intermediario"
+  | "avancado"
+  | "guerreiro"
+  | "monge"
+  | "personalizado";
 
 export interface ProtocolRow {
   label: string;
@@ -17,7 +17,7 @@ export interface ProtocolRow {
   accent: ProtocolAccent;
 }
 
-export type SessionStatus = 'active' | 'completed' | 'interrupted';
+export type SessionStatus = "active" | "completed" | "interrupted";
 
 export interface SessionRow {
   protocolId: string;

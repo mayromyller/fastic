@@ -1,10 +1,10 @@
-import { useTheme } from '@shopify/restyle';
-import { Box, Text } from '../theme/components';
-import type { ColorKey, Theme } from '../theme/theme';
+import { useTheme } from "@shopify/restyle";
+import { Box, Text } from "../theme/components";
+import type { ColorKey, Theme } from "../theme/theme";
 
 interface DigitsProps {
   value: string;
-  variant: keyof Omit<Theme['textVariants'], 'defaults'>;
+  variant: keyof Omit<Theme["textVariants"], "defaults">;
   color?: ColorKey;
 }
 
@@ -16,9 +16,11 @@ export function Digits({ value, variant, color }: DigitsProps) {
 
   return (
     <Box flexDirection="row" accessible accessibilityLabel={value}>
-      {value.split('').map((char, i) => (
-        <Box key={i} width={fontSize * (char === ':' ? 0.3 : 0.62)} alignItems="center">
-          <Text variant={variant} color={color} letterSpacing={0}>{char}</Text>
+      {value.split("").map((char, i) => (
+        <Box key={i} width={fontSize * (char === ":" ? 0.3 : 0.62)} alignItems="center">
+          <Text variant={variant} color={color} letterSpacing={0}>
+            {char}
+          </Text>
         </Box>
       ))}
     </Box>

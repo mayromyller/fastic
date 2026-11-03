@@ -12,14 +12,14 @@ Polir todas as animações cross-screen conforme seção 8 do project.md: stagge
 
 ## Arquivos a modificar
 
-| Arquivo | Mudança |
-|---|---|
+| Arquivo                                                       | Mudança                                                   |
+| ------------------------------------------------------------- | --------------------------------------------------------- |
 | `src/features/protocol-selection/ProtocolSelectionScreen.tsx` | Verificar `entering={FadeInDown.delay(i * 40)}` nos cards |
-| `src/features/protocol-selection/ProtocolCard.tsx` | Verificar animação scale no press |
-| `src/features/active-fast/FastingRing.tsx` | Verificar glow pulse while active |
-| `src/features/active-fast/ActiveFastScreen.tsx` | Verificar transição preparação → ativo |
-| `src/features/history/HistoryEntryCard.tsx` | Verificar `entering={FadeIn}` por item |
-| `src/features/history/HistoryScreen.tsx` | Verificar animação de Layout ao inserir itens |
+| `src/features/protocol-selection/ProtocolCard.tsx`            | Verificar animação scale no press                         |
+| `src/features/active-fast/FastingRing.tsx`                    | Verificar glow pulse while active                         |
+| `src/features/active-fast/ActiveFastScreen.tsx`               | Verificar transição preparação → ativo                    |
+| `src/features/history/HistoryEntryCard.tsx`                   | Verificar `entering={FadeIn}` por item                    |
+| `src/features/history/HistoryScreen.tsx`                      | Verificar animação de Layout ao inserir itens             |
 
 ## Implementação
 
@@ -46,20 +46,20 @@ Se não estiver presento, adicionar.
 Em `ProtocolCard.tsx`, animar a transição de seleção:
 
 ```tsx
-import { useEffect } from 'react';
+import { useEffect } from "react";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
   withTiming,
-} from 'react-native-reanimated';
+} from "react-native-reanimated";
 
 // Dentro do componente:
-const borderColor = useSharedValue(isSelected ? '#8B8DF2' : '#33364D');
+const borderColor = useSharedValue(isSelected ? "#8B8DF2" : "#33364D");
 const shadowOp = useSharedValue(isSelected ? 0.3 : 0);
 
 useEffect(() => {
-  borderColor.value = withTiming(isSelected ? '#8B8DF2' : '#33364D', { duration: 220 });
+  borderColor.value = withTiming(isSelected ? "#8B8DF2" : "#33364D", { duration: 220 });
   shadowOp.value = withTiming(isSelected ? 0.3 : 0, { duration: 220 });
 }, [isSelected]);
 ```
@@ -72,12 +72,9 @@ Verificar em `FastingRing.tsx`:
 useEffect(() => {
   if (isActive) {
     glowOpacity.value = withRepeat(
-      withSequence(
-        withTiming(0.45, { duration: 2000 }),
-        withTiming(0.25, { duration: 2000 })
-      ),
+      withSequence(withTiming(0.45, { duration: 2000 }), withTiming(0.25, { duration: 2000 })),
       -1,
-      true
+      true,
     );
   } else {
     glowOpacity.value = withTiming(0.25, { duration: 300 });
@@ -156,6 +153,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] Tela 1: stagger de entrada com `FadeInDown.delay(i * 40)`
 - [ ] Tela 1: seleção anima borderColor + shadowOpacity com `withTiming(220ms)`
 - [ ] Tela 1: press anima scale com `withSpring`

@@ -1,4 +1,4 @@
-import { requireNativeModule } from 'expo-modules-core';
+import { requireNativeModule } from "expo-modules-core";
 
 export interface OngoingNotificationOptions {
   title: string;
@@ -15,4 +15,4 @@ interface FastingNotificationModule {
 }
 
 // Notificação fixa com cronômetro nativo do Android: continua contando com o app fechado.
-export default requireNativeModule<FastingNotificationModule>('FastingNotification');
+export default requireNativeModule<FastingNotificationModule>("FastingNotification");

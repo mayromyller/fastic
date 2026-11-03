@@ -1,9 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
-import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
-import Animated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
-import { Box } from '../../theme/components';
-import { fonts, palette } from '../../theme/theme';
-import { duration, timing } from '../../theme/motion';
+import { useEffect, type ReactNode } from "react";
+import Svg, { Circle, Path, Text as SvgText } from "react-native-svg";
+import Animated, { useAnimatedProps, useSharedValue, withTiming } from "react-native-reanimated";
+import { Box } from "../../theme/components";
+import { fonts, palette } from "../../theme/theme";
+import { duration, timing } from "../../theme/motion";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -15,7 +15,7 @@ const C = SIZE / 2;
 const R = 124;
 const STROKE = 18;
 
-type DialState = 'preparing' | 'active' | 'completed';
+type DialState = "preparing" | "active" | "completed";
 
 interface FastingDialProps {
   progress: number;
@@ -56,14 +56,36 @@ export function FastingDial({ progress, targetHours, state, children }: FastingD
     const a0 = i * step + gap / 2;
     const a1 = (i + 1) * step - gap / 2;
     segments.push(
-      <Path key={`t${i}`} d={arcPath(a0, a1)} fill="none" stroke={state === 'preparing' ? palette.line : palette.track} strokeWidth={STROKE} />
+      <Path
+        key={`t${i}`}
+        d={arcPath(a0, a1)}
+        fill="none"
+        stroke={state === "preparing" ? palette.line : palette.track}
+        strokeWidth={STROKE}
+      />,
     );
     if (filled >= i + 1) {
-      segments.push(<Path key={`f${i}`} d={arcPath(a0, a1)} fill="none" stroke={palette.orange} strokeWidth={STROKE} />);
+      segments.push(
+        <Path
+          key={`f${i}`}
+          d={arcPath(a0, a1)}
+          fill="none"
+          stroke={palette.orange}
+          strokeWidth={STROKE}
+        />,
+      );
     } else if (filled > i) {
       const a = a0 + (a1 - a0) * (filled - i);
       if (a > a0 + 0.2) {
-        segments.push(<Path key={`p${i}`} d={arcPath(a0, a)} fill="none" stroke={palette.orange} strokeWidth={STROKE} />);
+        segments.push(
+          <Path
+            key={`p${i}`}
+            d={arcPath(a0, a)}
+            fill="none"
+            stroke={palette.orange}
+            strokeWidth={STROKE}
+          />,
+        );
       }
     }
   }
@@ -72,19 +94,33 @@ export function FastingDial({ progress, targetHours, state, children }: FastingD
   for (let i = 0; i < n; i += Math.max(1, Math.round(n / 4))) {
     const [x, y] = polar(R + 26, i * step);
     labels.push(
-      <SvgText key={`l${i}`} x={x} y={y + 4} textAnchor="middle" fill={palette.inkFaint} fontFamily={fonts.semiBold} fontSize={11}>
+      <SvgText
+        key={`l${i}`}
+        x={x}
+        y={y + 4}
+        textAnchor="middle"
+        fill={palette.inkFaint}
+        fontFamily={fonts.semiBold}
+        fontSize={11}
+      >
         {`${i} h`}
-      </SvgText>
+      </SvgText>,
     );
   }
 
   return (
     <Box width={SIZE} height={SIZE} alignSelf="center" alignItems="center" justifyContent="center">
-      <Svg width={SIZE} height={SIZE} style={{ position: 'absolute' }} accessibilityElementsHidden>
+      <Svg width={SIZE} height={SIZE} style={{ position: "absolute" }} accessibilityElementsHidden>
         {segments}
         {labels}
-        {state === 'active' && (
-          <AnimatedCircle r={8} fill={palette.ink} stroke={palette.ground} strokeWidth={3} animatedProps={nowProps} />
+        {state === "active" && (
+          <AnimatedCircle
+            r={8}
+            fill={palette.ink}
+            stroke={palette.ground}
+            strokeWidth={3}
+            animatedProps={nowProps}
+          />
         )}
       </Svg>
       <Box alignItems="center">{children}</Box>

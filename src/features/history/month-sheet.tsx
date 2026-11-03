@@ -1,6 +1,6 @@
-import { BottomSheet } from '../../components/bottom-sheet';
-import { MONTHS_LONG } from '../../utils/format';
-import { OptionList } from './option-list';
+import { BottomSheet } from "../../components/bottom-sheet";
+import { MONTHS_LONG } from "../../utils/format";
+import { OptionList } from "./option-list";
 
 interface MonthSheetProps {
   visible: boolean;
@@ -11,7 +11,14 @@ interface MonthSheetProps {
   onDismiss: () => void;
 }
 
-export function MonthSheet({ visible, year, months, selectedMonth, onSelect, onDismiss }: MonthSheetProps) {
+export function MonthSheet({
+  visible,
+  year,
+  months,
+  selectedMonth,
+  onSelect,
+  onDismiss,
+}: MonthSheetProps) {
   return (
     <BottomSheet
       visible={visible}
@@ -21,7 +28,10 @@ export function MonthSheet({ visible, year, months, selectedMonth, onSelect, onD
     >
       <OptionList
         variant="bodyStrong"
-        options={months.map((key) => ({ key, label: MONTHS_LONG[parseInt(key.split('-')[1], 10) - 1] }))}
+        options={months.map((key) => ({
+          key,
+          label: MONTHS_LONG[parseInt(key.split("-")[1], 10) - 1],
+        }))}
         selectedKey={selectedMonth}
         onSelect={onSelect}
       />

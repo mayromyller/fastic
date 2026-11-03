@@ -1,18 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
-import { FlatList } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Box, Text } from '../../theme/components';
-import { TopBar } from '../../components/top-bar';
-import { formatDayBadge, formatDuration, formatGoalStatus, MONTHS_LONG } from '../../utils/format';
-import { HistorySummary } from './history-summary';
-import { MonthSheet } from './month-sheet';
-import { PeriodSelector } from './period-selector';
-import { SessionListItem } from './session-list-item';
-import { useFastingHistory } from './use-fasting-history';
-import { YearSheet } from './year-sheet';
+import { useEffect, useMemo, useState } from "react";
+import { FlatList } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { Box, Text } from "../../theme/components";
+import { TopBar } from "../../components/top-bar";
+import { formatDayBadge, formatDuration, formatGoalStatus, MONTHS_LONG } from "../../utils/format";
+import { HistorySummary } from "./history-summary";
+import { MonthSheet } from "./month-sheet";
+import { PeriodSelector } from "./period-selector";
+import { SessionListItem } from "./session-list-item";
+import { useFastingHistory } from "./use-fasting-history";
+import { YearSheet } from "./year-sheet";
 
-const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
 // Mês atual se o ano tiver sessões nele; senão, o mais recente do ano.
 function pickMonth(monthsOfYear: string[], year: string): string {
@@ -30,13 +30,16 @@ export function HistoryScreen() {
   const [yearSheetVisible, setYearSheetVisible] = useState(false);
 
   const availableYears = useMemo(() => {
-    const years = new Set(Object.keys(sessionsByMonth).map((key) => key.split('-')[0]));
+    const years = new Set(Object.keys(sessionsByMonth).map((key) => key.split("-")[0]));
     return Array.from(years).sort((a, b) => b.localeCompare(a));
   }, [sessionsByMonth]);
 
   const monthsOfYear = useMemo(
-    () => Object.keys(sessionsByMonth).filter((key) => key.startsWith(selectedYear)).sort((a, b) => b.localeCompare(a)),
-    [sessionsByMonth, selectedYear]
+    () =>
+      Object.keys(sessionsByMonth)
+        .filter((key) => key.startsWith(selectedYear))
+        .sort((a, b) => b.localeCompare(a)),
+    [sessionsByMonth, selectedYear],
   );
 
   const [selectedMonth, setSelectedMonth] = useState(() => pickMonth(monthsOfYear, selectedYear));
@@ -49,18 +52,18 @@ export function HistoryScreen() {
 
   const monthSessions = useMemo(
     () => [...(sessionsByMonth[selectedMonth] || [])].sort((a, b) => b.startedAt - a.startedAt),
-    [sessionsByMonth, selectedMonth]
+    [sessionsByMonth, selectedMonth],
   );
 
   const monthTotal = useMemo(
-    () => monthSessions.filter((s) => s.status === 'completed').length,
-    [monthSessions]
+    () => monthSessions.filter((s) => s.status === "completed").length,
+    [monthSessions],
   );
 
-  const monthName = MONTHS_LONG[parseInt(selectedMonth.split('-')[1], 10) - 1];
+  const monthName = MONTHS_LONG[parseInt(selectedMonth.split("-")[1], 10) - 1];
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
       <Box flex={1} backgroundColor="ground">
         <TopBar title="Histórico" onBack={() => router.back()} />
         <FlatList
@@ -83,17 +86,19 @@ export function HistoryScreen() {
           renderItem={({ item }) => {
             const protocol = protocols[item.protocolId] as any;
             const actualMs = item.actualDurationMs ?? 0;
-            const isInterrupted = item.status === 'interrupted';
+            const isInterrupted = item.status === "interrupted";
             const metGoal = actualMs >= item.targetDurationMs;
             const badge = formatDayBadge(item.startedAt);
             return (
               <SessionListItem
                 day={badge.day}
                 dayCaption={badge.caption}
-                protocolLabel={protocol?.label || '16:8'}
+                protocolLabel={protocol?.label || "16:8"}
                 duration={formatDuration(actualMs)}
-                statusText={isInterrupted ? 'Interrompido' : formatGoalStatus(actualMs, item.targetDurationMs)}
-                tone={isInterrupted ? 'interrupted' : metGoal ? 'met' : 'below'}
+                statusText={
+                  isInterrupted ? "Interrompido" : formatGoalStatus(actualMs, item.targetDurationMs)
+                }
+                tone={isInterrupted ? "interrupted" : metGoal ? "met" : "below"}
               />
             );
           }}

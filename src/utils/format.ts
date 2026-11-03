@@ -1,16 +1,39 @@
 // Formatos de texto do Fastic (pt-BR): durações com unidade, percentual nunca acima de 100%.
 
-const MONTHS_SHORT = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-export const MONTHS_LONG = [
-  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+const MONTHS_SHORT = [
+  "jan.",
+  "fev.",
+  "mar.",
+  "abr.",
+  "mai.",
+  "jun.",
+  "jul.",
+  "ago.",
+  "set.",
+  "out.",
+  "nov.",
+  "dez.",
 ];
-const WEEKDAYS = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
+export const MONTHS_LONG = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+];
+const WEEKDAYS = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 
-export const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
+export const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
 
 export const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 
@@ -20,7 +43,8 @@ const startOfDay = (ts: number) => {
   return d.getTime();
 };
 
-const daysBetween = (from: number, to: number) => Math.round((startOfDay(to) - startOfDay(from)) / DAY_MS);
+const daysBetween = (from: number, to: number) =>
+  Math.round((startOfDay(to) - startOfDay(from)) / DAY_MS);
 
 /** "16 h 12 min" */
 export function formatDuration(ms: number): string {
@@ -57,7 +81,7 @@ export function formatDayTime(ts: number, now = Date.now()): string {
 export function formatDayBadge(ts: number, now = Date.now()): { day: string; caption: string } {
   const diff = daysBetween(ts, now);
   const d = new Date(ts);
-  const caption = diff === 0 ? 'hoje' : diff === 1 ? 'ontem' : MONTHS_SHORT[d.getMonth()];
+  const caption = diff === 0 ? "hoje" : diff === 1 ? "ontem" : MONTHS_SHORT[d.getMonth()];
   return { day: String(d.getDate()), caption };
 }
 
@@ -66,7 +90,7 @@ export function formatGoalStatus(actualMs: number, targetMs: number): string {
   const ratio = actualMs / targetMs;
   if (ratio >= 1) {
     const extraHours = Math.floor((actualMs - targetMs) / HOUR_MS);
-    return extraHours >= 1 ? `Meta atingida · +${extraHours} h além` : 'Meta atingida';
+    return extraHours >= 1 ? `Meta atingida · +${extraHours} h além` : "Meta atingida";
   }
   return `${Math.floor(ratio * 100)}% da meta`;
 }

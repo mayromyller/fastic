@@ -12,15 +12,15 @@ Implementar a `HistoryScreen` completa: cabeçalho com botão voltar, StatCards 
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
-| `src/features/history/HistoryScreen.tsx` | Criar | Tela principal: cabeçalho + stats + pills + lista |
-| `src/features/history/StatCard.tsx` | Criar | Card de estatística (ícone + label + valor) |
-| `src/features/history/MonthPillSelector.tsx` | Criar | ScrollView horizontal de pills de mês |
-| `src/features/history/HistoryEntryCard.tsx` | Criar | Card de sessão: ícone status + dia + duração + badge |
-| `src/features/history/YearPicker.tsx` | Criar | Expo UI Picker nativo para selecionar ano |
-| `src/features/history/useFastingHistory.ts` | Criar | Hook: dados agrupados, streak, filtros |
-| `app/historico.tsx` | Modificar | Substituir placeholder por HistoryScreen |
+| Arquivo                                      | Ação      | Descrição                                            |
+| -------------------------------------------- | --------- | ---------------------------------------------------- |
+| `src/features/history/HistoryScreen.tsx`     | Criar     | Tela principal: cabeçalho + stats + pills + lista    |
+| `src/features/history/StatCard.tsx`          | Criar     | Card de estatística (ícone + label + valor)          |
+| `src/features/history/MonthPillSelector.tsx` | Criar     | ScrollView horizontal de pills de mês                |
+| `src/features/history/HistoryEntryCard.tsx`  | Criar     | Card de sessão: ícone status + dia + duração + badge |
+| `src/features/history/YearPicker.tsx`        | Criar     | Expo UI Picker nativo para selecionar ano            |
+| `src/features/history/useFastingHistory.ts`  | Criar     | Hook: dados agrupados, streak, filtros               |
+| `app/historico.tsx`                          | Modificar | Substituir placeholder por HistoryScreen             |
 
 ## Implementação
 
@@ -28,20 +28,18 @@ Implementar a `HistoryScreen` completa: cabeçalho com botão voltar, StatCards 
 
 ```ts
 // src/features/history/useFastingHistory.ts
-import { useMemo } from 'react';
-import { useTable } from 'tinybase/ui-react';
-import { calculateStreak } from '../../store/streak';
-import type { SessionRow } from '../../store/schema';
+import { useMemo } from "react";
+import { useTable } from "tinybase/ui-react";
+import { calculateStreak } from "../../store/streak";
+import type { SessionRow } from "../../store/schema";
 
 export function useFastingHistory() {
-  const sessions = useTable('sessions');
-  const protocols = useTable('protocols');
+  const sessions = useTable("sessions");
+  const protocols = useTable("protocols");
 
   // Total de jejuns completos
   const totalFasts = useMemo(() => {
-    return Object.values(sessions).filter(
-      (s: any) => s.status === 'completed'
-    ).length;
+    return Object.values(sessions).filter((s: any) => s.status === "completed").length;
   }, [sessions]);
 
   // Streak atual
@@ -49,14 +47,14 @@ export function useFastingHistory() {
     const byDay: Record<string, { date: string; metGoal: boolean }> = {};
 
     Object.values(sessions).forEach((s: any) => {
-      if (s.status !== 'completed') return;
-      const date = new Date(s.startedAt).toISOString().split('T')[0];
+      if (s.status !== "completed") return;
+      const date = new Date(s.startedAt).toISOString().split("T")[0];
       const pct = (s.actualDurationMs as number) / (s.targetDurationMs as number);
       byDay[date] = { date, metGoal: pct >= 1 };
     });
 
     const sorted = Object.values(byDay).sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     );
 
     return calculateStreak(sorted);
@@ -68,7 +66,7 @@ export function useFastingHistory() {
 
     Object.entries(sessions).forEach(([id, s]: [string, any]) => {
       const d = new Date(s.startedAt);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push({ id, ...s } as SessionRow & { id: string });
     });
@@ -84,8 +82,8 @@ export function useFastingHistory() {
 
 ```tsx
 // src/features/history/StatCard.tsx
-import { Box, Text, Card } from '../../theme/components';
-import type { LucideIcon } from 'lucide-react-native';
+import { Box, Text, Card } from "../../theme/components";
+import type { LucideIcon } from "lucide-react-native";
 
 interface StatCardProps {
   icon: LucideIcon;
@@ -98,8 +96,8 @@ interface StatCardProps {
 
 export function StatCard({
   icon: Icon,
-  iconColor = '#6063EE',
-  iconBg = 'iconBgIndigo',
+  iconColor = "#6063EE",
+  iconBg = "iconBgIndigo",
   label,
   value,
   suffix,
@@ -131,10 +129,10 @@ export function StatCard({
 
 ```tsx
 // src/features/history/MonthPillSelector.tsx
-import { ScrollView, Pressable } from 'react-native';
-import { Box, Text } from '../../theme/components';
+import { ScrollView, Pressable } from "react-native";
+import { Box, Text } from "../../theme/components";
 
-const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
 interface MonthPillSelectorProps {
   selectedMonth: string;
@@ -142,11 +140,19 @@ interface MonthPillSelectorProps {
   availableMonths: string[];
 }
 
-export function MonthPillSelector({ selectedMonth, onSelect, availableMonths }: MonthPillSelectorProps) {
+export function MonthPillSelector({
+  selectedMonth,
+  onSelect,
+  availableMonths,
+}: MonthPillSelectorProps) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={{ gap: 8 }}
+    >
       {availableMonths.map((monthKey) => {
-        const monthIndex = parseInt(monthKey.split('-')[1], 10) - 1;
+        const monthIndex = parseInt(monthKey.split("-")[1], 10) - 1;
         const isSelected = monthKey === selectedMonth;
 
         return (
@@ -155,12 +161,12 @@ export function MonthPillSelector({ selectedMonth, onSelect, availableMonths }: 
               paddingHorizontal="m"
               paddingVertical="s"
               borderRadius="pill"
-              backgroundColor={isSelected ? 'brandPill' : 'transparent'}
+              backgroundColor={isSelected ? "brandPill" : "transparent"}
             >
               <Text
                 variant="body"
-                color={isSelected ? 'white' : 'textLabel'}
-                fontWeight={isSelected ? '700' : '400'}
+                color={isSelected ? "white" : "textLabel"}
+                fontWeight={isSelected ? "700" : "400"}
               >
                 {MONTHS[monthIndex]}
               </Text>
@@ -177,19 +183,25 @@ export function MonthPillSelector({ selectedMonth, onSelect, availableMonths }: 
 
 ```tsx
 // src/features/history/HistoryEntryCard.tsx
-import { Box, Text } from '../../theme/components';
-import { Check, X } from 'lucide-react-native';
+import { Box, Text } from "../../theme/components";
+import { Check, X } from "lucide-react-native";
 
 interface HistoryEntryCardProps {
   dayLabel: string;
   duration: string;
   protocolLabel: string;
   completionPct: number;
-  status: 'completed' | 'interrupted';
+  status: "completed" | "interrupted";
 }
 
-export function HistoryEntryCard({ dayLabel, duration, protocolLabel, completionPct, status }: HistoryEntryCardProps) {
-  const isCompleted = status === 'completed';
+export function HistoryEntryCard({
+  dayLabel,
+  duration,
+  protocolLabel,
+  completionPct,
+  status,
+}: HistoryEntryCardProps) {
+  const isCompleted = status === "completed";
 
   return (
     <Box
@@ -205,21 +217,21 @@ export function HistoryEntryCard({ dayLabel, duration, protocolLabel, completion
         width={44}
         height={44}
         borderRadius="pill"
-        backgroundColor={isCompleted ? 'successBg' : 'dangerBg'}
+        backgroundColor={isCompleted ? "successBg" : "dangerBg"}
         justifyContent="center"
         alignItems="center"
       >
-        {isCompleted ? (
-          <Check size={22} color="#34D399" />
-        ) : (
-          <X size={22} color="#BA1A1A" />
-        )}
+        {isCompleted ? <Check size={22} color="#34D399" /> : <X size={22} color="#BA1A1A" />}
       </Box>
 
       {/* Coluna central */}
       <Box flex={1}>
-        <Text variant="body" color="textPrimary">{dayLabel}</Text>
-        <Text variant="body" color="textSecondary" marginTop="xxs">{duration}</Text>
+        <Text variant="body" color="textPrimary">
+          {dayLabel}
+        </Text>
+        <Text variant="body" color="textSecondary" marginTop="xxs">
+          {duration}
+        </Text>
       </Box>
 
       {/* Coluna direita */}
@@ -233,12 +245,8 @@ export function HistoryEntryCard({ dayLabel, duration, protocolLabel, completion
         >
           <Text variant="badge">{protocolLabel}</Text>
         </Box>
-        <Text
-          variant="statLabel"
-          color={isCompleted ? 'textMuted' : 'danger'}
-          marginTop="xs"
-        >
-          {isCompleted ? `${completionPct}% da meta` : 'Interrompido'}
+        <Text variant="statLabel" color={isCompleted ? "textMuted" : "danger"} marginTop="xs">
+          {isCompleted ? `${completionPct}% da meta` : "Interrompido"}
         </Text>
       </Box>
     </Box>
@@ -252,11 +260,11 @@ Segundo a seção 9 do project.md, o seletor de ano usa Expo UI `Picker` porque 
 
 ```tsx
 // src/features/history/YearPicker.tsx
-import { Host } from '@expo/ui/jetpack-compose';
-import { Picker } from '@expo/ui/jetpack-compose/Picker';
-import { Box, Text } from '../../theme/components';
-import { Pressable } from 'react-native';
-import { useState } from 'react';
+import { Host } from "@expo/ui/jetpack-compose";
+import { Picker } from "@expo/ui/jetpack-compose/Picker";
+import { Box, Text } from "../../theme/components";
+import { Pressable } from "react-native";
+import { useState } from "react";
 
 interface YearPickerProps {
   selectedYear: string;
@@ -270,7 +278,9 @@ export function YearPicker({ selectedYear, availableYears, onSelect }: YearPicke
   return (
     <Host style={{ flex: 1 }}>
       <Pressable onPress={() => setShowPicker(!showPicker)}>
-        <Text variant="body" color="brandPrimary">{selectedYear}</Text>
+        <Text variant="body" color="brandPrimary">
+          {selectedYear}
+        </Text>
       </Pressable>
 
       {showPicker && (
@@ -297,18 +307,18 @@ export function YearPicker({ selectedYear, availableYears, onSelect }: YearPicke
 
 ```tsx
 // src/features/history/HistoryScreen.tsx
-import { useState, useMemo } from 'react';
-import { FlatList, Pressable } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box, Text } from '../../theme/components';
-import { StatCard } from './StatCard';
-import { MonthPillSelector } from './MonthPillSelector';
-import { HistoryEntryCard } from './HistoryEntryCard';
-import { YearPicker } from './YearPicker';
-import { useFastingHistory } from './useFastingHistory';
-import { ArrowLeft, Calendar, Flame } from 'lucide-react-native';
-import { useRouter } from 'expo-router';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import { useState, useMemo } from "react";
+import { FlatList, Pressable } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Box, Text } from "../../theme/components";
+import { StatCard } from "./StatCard";
+import { MonthPillSelector } from "./MonthPillSelector";
+import { HistoryEntryCard } from "./HistoryEntryCard";
+import { YearPicker } from "./YearPicker";
+import { useFastingHistory } from "./useFastingHistory";
+import { ArrowLeft, Calendar, Flame } from "lucide-react-native";
+import { useRouter } from "expo-router";
+import Animated, { FadeIn } from "react-native-reanimated";
 
 function formatDayLabel(dateStr: string): string {
   const date = new Date(dateStr);
@@ -316,10 +326,23 @@ function formatDayLabel(dateStr: string): string {
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
 
-  if (date.toDateString() === today.toDateString()) return 'Hoje';
-  if (date.toDateString() === yesterday.toDateString()) return 'Ontem';
+  if (date.toDateString() === today.toDateString()) return "Hoje";
+  if (date.toDateString() === yesterday.toDateString()) return "Ontem";
 
-  const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  const months = [
+    "Jan",
+    "Fev",
+    "Mar",
+    "Abr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Set",
+    "Out",
+    "Nov",
+    "Dez",
+  ];
   return `${date.getDate()} de ${months[date.getMonth()]}`;
 }
 
@@ -327,19 +350,19 @@ function formatDuration(ms: number): string {
   const totalMinutes = Math.floor(ms / 60000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return `${hours}h ${String(minutes).padStart(2, '0')}m`;
+  return `${hours}h ${String(minutes).padStart(2, "0")}m`;
 }
 
 export function HistoryScreen() {
   const router = useRouter();
   const { totalFasts, currentStreak, sessionsByMonth, protocols } = useFastingHistory();
 
-  const sortedMonths = useMemo(() =>
-    Object.keys(sessionsByMonth).sort((a, b) => b.localeCompare(a)),
-    [sessionsByMonth]
+  const sortedMonths = useMemo(
+    () => Object.keys(sessionsByMonth).sort((a, b) => b.localeCompare(a)),
+    [sessionsByMonth],
   );
 
-  const [selectedMonth, setSelectedMonth] = useState(sortedMonths[0] || '');
+  const [selectedMonth, setSelectedMonth] = useState(sortedMonths[0] || "");
   const [selectedYear, setSelectedYear] = useState(() => {
     const now = new Date();
     return String(now.getFullYear());
@@ -350,7 +373,7 @@ export function HistoryScreen() {
   const availableYears = useMemo(() => {
     const years = new Set<string>();
     Object.keys(sessionsByMonth).forEach((key) => {
-      years.add(key.split('-')[0]);
+      years.add(key.split("-")[0]);
     });
     return Array.from(years).sort((a, b) => b.localeCompare(a));
   }, [sessionsByMonth]);
@@ -372,7 +395,9 @@ export function HistoryScreen() {
               <ArrowLeft size={20} color="#E2E2E9" />
             </Box>
           </Pressable>
-          <Text variant="screenTitle" style={{ fontSize: 28 }}>Histórico de Jejum</Text>
+          <Text variant="screenTitle" style={{ fontSize: 28 }}>
+            Histórico de Jejum
+          </Text>
         </Box>
 
         {/* Stats */}
@@ -395,8 +420,15 @@ export function HistoryScreen() {
         </Box>
 
         {/* Seção "Neste Mês" */}
-        <Box flexDirection="row" justifyContent="space-between" alignItems="center" marginBottom="m">
-          <Text variant="body" color="textPrimary" fontWeight="700">Neste Mês</Text>
+        <Box
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center"
+          marginBottom="m"
+        >
+          <Text variant="body" color="textPrimary" fontWeight="700">
+            Neste Mês
+          </Text>
           <YearPicker
             selectedYear={selectedYear}
             availableYears={availableYears}
@@ -426,7 +458,7 @@ export function HistoryScreen() {
                   <HistoryEntryCard
                     dayLabel={formatDayLabel(new Date(item.startedAt).toISOString())}
                     duration={formatDuration(item.actualDurationMs)}
-                    protocolLabel={protocol?.label || '16:8'}
+                    protocolLabel={protocol?.label || "16:8"}
                     completionPct={pct}
                     status={item.status}
                   />
@@ -443,7 +475,9 @@ export function HistoryScreen() {
                 padding="m"
                 alignItems="center"
               >
-                <Text variant="body" color="textSecondary">Carregar mais meses</Text>
+                <Text variant="body" color="textSecondary">
+                  Carregar mais meses
+                </Text>
               </Box>
             </Pressable>
           }
@@ -458,7 +492,7 @@ export function HistoryScreen() {
 
 ```tsx
 // app/historico.tsx
-import { HistoryScreen } from '../src/features/history/HistoryScreen';
+import { HistoryScreen } from "../src/features/history/HistoryScreen";
 
 export default function History() {
   return <HistoryScreen />;
@@ -482,6 +516,7 @@ npx expo start
 ```
 
 Checklist:
+
 - [ ] Cabeçalho com botão voltar (ArrowLeft) + título
 - [ ] StatCards: "Total de Jejuns" e "Sequência Atual"
 - [ ] Labels dos StatCards em caixa normal (NÃO uppercase)

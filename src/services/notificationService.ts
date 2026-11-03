@@ -1,9 +1,9 @@
-import * as Notifications from 'expo-notifications';
-import { Platform } from 'react-native';
-import FastingNotification from '../../modules/fasting-notification';
+import * as Notifications from "expo-notifications";
+import { Platform } from "react-native";
+import FastingNotification from "../../modules/fasting-notification";
 
-const GOAL_CHANNEL_ID = 'fasting-goal';
-const GOAL_NOTIFICATION_ID = 'fasting-goal';
+const GOAL_CHANNEL_ID = "fasting-goal";
+const GOAL_NOTIFICATION_ID = "fasting-goal";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -14,12 +14,13 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export const activeFastPath = (protocolId: string) => `/jejum-ativo?protocolId=${encodeURIComponent(protocolId)}`;
+export const activeFastPath = (protocolId: string) =>
+  `/jejum-ativo?protocolId=${encodeURIComponent(protocolId)}`;
 
 async function ensureGoalChannel() {
-  if (Platform.OS === 'android') {
+  if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(GOAL_CHANNEL_ID, {
-      name: 'Meta de jejum',
+      name: "Meta de jejum",
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
@@ -39,12 +40,17 @@ interface FastingNotificationInput {
 
 // Notificação fixa com o tempo restante (cronômetro nativo) + aviso agendado para quando a meta for atingida.
 // As duas usam id fixo: chamar de novo substitui, sem duplicar.
-export async function startFastingNotification({ protocolId, protocolLabel, startedAt, targetMs }: FastingNotificationInput) {
+export async function startFastingNotification({
+  protocolId,
+  protocolLabel,
+  startedAt,
+  targetMs,
+}: FastingNotificationInput) {
   const endsAt = startedAt + targetMs;
   const path = activeFastPath(protocolId);
 
   await FastingNotification.showOngoing({
-    title: 'Jejum em andamento',
+    title: "Jejum em andamento",
     body: `${protocolLabel} · restante até a meta`,
     endsAt,
     deepLink: `fastic:/${path}`,
@@ -56,11 +62,15 @@ export async function startFastingNotification({ protocolId, protocolLabel, star
   await Notifications.scheduleNotificationAsync({
     identifier: GOAL_NOTIFICATION_ID,
     content: {
-      title: 'Meta atingida',
+      title: "Meta atingida",
       body: `Você completou o jejum ${protocolLabel}. Sua janela de alimentação está aberta.`,
       data: { url: path },
     },
-    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: endsAt, channelId: GOAL_CHANNEL_ID },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: endsAt,
+      channelId: GOAL_CHANNEL_ID,
+    },
   });
 }
 

@@ -10,11 +10,11 @@ Implementar os componentes reutilizáveis `PrimaryButton` e `IconCircle` usados 
 
 ## Arquivos a criar/modificar
 
-| Arquivo | Ação | Descrição |
-|---|---|---|
+| Arquivo                            | Ação  | Descrição                                        |
+| ---------------------------------- | ----- | ------------------------------------------------ |
 | `src/components/PrimaryButton.tsx` | Criar | Botão pill roxo com ícone, variant `buttonLabel` |
-| `src/components/IconCircle.tsx` | Criar | Círculo colorido com ícone lucide centralizado |
-| `src/components/iconColors.ts` | Criar | Helper de mapeamento accent → cores |
+| `src/components/IconCircle.tsx`    | Criar | Círculo colorido com ícone lucide centralizado   |
+| `src/components/iconColors.ts`     | Criar | Helper de mapeamento accent → cores              |
 
 ## Implementação
 
@@ -23,10 +23,10 @@ Implementar os componentes reutilizáveis `PrimaryButton` e `IconCircle` usados 
 ```ts
 // src/components/iconColors.ts
 export const accentColors: Record<string, { bg: string; fg: string }> = {
-  indigo: { bg: 'iconBgIndigo', fg: 'iconFgIndigo' },
-  orange: { bg: 'iconBgOrange', fg: 'iconFgOrange' },
-  teal: { bg: 'iconBgTeal', fg: 'iconFgTeal' },
-  muted: { bg: 'cardBorderDefault', fg: 'textMuted' },
+  indigo: { bg: "iconBgIndigo", fg: "iconFgIndigo" },
+  orange: { bg: "iconBgOrange", fg: "iconFgOrange" },
+  teal: { bg: "iconBgTeal", fg: "iconFgTeal" },
+  muted: { bg: "cardBorderDefault", fg: "textMuted" },
 };
 ```
 
@@ -34,8 +34,8 @@ export const accentColors: Record<string, { bg: string; fg: string }> = {
 
 ```tsx
 // src/components/IconCircle.tsx
-import { Box } from '../theme/components';
-import type { LucideIcon } from 'lucide-react-native';
+import { Box } from "../theme/components";
+import type { LucideIcon } from "lucide-react-native";
 
 interface IconCircleProps {
   icon: LucideIcon;
@@ -64,14 +64,10 @@ export function IconCircle({ icon: Icon, bgColor, fgColor, size = 64 }: IconCirc
 
 ```tsx
 // src/components/PrimaryButton.tsx
-import { Pressable } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-} from 'react-native-reanimated';
-import { Box, Text } from '../theme/components';
-import type { LucideIcon } from 'lucide-react-native';
+import { Pressable } from "react-native";
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from "react-native-reanimated";
+import { Box, Text } from "../theme/components";
+import type { LucideIcon } from "lucide-react-native";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -79,23 +75,32 @@ interface PrimaryButtonProps {
   label: string;
   icon?: LucideIcon;
   onPress: () => void;
-  variant?: 'primary' | 'danger';
+  variant?: "primary" | "danger";
 }
 
-export function PrimaryButton({ label, icon: Icon, onPress, variant = 'primary' }: PrimaryButtonProps) {
+export function PrimaryButton({
+  label,
+  icon: Icon,
+  onPress,
+  variant = "primary",
+}: PrimaryButtonProps) {
   const scale = useSharedValue(1);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
 
-  const bgColor = variant === 'danger' ? 'danger' : 'brandPrimary';
+  const bgColor = variant === "danger" ? "danger" : "brandPrimary";
 
   return (
     <AnimatedPressable
       onPress={onPress}
-      onPressIn={() => { scale.value = withSpring(0.97); }}
-      onPressOut={() => { scale.value = withSpring(1); }}
+      onPressIn={() => {
+        scale.value = withSpring(0.97);
+      }}
+      onPressOut={() => {
+        scale.value = withSpring(1);
+      }}
       style={animatedStyle}
     >
       <Box
@@ -121,18 +126,19 @@ export function PrimaryButton({ label, icon: Icon, onPress, variant = 'primary' 
 
 ```tsx
 // Teste isolado em qualquer tela:
-import { PrimaryButton } from '../src/components/PrimaryButton';
-import { IconCircle } from '../src/components/IconCircle';
-import { Play, Clock } from 'lucide-react-native';
+import { PrimaryButton } from "../src/components/PrimaryButton";
+import { IconCircle } from "../src/components/IconCircle";
+import { Play, Clock } from "lucide-react-native";
 
 <Box flex={1} bg="mainBackground" padding="xl" gap="l" justifyContent="center">
   <IconCircle icon={Clock} bgColor="iconBgIndigo" fgColor="iconFgIndigo" />
   <PrimaryButton label="Começar Jejum" icon={Play} onPress={() => {}} />
   <PrimaryButton label="Encerrar" icon={Play} onPress={() => {}} variant="danger" />
-</Box>
+</Box>;
 ```
 
 Checklist:
+
 - [ ] `IconCircle` renderiza círculo de 64dp com ícone centralizado
 - [ ] `PrimaryButton` mostra fundo roxo, texto branco, ícone à esquerda
 - [ ] `PrimaryButton` com `variant="danger"` mostra fundo vermelho

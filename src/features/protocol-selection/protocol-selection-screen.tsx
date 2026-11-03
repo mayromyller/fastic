@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { useTable } from 'tinybase/ui-react';
-import { Box, Text } from '../../theme/components';
-import { Button } from '../../components/button';
-import { Dock } from '../../components/dock';
-import { TopBar } from '../../components/top-bar';
-import { store } from '../../store/store';
-import { CustomProtocolSheet } from './custom-protocol-sheet';
-import { ProtocolListItem } from './protocol-list-item';
-import { useProtocolSelection } from './use-protocol-selection';
+import { useState } from "react";
+import { ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { useTable } from "tinybase/ui-react";
+import { Box, Text } from "../../theme/components";
+import { Button } from "../../components/button";
+import { Dock } from "../../components/dock";
+import { TopBar } from "../../components/top-bar";
+import { store } from "../../store/store";
+import { CustomProtocolSheet } from "./custom-protocol-sheet";
+import { ProtocolListItem } from "./protocol-list-item";
+import { useProtocolSelection } from "./use-protocol-selection";
 
-const CUSTOM_ID = 'protocol-6';
+const CUSTOM_ID = "protocol-6";
 
 export function ProtocolSelectionScreen() {
   const { selectedId, selectProtocol, startFast } = useProtocolSelection();
-  const protocols = useTable('protocols');
+  const protocols = useTable("protocols");
   const [sheetVisible, setSheetVisible] = useState(false);
   const router = useRouter();
 
@@ -33,25 +33,30 @@ export function ProtocolSelectionScreen() {
   };
 
   const handleSaveCustom = (fastHours: number, eatHours: number) => {
-    store.setRow('protocols', CUSTOM_ID, {
+    store.setRow("protocols", CUSTOM_ID, {
       label: `${fastHours}:${eatHours}`,
-      levelLabel: 'CRIE O SEU',
-      level: 'personalizado',
+      levelLabel: "CRIE O SEU",
+      level: "personalizado",
       fastHours,
       eatHours,
-      iconName: 'SlidersHorizontal',
-      accent: 'muted',
+      iconName: "SlidersHorizontal",
+      accent: "muted",
     });
     setSheetVisible(false);
     selectProtocol(CUSTOM_ID);
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+    <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
       <Box flex={1} backgroundColor="ground">
         <TopBar logo />
-        <ScrollView contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 20, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
-          <Text variant="titleXl" accessibilityRole="header">Qual jejum hoje?</Text>
+        <ScrollView
+          contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 20, paddingBottom: 24 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text variant="titleXl" accessibilityRole="header">
+            Qual jejum hoje?
+          </Text>
           <Box gap="s2" marginTop="s8">
             {Object.keys(protocols).map((id) => {
               const p = protocols[id] as any;
@@ -72,8 +77,17 @@ export function ProtocolSelectionScreen() {
           </Box>
         </ScrollView>
         <Dock divider>
-          <Button label={`Selecionar ${(protocols[selectedId]?.label as string) ?? ''}`} onPress={startFast} block />
-          <Button label="Consultar histórico" variant="ghost" onPress={() => router.push('/historico')} block />
+          <Button
+            label={`Selecionar ${(protocols[selectedId]?.label as string) ?? ""}`}
+            onPress={startFast}
+            block
+          />
+          <Button
+            label="Consultar histórico"
+            variant="ghost"
+            onPress={() => router.push("/historico")}
+            block
+          />
         </Dock>
       </Box>
 

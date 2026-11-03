@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Box } from '../theme/components';
+import type { ReactNode } from "react";
+import { Box } from "../theme/components";
 
 interface DockProps {
   children: ReactNode;

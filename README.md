@@ -7,21 +7,23 @@ O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de prog
 ## O que o app faz
 
 ### 1. Escolha do protocolo (`/` → `ProtocolSelectionScreen`)
+
 - Mostra uma grade 2×N com os protocolos disponíveis:
 
-  | Protocolo | Nível | Jejum / Alimentação |
-  |---|---|---|
-  | 13:11 | Iniciante | 13h / 11h |
-  | 16:8 | Intermediário (pré-selecionado) | 16h / 8h |
-  | 18:6 | Avançado | 18h / 6h |
-  | 20:4 | Guerreiro | 20h / 4h |
-  | 36h | Monge | 36h / — |
-  | Personalizado | Crie o seu | definido pelo usuário |
+  | Protocolo     | Nível                           | Jejum / Alimentação   |
+  | ------------- | ------------------------------- | --------------------- |
+  | 13:11         | Iniciante                       | 13h / 11h             |
+  | 16:8          | Intermediário (pré-selecionado) | 16h / 8h              |
+  | 18:6          | Avançado                        | 18h / 6h              |
+  | 20:4          | Guerreiro                       | 20h / 4h              |
+  | 36h           | Monge                           | 36h / —               |
+  | Personalizado | Crie o seu                      | definido pelo usuário |
 
 - O card **Personalizado** abre uma folha inferior onde o usuário define as horas de jejum e de alimentação. O protocolo personalizado fica salvo.
 - Botões **Escolher Plano** (vai para a tela do cronômetro) e **Consultar Histórico**.
 
 ### 2. Jejum ativo (`/jejum-ativo?protocolId=...` → `ActiveFastScreen`)
+
 - Anel de progresso em SVG animado com Reanimated, com o tempo restante no centro (HH:MM:SS).
 - Três estados: **Próximo jejum** (preparação) → **Em andamento** → **Encerrado**.
 - Ao iniciar, cria uma sessão `active` no banco local e exibe uma **notificação** "Jejum em andamento" com o tempo restante, atualizada a cada 30 s.
@@ -29,24 +31,25 @@ O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de prog
 - Com um jejum em andamento, o botão voltar do Android pergunta se o usuário quer sair do app.
 
 ### 3. Histórico (`/historico` → `HistoryScreen`)
+
 - Cards de estatística: **Total de Jejuns** (sessões concluídas no mês selecionado) e **Sequência Atual** (dias seguidos, até hoje, em que a meta foi batida; considera todo o histórico).
 - Filtro por ano (`YearPicker`) e por mês (pílulas em `MonthPillSelector`).
 - Lista das sessões do mês com dia ("Hoje", "Ontem", "24 de Mai"), duração, protocolo e % da meta atingida.
 
 ## Stack
 
-| Camada | Tecnologia |
-|---|---|
-| Framework | Expo SDK 57 (React Native 0.86, React 19), com development build |
-| Linguagem | TypeScript |
-| Navegação | `expo-router` (rotas por arquivo, Stack sem header) |
-| Design system | `@shopify/restyle` (tema tipado com `Box`/`Text`) |
-| Animações | `react-native-reanimated` 4 + `react-native-worklets`, `react-native-svg` |
-| Persistência | `tinybase` + persister `expo-sqlite` (banco `jejum.db`, modo tabular) |
-| Notificações | `expo-notifications` (canal Android "Timer de Jejum") |
-| Ícones | `lucide-react-native` |
-| Fontes | Plus Jakarta Sans (títulos/números) e Hanken Grotesk (texto) |
-| Pacotes / build | Bun, EAS Build (`development`, `preview`, `production`) |
+| Camada          | Tecnologia                                                                |
+| --------------- | ------------------------------------------------------------------------- |
+| Framework       | Expo SDK 57 (React Native 0.86, React 19), com development build          |
+| Linguagem       | TypeScript                                                                |
+| Navegação       | `expo-router` (rotas por arquivo, Stack sem header)                       |
+| Design system   | `@shopify/restyle` (tema tipado com `Box`/`Text`)                         |
+| Animações       | `react-native-reanimated` 4 + `react-native-worklets`, `react-native-svg` |
+| Persistência    | `tinybase` + persister `expo-sqlite` (banco `jejum.db`, modo tabular)     |
+| Notificações    | `expo-notifications` (canal Android "Timer de Jejum")                     |
+| Ícones          | `lucide-react-native`                                                     |
+| Fontes          | Plus Jakarta Sans (títulos/números) e Hanken Grotesk (texto)              |
+| Pacotes / build | Bun, EAS Build (`development`, `preview`, `production`)                   |
 
 ## Estrutura
 
@@ -106,13 +109,13 @@ O redesign **só melhora a interface**. Ele não cria funcionalidades, não remo
 
 ### O que não pode mudar
 
-| Camada | Arquivos | Por quê |
-|---|---|---|
-| Schema e dados | `src/store/schema.ts`, `store.ts`, `seed.ts`, `queries.ts` | Tabelas `protocols` e `sessions`, os campos, os ids dos protocolos (`protocol-1` … `protocol-6`) e o banco `jejum.db` precisam ser compatíveis com os dados que já estão no aparelho |
-| Regras de negócio | `src/store/streak.ts`, `src/features/*/use*.ts` | Cálculo de sequência, total, progresso, retomada de sessão e criação e encerramento de sessão |
-| Serviços | `src/services/notificationService.ts` | Canal, id e conteúdo da notificação de progresso |
-| Rotas | `app/*.tsx` | Os caminhos `/`, `/jejum-ativo` (com o parâmetro `protocolId`) e `/historico` |
-| Plataforma | `app.json` | Só Android, tema escuro único, pacote `com.mmdev11.fastic` |
+| Camada            | Arquivos                                                   | Por quê                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Schema e dados    | `src/store/schema.ts`, `store.ts`, `seed.ts`, `queries.ts` | Tabelas `protocols` e `sessions`, os campos, os ids dos protocolos (`protocol-1` … `protocol-6`) e o banco `jejum.db` precisam ser compatíveis com os dados que já estão no aparelho |
+| Regras de negócio | `src/store/streak.ts`, `src/features/*/use*.ts`            | Cálculo de sequência, total, progresso, retomada de sessão e criação e encerramento de sessão                                                                                        |
+| Serviços          | `src/services/notificationService.ts`                      | Canal, id e conteúdo da notificação de progresso                                                                                                                                     |
+| Rotas             | `app/*.tsx`                                                | Os caminhos `/`, `/jejum-ativo` (com o parâmetro `protocolId`) e `/historico`                                                                                                        |
+| Plataforma        | `app.json`                                                 | Só Android, tema escuro único, pacote `com.mmdev11.fastic`                                                                                                                           |
 
 Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, um dado novo para exibir), trate isso como uma feature à parte, fora do redesign.
 
@@ -120,57 +123,57 @@ Se o novo design **exigir** uma mudança em alguma dessas camadas (por exemplo, 
 
 #### Tela 1: Escolha do protocolo (`/`)
 
-| # | Funcionalidade | Comportamento obrigatório |
-|---|---|---|
-| 1.1 | Lista de protocolos | Mostra **todos** os registros da tabela `protocols`, na ordem da tabela. Hoje são 6 |
-| 1.2 | Conteúdo de cada card | Ícone (`iconName`), cor de acento (`accent`: indigo, orange, teal ou muted), rótulo (`label`, ex. "16:8") e nível (`levelLabel`, ex. "INTERMEDIÁRIO") |
-| 1.3 | Seleção | Tocar num card seleciona aquele protocolo. Só um fica selecionado por vez, com indicação visual clara do selecionado |
-| 1.4 | Seleção padrão | `protocol-2` (16:8) vem selecionado ao abrir a tela |
-| 1.5 | Card "Personalizado" (`protocol-6`) | Tem um visual diferenciado e mais discreto. Ao tocar, **não** seleciona direto: abre a folha de criação |
-| 1.6 | Folha "Jejum Personalizado" | Dois controles numéricos: **Horas de Jejum** (mínimo 1, sem máximo; começa em 16) e **Horas de Alimentação** (de 1 a 23; começa em 8). Botão **Salvar Protocolo**. Fecha ao tocar fora ou no voltar do Android |
-| 1.7 | Salvar personalizado | Grava em `protocol-6` com `label = "{jejum}:{alimentação}"`, fecha a folha e deixa `protocol-6` selecionado. Depois disso o card mostra o novo rótulo |
-| 1.8 | Botão **Escolher Plano** | Navega para `/jejum-ativo` com o `protocolId` selecionado. **Não** inicia o jejum: só abre a tela de preparação |
-| 1.9 | Botão **Consultar Histórico** | Navega para `/historico` |
-| 1.10 | Rolagem | Se a tela for maior que o display, os cards e os botões precisam continuar alcançáveis por rolagem |
+| #    | Funcionalidade                      | Comportamento obrigatório                                                                                                                                                                                      |
+| ---- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.1  | Lista de protocolos                 | Mostra **todos** os registros da tabela `protocols`, na ordem da tabela. Hoje são 6                                                                                                                            |
+| 1.2  | Conteúdo de cada card               | Ícone (`iconName`), cor de acento (`accent`: indigo, orange, teal ou muted), rótulo (`label`, ex. "16:8") e nível (`levelLabel`, ex. "INTERMEDIÁRIO")                                                          |
+| 1.3  | Seleção                             | Tocar num card seleciona aquele protocolo. Só um fica selecionado por vez, com indicação visual clara do selecionado                                                                                           |
+| 1.4  | Seleção padrão                      | `protocol-2` (16:8) vem selecionado ao abrir a tela                                                                                                                                                            |
+| 1.5  | Card "Personalizado" (`protocol-6`) | Tem um visual diferenciado e mais discreto. Ao tocar, **não** seleciona direto: abre a folha de criação                                                                                                        |
+| 1.6  | Folha "Jejum Personalizado"         | Dois controles numéricos: **Horas de Jejum** (mínimo 1, sem máximo; começa em 16) e **Horas de Alimentação** (de 1 a 23; começa em 8). Botão **Salvar Protocolo**. Fecha ao tocar fora ou no voltar do Android |
+| 1.7  | Salvar personalizado                | Grava em `protocol-6` com `label = "{jejum}:{alimentação}"`, fecha a folha e deixa `protocol-6` selecionado. Depois disso o card mostra o novo rótulo                                                          |
+| 1.8  | Botão **Escolher Plano**            | Navega para `/jejum-ativo` com o `protocolId` selecionado. **Não** inicia o jejum: só abre a tela de preparação                                                                                                |
+| 1.9  | Botão **Consultar Histórico**       | Navega para `/historico`                                                                                                                                                                                       |
+| 1.10 | Rolagem                             | Se a tela for maior que o display, os cards e os botões precisam continuar alcançáveis por rolagem                                                                                                             |
 
 #### Tela 2: Jejum ativo (`/jejum-ativo?protocolId=…`)
 
-| # | Funcionalidade | Comportamento obrigatório |
-|---|---|---|
-| 2.1 | Três estados | **Preparação** → **Em andamento** → **Encerrado**. Cada estado precisa ser visualmente distinguível. Hoje os rótulos são "PRÓXIMO JEJUM", "EM ANDAMENTO" e "ENCERRADO" |
-| 2.2 | Tempo exibido | Na preparação, mostra a duração total do protocolo (`fastHours`:00:00). Em andamento, mostra o **tempo restante** em HH:MM:SS, atualizado a cada segundo |
-| 2.3 | Indicador de progresso | Representa `elapsed / target` de 0 a 100%, com transição animada (hoje é um anel). Durante o jejum tem um destaque "vivo" (hoje é um pulso de brilho) |
-| 2.4 | Mensagem de apoio | Antes ou durante o jejum: orientação de preparação e hidratação. Depois de encerrar: mensagem de parabéns |
-| 2.5 | Botão **Começar Jejum** | Só aparece na preparação. Cria a sessão, inicia o cronômetro e a notificação |
-| 2.6 | Botão **Encerrar Jejum** | Só aparece com o jejum em andamento. Tem visual de ação destrutiva/de alerta. Encerra a sessão e cancela a notificação |
-| 2.7 | Estado encerrado | O botão aparece desabilitado com o texto "Encerrado". Nenhuma ação fica disponível além de navegar |
-| 2.8 | Atalho para o histórico | Botão sempre visível que leva a `/historico` |
-| 2.9 | Retomada | Ao abrir a tela com uma sessão `active` desse protocolo, o jejum continua do tempo real decorrido. Se a meta já tiver passado, a sessão abre direto como encerrada |
-| 2.10 | Voltar do Android | Com o jejum em andamento e a tela em foco, abre o diálogo "Sair da aplicação / Deseja sair da aplicação?" com as opções **Não** e **Sim** (Sim fecha o app). Nos outros estados, o voltar funciona normalmente |
-| 2.11 | Notificação | Título "Jejum em andamento" e texto "{protocolo} — HH:MM:SS restante", atualizada a cada 30 s. Isso fica fora da UI do app e **não** faz parte do redesign |
+| #    | Funcionalidade           | Comportamento obrigatório                                                                                                                                                                                      |
+| ---- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1  | Três estados             | **Preparação** → **Em andamento** → **Encerrado**. Cada estado precisa ser visualmente distinguível. Hoje os rótulos são "PRÓXIMO JEJUM", "EM ANDAMENTO" e "ENCERRADO"                                         |
+| 2.2  | Tempo exibido            | Na preparação, mostra a duração total do protocolo (`fastHours`:00:00). Em andamento, mostra o **tempo restante** em HH:MM:SS, atualizado a cada segundo                                                       |
+| 2.3  | Indicador de progresso   | Representa `elapsed / target` de 0 a 100%, com transição animada (hoje é um anel). Durante o jejum tem um destaque "vivo" (hoje é um pulso de brilho)                                                          |
+| 2.4  | Mensagem de apoio        | Antes ou durante o jejum: orientação de preparação e hidratação. Depois de encerrar: mensagem de parabéns                                                                                                      |
+| 2.5  | Botão **Começar Jejum**  | Só aparece na preparação. Cria a sessão, inicia o cronômetro e a notificação                                                                                                                                   |
+| 2.6  | Botão **Encerrar Jejum** | Só aparece com o jejum em andamento. Tem visual de ação destrutiva/de alerta. Encerra a sessão e cancela a notificação                                                                                         |
+| 2.7  | Estado encerrado         | O botão aparece desabilitado com o texto "Encerrado". Nenhuma ação fica disponível além de navegar                                                                                                             |
+| 2.8  | Atalho para o histórico  | Botão sempre visível que leva a `/historico`                                                                                                                                                                   |
+| 2.9  | Retomada                 | Ao abrir a tela com uma sessão `active` desse protocolo, o jejum continua do tempo real decorrido. Se a meta já tiver passado, a sessão abre direto como encerrada                                             |
+| 2.10 | Voltar do Android        | Com o jejum em andamento e a tela em foco, abre o diálogo "Sair da aplicação / Deseja sair da aplicação?" com as opções **Não** e **Sim** (Sim fecha o app). Nos outros estados, o voltar funciona normalmente |
+| 2.11 | Notificação              | Título "Jejum em andamento" e texto "{protocolo} — HH:MM:SS restante", atualizada a cada 30 s. Isso fica fora da UI do app e **não** faz parte do redesign                                                     |
 
 #### Tela 3: Histórico (`/historico`)
 
-| # | Funcionalidade | Comportamento obrigatório |
-|---|---|---|
-| 3.1 | Voltar | Botão que retorna para a tela anterior (`router.back()`) |
-| 3.2 | **Total de Jejuns** | Quantidade de sessões com status `completed` no mês selecionado |
-| 3.3 | **Sequência Atual** | Valor de `calculateStreak` sobre todo o histórico, exibido com a unidade "dias". Conta dias seguidos (fuso local, pelo início da sessão) de hoje para trás em que alguma sessão `completed` bateu a meta; dia sem sessão, ou só com sessões abaixo da meta ou `interrupted`, quebra a sequência. Hoje ainda sem sessão encerrada não quebra |
-| 3.4 | Seletor de ano | Mostra o ano selecionado (começa no ano corrente). Ao abrir, lista só os anos que têm sessões, do mais recente para o mais antigo. Escolher um ano filtra os meses |
-| 3.5 | Seletor de mês | Mostra só os meses do ano selecionado que têm sessões, do mais recente para o mais antigo, com rótulos abreviados (Jan … Dez). Só um mês fica selecionado. Se o mês atual não existir no ano escolhido, seleciona automaticamente o mais recente |
-| 3.6 | Lista de sessões do mês | Cada item mostra: **dia** ("Hoje", "Ontem" ou "D de Mês"), **duração** ("Xh MMm"), **protocolo** (rótulo, ou "16:8" como fallback) e **status** |
-| 3.7 | Status do item | `completed`: ícone de sucesso e "{N}% da meta". `interrupted`: ícone de erro e o texto "Interrompido" em cor de alerta. Os dois visuais precisam existir no design, mesmo que hoje o app não grave `interrupted` |
-| 3.8 | Lista vazia | Mensagem "Nenhuma sessão neste mês" |
-| 3.9 | Valores extremos | O layout precisa aguentar durações e percentuais longos (ex. "1850h 38m", "11566% da meta", que são dados reais no aparelho) sem quebrar ou cortar |
+| #   | Funcionalidade          | Comportamento obrigatório                                                                                                                                                                                                                                                                                                                   |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.1 | Voltar                  | Botão que retorna para a tela anterior (`router.back()`)                                                                                                                                                                                                                                                                                    |
+| 3.2 | **Total de Jejuns**     | Quantidade de sessões com status `completed` no mês selecionado                                                                                                                                                                                                                                                                             |
+| 3.3 | **Sequência Atual**     | Valor de `calculateStreak` sobre todo o histórico, exibido com a unidade "dias". Conta dias seguidos (fuso local, pelo início da sessão) de hoje para trás em que alguma sessão `completed` bateu a meta; dia sem sessão, ou só com sessões abaixo da meta ou `interrupted`, quebra a sequência. Hoje ainda sem sessão encerrada não quebra |
+| 3.4 | Seletor de ano          | Mostra o ano selecionado (começa no ano corrente). Ao abrir, lista só os anos que têm sessões, do mais recente para o mais antigo. Escolher um ano filtra os meses                                                                                                                                                                          |
+| 3.5 | Seletor de mês          | Mostra só os meses do ano selecionado que têm sessões, do mais recente para o mais antigo, com rótulos abreviados (Jan … Dez). Só um mês fica selecionado. Se o mês atual não existir no ano escolhido, seleciona automaticamente o mais recente                                                                                            |
+| 3.6 | Lista de sessões do mês | Cada item mostra: **dia** ("Hoje", "Ontem" ou "D de Mês"), **duração** ("Xh MMm"), **protocolo** (rótulo, ou "16:8" como fallback) e **status**                                                                                                                                                                                             |
+| 3.7 | Status do item          | `completed`: ícone de sucesso e "{N}% da meta". `interrupted`: ícone de erro e o texto "Interrompido" em cor de alerta. Os dois visuais precisam existir no design, mesmo que hoje o app não grave `interrupted`                                                                                                                            |
+| 3.8 | Lista vazia             | Mensagem "Nenhuma sessão neste mês"                                                                                                                                                                                                                                                                                                         |
+| 3.9 | Valores extremos        | O layout precisa aguentar durações e percentuais longos (ex. "1850h 38m", "11566% da meta", que são dados reais no aparelho) sem quebrar ou cortar                                                                                                                                                                                          |
 
 #### Global
 
-| # | Funcionalidade | Comportamento obrigatório |
-|---|---|---|
-| G.1 | Carregamento | Enquanto as fontes e o store carregam, mostra um indicador de carregamento em fundo escuro |
-| G.2 | Permissão | Pede permissão de notificação na inicialização |
-| G.3 | Idioma | 100% pt-BR |
-| G.4 | Tema | Escuro único, com status bar de ícones claros e layout edge-to-edge (respeitando as safe areas) |
+| #   | Funcionalidade | Comportamento obrigatório                                                                       |
+| --- | -------------- | ----------------------------------------------------------------------------------------------- |
+| G.1 | Carregamento   | Enquanto as fontes e o store carregam, mostra um indicador de carregamento em fundo escuro      |
+| G.2 | Permissão      | Pede permissão de notificação na inicialização                                                  |
+| G.3 | Idioma         | 100% pt-BR                                                                                      |
+| G.4 | Tema           | Escuro único, com status bar de ícones claros e layout edge-to-edge (respeitando as safe areas) |
 
 ### Checklist de aceite do redesign
 

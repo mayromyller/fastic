@@ -1,5 +1,5 @@
-import { BottomSheet } from '../../components/bottom-sheet';
-import { OptionList } from './option-list';
+import { BottomSheet } from "../../components/bottom-sheet";
+import { OptionList } from "./option-list";
 
 interface YearSheetProps {
   visible: boolean;
@@ -11,7 +11,12 @@ interface YearSheetProps {
 
 export function YearSheet({ visible, years, selectedYear, onSelect, onDismiss }: YearSheetProps) {
   return (
-    <BottomSheet visible={visible} onDismiss={onDismiss} title="Ano" caption="Só aparecem anos com sessões.">
+    <BottomSheet
+      visible={visible}
+      onDismiss={onDismiss}
+      title="Ano"
+      caption="Só aparecem anos com sessões."
+    >
       <OptionList
         variant="numeral"
         options={years.map((y) => ({ key: y, label: y }))}

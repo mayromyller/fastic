@@ -1,7 +1,7 @@
-import { Pressable } from 'react-native';
-import type { LucideIcon } from 'lucide-react-native';
-import { Box } from '../theme/components';
-import { palette } from '../theme/theme';
+import { Pressable } from "react-native";
+import type { LucideIcon } from "lucide-react-native";
+import { Box } from "../theme/components";
+import { palette } from "../theme/theme";
 
 interface IconButtonProps {
   icon: LucideIcon;
@@ -19,7 +19,7 @@ export function IconButton({ icon: Icon, label, onPress, plain = false }: IconBu
           width={48}
           height={48}
           borderRadius="md"
-          backgroundColor={plain && !pressed ? 'transparent' : 'surfaceRaised'}
+          backgroundColor={plain && !pressed ? "transparent" : "surfaceRaised"}
           alignItems="center"
           justifyContent="center"
         >
