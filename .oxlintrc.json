@@ -38,6 +38,14 @@
     ],
     "eslint/no-var": "error",
     "eslint/prefer-const": "error",
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          { "regex": "^\\.\\./", "message": "Use o alias @/ para importar de outra pasta." }
+        ]
+      }
+    ],
 
     "typescript/consistent-type-imports": "error",
     "typescript/no-explicit-any": "warn",
@@ -74,6 +82,28 @@
     {
       "files": ["App.tsx", "src/services/notificationService.ts"],
       "rules": { "unicorn/filename-case": "off" }
+    },
+    {
+      "files": ["src/services/notificationService.ts"],
+      "rules": { "eslint/no-restricted-imports": "off" }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "regex": "^\\.\\./", "message": "Use o alias @/ para importar de outra pasta." },
+              {
+                "regex": "^@/components/",
+                "message": "Features não renderizam: componentes ficam em app/ e src/components."
+              }
+            ]
+          }
+        ],
+        "react/jsx-filename-extension": ["error", { "extensions": [".jsx"] }]
+      }
     }
   ]
 }
