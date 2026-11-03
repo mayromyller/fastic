@@ -1,7 +1,7 @@
 import { Pressable } from "react-native";
 import { ChevronDown } from "lucide-react-native";
-import { Box, Text } from "../../theme/components";
-import { palette } from "../../theme/theme";
+import { Box, Text } from "@/theme/components";
+import { palette } from "@/theme/theme";
 
 interface PeriodSelectorProps {
   monthName: string;

@@ -1,5 +1,5 @@
 import type { Store } from "tinybase";
-import type { SessionRow } from "./schema";
+import type { SessionRow } from "@/store/schema";
 
 // Sessão em andamento (no máximo uma por vez), opcionalmente de um protocolo específico.
 export function findActiveSession(

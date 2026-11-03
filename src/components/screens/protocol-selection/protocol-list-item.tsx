@@ -1,9 +1,9 @@
 import { Pressable } from "react-native";
 import { ChevronRight } from "lucide-react-native";
-import { Box, Text } from "../../theme/components";
-import { palette } from "../../theme/theme";
-import { Radio } from "../../components/radio";
-import { sentenceCase } from "../../utils/format";
+import { Box, Text } from "@/theme/components";
+import { palette } from "@/theme/theme";
+import { Radio } from "@/components/ui/radio";
+import { sentenceCase } from "@/utils/format";
 import { protocolIconMap } from "./protocol-icons";
 
 // O acento do protocolo aparece só na cor do ícone.

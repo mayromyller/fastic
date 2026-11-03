@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import { Box } from "../theme/components";
-import { palette } from "../theme/theme";
-import { duration, timing } from "../theme/motion";
+import { Box } from "@/theme/components";
+import { palette } from "@/theme/theme";
+import { duration, timing } from "@/theme/motion";
 
 interface RadioProps {
   selected: boolean;

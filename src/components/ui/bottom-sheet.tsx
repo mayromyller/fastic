@@ -3,8 +3,8 @@ import { useWindowDimensions } from "react-native";
 import { Host, RNHostView } from "@expo/ui";
 import { Column, ModalBottomSheet, type ModalBottomSheetRef } from "@expo/ui/jetpack-compose";
 import { padding } from "@expo/ui/jetpack-compose/modifiers";
-import { Box, Text } from "../theme/components";
-import { palette } from "../theme/theme";
+import { Box, Text } from "@/theme/components";
+import { palette } from "@/theme/theme";
 
 interface BottomSheetProps {
   visible: boolean;

@@ -1,5 +1,5 @@
 import Svg, { Circle, Path } from "react-native-svg";
-import { palette } from "../theme/theme";
+import { palette } from "@/theme/theme";
 
 // Lockup oficial do Fastic (assets/logo/fastic-lockup*.svg). Só na tela inicial e na splash.
 const WORDMARK =

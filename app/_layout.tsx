@@ -5,12 +5,12 @@ import { LucideProvider } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { Provider } from "tinybase/ui-react";
-import { BrandLogo } from "../src/components/brand-logo";
-import { useResumeActiveFast } from "../src/features/active-fast/use-resume-active-fast";
-import { requestNotificationPermission } from "../src/services/notificationService";
-import { initStore, store } from "../src/store/store";
-import { useCustomFonts } from "../src/theme/fonts";
-import theme, { palette } from "../src/theme/theme";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { useResumeActiveFast } from "@/features/fasting/use-resume-active-fast";
+import { requestNotificationPermission } from "@/services/notificationService";
+import { initStore, store } from "@/store/store";
+import { useCustomFonts } from "@/theme/fonts";
+import theme, { palette } from "@/theme/theme";
 
 // Ao abrir direto no jejum (deep link da notificação), a escolha de protocolo fica embaixo no stack.
 export const unstable_settings = { initialRouteName: "index" };

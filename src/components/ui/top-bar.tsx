@@ -1,5 +1,5 @@
 import { ArrowLeft, type LucideIcon } from "lucide-react-native";
-import { Box, Text } from "../theme/components";
+import { Box, Text } from "@/theme/components";
 import { BrandLogo } from "./brand-logo";
 import { IconButton } from "./icon-button";
 

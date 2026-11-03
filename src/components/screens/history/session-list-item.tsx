@@ -1,6 +1,6 @@
 import { CircleCheck, CircleX } from "lucide-react-native";
-import { Box, Text } from "../../theme/components";
-import { fonts, palette, type ColorKey } from "../../theme/theme";
+import { Box, Text } from "@/theme/components";
+import { fonts, palette, type ColorKey } from "@/theme/theme";
 
 type SessionTone = "met" | "below" | "interrupted";
 

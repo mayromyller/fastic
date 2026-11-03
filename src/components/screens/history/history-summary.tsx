@@ -1,4 +1,4 @@
-import { Box, Text } from "../../theme/components";
+import { Box, Text } from "@/theme/components";
 
 interface HistorySummaryProps {
   totalFasts: number;

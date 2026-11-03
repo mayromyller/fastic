@@ -1,4 +1,4 @@
-import { Box } from "../theme/components";
+import { Box } from "@/theme/components";
 
 interface RulerProps {
   fastHours: number | null;

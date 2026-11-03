@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import { useRow } from "tinybase/ui-react";
-import { store } from "../../store/store";
-import { findActiveSession } from "../../store/sessions";
-import type { SessionRow } from "../../store/schema";
+import { store } from "@/store/store";
+import { findActiveSession } from "./sessions";
+import type { SessionRow } from "@/store/schema";
 import {
   startFastingNotification,
   cancelFastingNotification,
-} from "../../services/notificationService";
+} from "@/services/notificationService";
 
 type FastStatus = "preparing" | "active" | "completed";
 

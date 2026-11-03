@@ -1,6 +1,6 @@
 import { Pressable } from "react-native";
-import { Box, Text } from "../../theme/components";
-import { Radio } from "../../components/radio";
+import { Box, Text } from "@/theme/components";
+import { Radio } from "@/components/ui/radio";
 
 interface Option {
   key: string;

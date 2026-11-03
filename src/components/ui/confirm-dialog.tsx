@@ -1,8 +1,8 @@
 import { Modal, Pressable, StyleSheet } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
-import { Box, Text } from "../theme/components";
-import { palette } from "../theme/theme";
-import { duration } from "../theme/motion";
+import { Box, Text } from "@/theme/components";
+import { palette } from "@/theme/theme";
+import { duration } from "@/theme/motion";
 import { Button } from "./button";
 
 interface ConfirmDialogProps {

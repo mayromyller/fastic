@@ -1,9 +1,9 @@
 import { useEffect, type ReactNode } from "react";
 import Svg, { Circle, Path, Text as SvgText } from "react-native-svg";
 import Animated, { useAnimatedProps, useSharedValue, withTiming } from "react-native-reanimated";
-import { Box } from "../../theme/components";
-import { fonts, palette } from "../../theme/theme";
-import { duration, timing } from "../../theme/motion";
+import { Box } from "@/theme/components";
+import { fonts, palette } from "@/theme/theme";
+import { duration, timing } from "@/theme/motion";
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 

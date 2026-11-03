@@ -1,8 +1,8 @@
 import { Pressable } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import { Box, Text } from "../theme/components";
-import type { ColorKey } from "../theme/theme";
-import { duration, timing } from "../theme/motion";
+import { Box, Text } from "@/theme/components";
+import type { ColorKey } from "@/theme/theme";
+import { duration, timing } from "@/theme/motion";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useTable } from "tinybase/ui-react";
-import { calculateStreak, localDayKey } from "../../store/streak";
-import type { SessionRow } from "../../store/schema";
+import { calculateStreak, localDayKey } from "./streak";
+import type { SessionRow } from "@/store/schema";
 
 export function useFastingHistory() {
   const sessions = useTable("sessions");

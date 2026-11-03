@@ -1,7 +1,7 @@
 import { Pressable } from "react-native";
 import type { LucideIcon } from "lucide-react-native";
-import { Box } from "../theme/components";
-import { palette } from "../theme/theme";
+import { Box } from "@/theme/components";
+import { palette } from "@/theme/theme";
 
 interface IconButtonProps {
   icon: LucideIcon;

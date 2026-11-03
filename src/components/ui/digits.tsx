@@ -1,6 +1,6 @@
 import { useTheme } from "@shopify/restyle";
-import { Box, Text } from "../theme/components";
-import type { ColorKey, Theme } from "../theme/theme";
+import { Box, Text } from "@/theme/components";
+import type { ColorKey, Theme } from "@/theme/theme";
 
 interface DigitsProps {
   value: string;

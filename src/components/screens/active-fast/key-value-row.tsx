@@ -1,4 +1,4 @@
-import { Box, Text } from "../../theme/components";
+import { Box, Text } from "@/theme/components";
 
 interface KeyValueRowProps {
   items: [{ label: string; value: string }, { label: string; value: string }];

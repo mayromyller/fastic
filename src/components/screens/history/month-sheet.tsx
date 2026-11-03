@@ -1,5 +1,5 @@
-import { BottomSheet } from "../../components/bottom-sheet";
-import { MONTHS_LONG } from "../../utils/format";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { MONTHS_LONG } from "@/utils/format";
 import { OptionList } from "./option-list";
 
 interface MonthSheetProps {

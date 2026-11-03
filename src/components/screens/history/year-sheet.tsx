@@ -1,4 +1,4 @@
-import { BottomSheet } from "../../components/bottom-sheet";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { OptionList } from "./option-list";
 
 interface YearSheetProps {
