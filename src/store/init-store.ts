@@ -1,7 +1,11 @@
 import type { Store } from "tinybase";
 import { seedProtocols } from "./seed";
 
-export const persisterTables = { protocols: "protocols", sessions: "sessions" };
+export const persisterTables = {
+  protocols: "protocols",
+  sessions: "sessions",
+  settings: "settings",
+};
 
 export interface LoadErrorTracker {
   onIgnoredError: (error: unknown) => void;

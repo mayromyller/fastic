@@ -4,12 +4,14 @@ import type { Repositories } from "@/features/repositories";
 import { RepositoryContext } from "./repository-context";
 import { createTinybaseProtocolRepository } from "./tinybase/tinybase-protocol-repository";
 import { createTinybaseSessionRepository } from "./tinybase/tinybase-session-repository";
+import { createTinybaseSettingsRepository } from "./tinybase/tinybase-settings-repository";
 
 export function RepositoryProvider({ store, children }: { store: Store; children: ReactNode }) {
   const repositories = useMemo<Repositories>(
     () => ({
       protocol: createTinybaseProtocolRepository(store),
       session: createTinybaseSessionRepository(store),
+      settings: createTinybaseSettingsRepository(store),
     }),
     [store],
   );

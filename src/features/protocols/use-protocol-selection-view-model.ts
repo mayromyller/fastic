@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useSettingsGet } from "@/features/settings/use-settings-get";
 import { useRepository } from "@/infra/repositories/repository-context";
 import {
   buildCustomProtocol,
@@ -13,7 +14,8 @@ export function useProtocolSelectionViewModel() {
   const router = useRouter();
   const { protocol: protocolRepository } = useRepository();
   const protocols = useProtocolFindAll();
-  const [selectedId, setSelectedId] = useState<string>("protocol-2");
+  const { defaultProtocolId } = useSettingsGet();
+  const [selectedId, setSelectedId] = useState(defaultProtocolId);
   const [customSheetVisible, setCustomSheetVisible] = useState(false);
 
   const custom = protocols.find((protocol) => protocol.id === CUSTOM_PROTOCOL_ID);
