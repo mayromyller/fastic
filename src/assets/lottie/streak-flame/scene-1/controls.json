@@ -1,0 +1,20 @@
+{
+  "controls": [
+    {
+      "sid": "flameColor",
+      "label": "Flame color"
+    },
+    {
+      "sid": "innerColor",
+      "label": "Inner flame color"
+    },
+    {
+      "sid": "coreColor",
+      "label": "Core color"
+    },
+    {
+      "sid": "hotColor",
+      "label": "Ignition color (embers + hot flame)"
+    }
+  ]
+}
