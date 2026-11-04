@@ -93,13 +93,3 @@ export function formatDayBadge(ts: number, now = Date.now()): { day: string; cap
   const caption = diff === 0 ? "hoje" : diff === 1 ? "ontem" : MONTHS_SHORT[d.getMonth()];
   return { day: String(d.getDate()), caption };
 }
-
-/** "Meta atingida", "Meta atingida · +2 h além", "73% da meta" */
-export function formatGoalStatus(actualMs: number, targetMs: number): string {
-  const ratio = actualMs / targetMs;
-  if (ratio >= 1) {
-    const extraHours = Math.floor((actualMs - targetMs) / HOUR_MS);
-    return extraHours >= 1 ? `Meta atingida · +${extraHours} h além` : "Meta atingida";
-  }
-  return `${Math.floor(ratio * 100)}% da meta`;
-}

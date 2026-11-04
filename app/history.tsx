@@ -1,6 +1,7 @@
 import { FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { HistorySummary } from "@/components/screens/history/history-summary";
+import { MonthCalendar } from "@/components/screens/history/month-calendar";
 import { MonthSheet } from "@/components/screens/history/month-sheet";
 import { PeriodSelector } from "@/components/screens/history/period-selector";
 import { SessionListItem } from "@/components/screens/history/session-list-item";
@@ -23,38 +24,66 @@ export default function HistoryScreen() {
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <>
-              <HistorySummary totalFasts={vm.monthTotal} currentStreak={vm.currentStreak} />
+              <HistorySummary
+                total={vm.total}
+                streakValue={vm.streakValue}
+                streakUnit={vm.streakUnit}
+              />
               <PeriodSelector
                 monthName={vm.monthName}
-                year={vm.selectedYear}
+                year={vm.year}
+                summary={vm.calendarSummary}
+                canGoBack={vm.canGoBack}
+                canGoForward={vm.canGoForward}
+                onPrevious={vm.previousMonth}
+                onNext={vm.nextMonth}
                 onOpenMonth={vm.monthSheet.open}
                 onOpenYear={vm.yearSheet.open}
               />
-              <Box height={16} />
+              <MonthCalendar weekdays={vm.weekdays} weeks={vm.weeks} onPressDay={vm.pressDay} />
+              {vm.dayHeading && (
+                <Box
+                  marginTop="s8"
+                  paddingBottom="s2"
+                  borderBottomWidth={1}
+                  borderBottomColor="line"
+                >
+                  <Text variant="barTitle">{vm.dayHeading}</Text>
+                </Box>
+              )}
             </>
           }
           renderItem={({ item }) => <SessionListItem {...item} />}
-          ListEmptyComponent={
-            <Box paddingVertical="s12" gap="s1">
-              <Text variant="bodyStrong">Nenhuma sessão neste mês</Text>
-              <Text variant="caption">Escolha outro mês ou ano acima.</Text>
-            </Box>
+          ListFooterComponent={
+            <>
+              {vm.emptyDay && (
+                <Text variant="body" color="inkMuted" marginTop="s4">
+                  {vm.emptyDay}
+                </Text>
+              )}
+              {vm.isMonthEmpty && (
+                <Box marginTop="s12" gap="s1">
+                  <Text variant="bodyStrong">Nenhuma sessão neste mês</Text>
+                  <Text variant="caption">Escolha outro mês ou ano acima.</Text>
+                </Box>
+              )}
+            </>
           }
         />
       </Box>
 
       <MonthSheet
         visible={vm.monthSheet.visible}
-        year={vm.selectedYear}
-        months={vm.monthsOfYear}
-        selectedMonth={vm.selectedMonth}
+        year={vm.monthSheet.year}
+        options={vm.monthSheet.options}
+        selectedKey={vm.monthSheet.selectedKey}
         onSelect={vm.monthSheet.select}
         onDismiss={vm.monthSheet.close}
       />
       <YearSheet
         visible={vm.yearSheet.visible}
-        years={vm.availableYears}
-        selectedYear={vm.selectedYear}
+        years={vm.yearSheet.years}
+        selectedYear={vm.yearSheet.selectedYear}
         onSelect={vm.yearSheet.select}
         onDismiss={vm.yearSheet.close}
       />

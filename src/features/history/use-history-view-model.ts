@@ -1,85 +1,88 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
+import { useCurrentTime } from "@/features/fasting/use-current-time";
+import { useSessionFindAll } from "@/features/fasting/use-session-find-all";
+import { useSettingsGet } from "@/features/settings/use-settings-get";
+import { currentStreak, dayUnit } from "@/features/streak/streak";
 import { MONTHS_LONG } from "@/utils/format";
+import { dayTitle, daySessions, defaultDay, emptyDayText, totalFasts } from "./history-day";
 import { toHistoryRow } from "./history-row";
-import { useFastingHistory } from "./use-fasting-history";
-
-const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-
-// Mês atual se o ano tiver sessões nele; senão, o mais recente do ano.
-function pickMonth(monthsOfYear: string[], year: string): string {
-  const current = monthKeyOf(new Date());
-  if (current.startsWith(year) && monthsOfYear.includes(current)) return current;
-  return monthsOfYear[0] ?? (current.startsWith(year) ? current : `${year}-01`);
-}
+import {
+  monthCalendar,
+  monthForYear,
+  monthIndexOf,
+  monthNavigation,
+  monthOfMonth,
+  sessionMonths,
+  yearOfMonth,
+} from "./month-calendar";
 
 export function useHistoryViewModel() {
   const router = useRouter();
-  const { currentStreak, sessionsByMonth } = useFastingHistory();
+  const sessions = useSessionFindAll();
+  const { weekStartsOn } = useSettingsGet();
+  const now = useCurrentTime({ goalAt: null, everyMinute: false });
 
-  const [selectedYear, setSelectedYear] = useState(() => String(new Date().getFullYear()));
+  const [monthIndex, setMonthIndex] = useState(() => monthIndexOf(now));
+  const [pickedDay, setPickedDay] = useState<number | null>(null);
   const [monthSheetVisible, setMonthSheetVisible] = useState(false);
   const [yearSheetVisible, setYearSheetVisible] = useState(false);
 
-  const availableYears = useMemo(() => {
-    const years = new Set(Object.keys(sessionsByMonth).map((key) => key.split("-")[0]));
-    return Array.from(years).sort((a, b) => b.localeCompare(a));
-  }, [sessionsByMonth]);
+  const months = useMemo(() => sessionMonths(sessions), [sessions]);
+  const year = yearOfMonth(monthIndex);
+  const streak = currentStreak(sessions, now);
+  const calendar = monthCalendar(sessions, monthIndex, weekStartsOn, now);
+  const navigation = monthNavigation(sessions, monthIndex, now);
 
-  const monthsOfYear = useMemo(
-    () =>
-      Object.keys(sessionsByMonth)
-        .filter((key) => key.startsWith(selectedYear))
-        .sort((a, b) => b.localeCompare(a)),
-    [sessionsByMonth, selectedYear],
-  );
+  const showMonth = (next: number) => {
+    setMonthIndex(next);
+    setPickedDay(null);
+  };
 
-  const [selectedMonth, setSelectedMonth] = useState(() => pickMonth(monthsOfYear, selectedYear));
-
-  useEffect(() => {
-    if (!monthsOfYear.includes(selectedMonth)) {
-      setSelectedMonth(pickMonth(monthsOfYear, selectedYear));
-    }
-  }, [monthsOfYear, selectedMonth, selectedYear]);
-
-  const monthSessions = useMemo(
-    () => [...(sessionsByMonth[selectedMonth] || [])].sort((a, b) => b.startedAt - a.startedAt),
-    [sessionsByMonth, selectedMonth],
-  );
-
-  const monthTotal = useMemo(
-    () => monthSessions.filter((s) => s.status === "completed").length,
-    [monthSessions],
-  );
-
-  // Sem memo: "hoje" e "ontem" dependem da data atual, como no renderItem de antes.
-  const rows = monthSessions.map(toHistoryRow);
+  const day = pickedDay ?? defaultDay(sessions, monthIndex, now);
+  const listed = day === null ? [] : daySessions(sessions, day);
 
   return {
     goBack: () => router.back(),
-    monthTotal,
-    currentStreak,
-    monthName: MONTHS_LONG[parseInt(selectedMonth.split("-")[1], 10) - 1],
-    selectedYear,
-    selectedMonth,
-    monthsOfYear,
-    availableYears,
-    rows,
+    total: String(totalFasts(sessions)),
+    streakValue: String(streak),
+    streakUnit: dayUnit(streak),
+    monthName: MONTHS_LONG[monthOfMonth(monthIndex)],
+    year: String(year),
+    calendarSummary: calendar.summary,
+    weekdays: calendar.weekdays,
+    weeks: calendar.weeks,
+    canGoBack: navigation.canGoBack,
+    canGoForward: navigation.canGoForward,
+    previousMonth: () => showMonth(monthIndex - 1),
+    nextMonth: () => showMonth(monthIndex + 1),
+    pressDay: setPickedDay,
+    dayHeading: day === null ? null : dayTitle(day, listed.length, now),
+    emptyDay: day !== null && listed.length === 0 ? emptyDayText(day, now) : null,
+    isMonthEmpty: calendar.isEmpty,
+    rows: listed.map((session) => toHistoryRow(session, now)),
     monthSheet: {
       visible: monthSheetVisible,
+      year: String(year),
+      options: months
+        .filter((month) => yearOfMonth(month) === year)
+        .map((month) => ({ key: String(month), label: MONTHS_LONG[monthOfMonth(month)] })),
+      selectedKey: String(monthIndex),
       open: () => setMonthSheetVisible(true),
       close: () => setMonthSheetVisible(false),
       select: (key: string) => {
-        setSelectedMonth(key);
+        showMonth(Number(key));
         setMonthSheetVisible(false);
       },
     },
     yearSheet: {
       visible: yearSheetVisible,
+      years: [...new Set(months.map((month) => String(yearOfMonth(month))))],
+      selectedYear: String(year),
       open: () => setYearSheetVisible(true),
       close: () => setYearSheetVisible(false),
-      select: (year: string) => {
-        setSelectedYear(year);
+      select: (key: string) => {
+        showMonth(monthForYear(months, Number(key), now));
         setYearSheetVisible(false);
       },
     },

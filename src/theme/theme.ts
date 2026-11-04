@@ -161,6 +161,12 @@ const theme = createTheme({
       lineHeight: 20,
       color: "inkMuted",
     },
+    calendarDay: {
+      fontFamily: fonts.displaySemiBold,
+      fontSize: 16,
+      lineHeight: 22,
+      color: "ink",
+    },
     bannerTitle: {
       fontFamily: fonts.semiBold,
       fontSize: 14,

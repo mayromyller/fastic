@@ -1,7 +1,7 @@
 import type { Session } from "@/features/fasting/session";
 import { dayNumber, goalDays, weekdayOf } from "./session-days";
 
-const WEEKDAY_LETTERS = "DSTQQSS";
+export const WEEKDAY_LETTERS = "DSTQQSS";
 const FIRST_MILESTONE = 3;
 
 export interface StreakRun {
