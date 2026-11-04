@@ -20,6 +20,7 @@ function Metric({ value, unit, label }: { value: string; unit?: string; label: s
 
 interface MetricGridProps {
   fasts: string;
+  fastsLabel: string;
   hours: string;
   averageValue: string;
   averageUnit: string;
@@ -28,6 +29,7 @@ interface MetricGridProps {
 
 export function MetricGrid({
   fasts,
+  fastsLabel,
   hours,
   averageValue,
   averageUnit,
@@ -41,7 +43,7 @@ export function MetricGrid({
         borderBottomColor="line"
         style={{ paddingVertical: 15 }}
       >
-        <Metric value={fasts} label="Jejuns no período" />
+        <Metric value={fasts} label={fastsLabel} />
         <Metric value={hours} unit="h" label="Em jejum" />
       </Box>
       <Box

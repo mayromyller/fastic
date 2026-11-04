@@ -5,6 +5,7 @@ import { OptionCard } from "@/components/screens/preferences/option-card";
 import { PreferenceSection } from "@/components/screens/preferences/preference-section";
 import { ReminderTimeRow } from "@/components/screens/preferences/reminder-time-row";
 import { ToggleRow } from "@/components/screens/preferences/toggle-row";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { TextField } from "@/components/ui/text-field";
 import { TopBar } from "@/components/ui/top-bar";
 import { usePreferencesViewModel } from "@/features/settings/use-preferences-view-model";
@@ -53,7 +54,7 @@ export default function PreferencesScreen() {
             <Text variant="bodyStrong" style={{ marginTop: 14 }}>
               Protocolo padrão
             </Text>
-            <Text variant="caption" style={{ marginTop: 3 }}>
+            <Text variant="caption" style={{ marginTop: 2 }}>
               Já vem selecionado quando você abre o app.
             </Text>
             <Box
@@ -109,18 +110,12 @@ export default function PreferencesScreen() {
             <Text variant="bodyStrong" marginTop="s4" marginBottom="s3">
               A semana começa em
             </Text>
-            <Box flexDirection="row" gap="s2">
-              <OptionCard
-                title="Domingo"
-                selected={vm.weekStartsOn === "sunday"}
-                onPress={() => vm.selectWeekStart("sunday")}
-              />
-              <OptionCard
-                title="Segunda"
-                selected={vm.weekStartsOn === "monday"}
-                onPress={() => vm.selectWeekStart("monday")}
-              />
-            </Box>
+            <SegmentedControl
+              options={vm.weekOptions}
+              value={vm.weekStartsOn}
+              height={48}
+              onSelect={vm.selectWeekStart}
+            />
           </PreferenceSection>
 
           <PreferenceSection title="Sobre">

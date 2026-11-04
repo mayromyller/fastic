@@ -1,9 +1,10 @@
 import { Pressable } from "react-native";
 import { Box, Text } from "@/theme/components";
+import { fonts } from "@/theme/theme";
 
 interface OptionCardProps {
   title: string;
-  caption?: string;
+  caption: string;
   selected: boolean;
   onPress: () => void;
 }
@@ -17,27 +18,21 @@ export function OptionCard({ title, caption, selected, onPress }: OptionCardProp
       accessibilityState={{ selected }}
     >
       <Box
-        minHeight={caption ? 64 : 48}
+        height={64}
         justifyContent="center"
+        paddingVertical="s2"
         borderRadius="md"
         borderWidth={selected ? 2 : 1}
         borderColor={selected ? "orange" : "line"}
         backgroundColor={selected ? "orangeTint" : "surface"}
-        style={{ paddingHorizontal: selected ? 9 : 10, paddingVertical: 7 }}
+        style={{ paddingHorizontal: selected ? 9 : 10 }}
       >
-        <Text
-          variant={caption ? "numeral" : "bodyStrong"}
-          fontSize={caption ? 20 : 16}
-          lineHeight={caption ? 26 : 24}
-          numberOfLines={1}
-        >
+        <Text variant="numeral" fontFamily={fonts.displayBold} fontSize={19} lineHeight={24}>
           {title}
         </Text>
-        {caption && (
-          <Text variant="caption" numberOfLines={1}>
-            {caption}
-          </Text>
-        )}
+        <Text variant="caption" numberOfLines={1}>
+          {caption}
+        </Text>
       </Box>
     </Pressable>
   );

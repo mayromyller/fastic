@@ -7,18 +7,13 @@ interface UsageRow {
   highlighted: boolean;
 }
 
-interface UsageRowsProps {
-  rows: UsageRow[];
-  labelWidth?: number;
-}
-
-export function UsageRows({ rows, labelWidth = 60 }: UsageRowsProps) {
+export function UsageRows({ rows }: { rows: UsageRow[] }) {
   return (
-    <Box gap="s2" marginTop="s5">
+    <Box gap="s3" marginTop="s4">
       {rows.map((row) => (
-        <Box key={row.label} flexDirection="row" alignItems="center" gap="s4">
-          <Box width={labelWidth}>
-            <Text variant="numeral" fontSize={20} lineHeight={26} numberOfLines={1}>
+        <Box key={row.label} flexDirection="row" alignItems="center" gap="s3">
+          <Box width={64}>
+            <Text variant="metricLabel" numberOfLines={1}>
               {row.label}
             </Text>
           </Box>
@@ -30,8 +25,10 @@ export function UsageRows({ rows, labelWidth = 60 }: UsageRowsProps) {
               style={{ width: `${row.ratio * 100}%` }}
             />
           </Box>
-          <Box minWidth={60} alignItems="flex-end">
-            <Text variant="caption">{row.value}</Text>
+          <Box width={64} alignItems="flex-end">
+            <Text variant="caption" numberOfLines={1}>
+              {row.value}
+            </Text>
           </Box>
         </Box>
       ))}

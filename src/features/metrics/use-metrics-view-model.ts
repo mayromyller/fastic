@@ -4,9 +4,7 @@ import { useCurrentTime } from "@/features/fasting/use-current-time";
 import { useSessionFindAll } from "@/features/fasting/use-session-find-all";
 import { useProtocolFindById } from "@/features/protocols/use-protocol-find-by-id";
 import { useSettingsGet } from "@/features/settings/use-settings-get";
-import { goalDays } from "@/features/streak/session-days";
-import { dayUnit, streakRuns, streakSummary } from "@/features/streak/streak";
-import { bestStreak } from "@/features/streak/streak-details";
+import { dayUnit, streakSummary } from "@/features/streak/streak";
 import {
   averageTrend,
   goalRatio,
@@ -16,9 +14,15 @@ import {
   periodSessions,
   protocolUsage,
   startHours,
+  streakInsight,
   weekdayGoals,
   type MetricsPeriod,
 } from "./metrics";
+
+const PERIOD_OPTIONS: { key: MetricsPeriod; label: string }[] = [
+  { key: "days", label: "30 dias" },
+  { key: "months", label: "12 meses" },
+];
 
 export function useMetricsViewModel() {
   const router = useRouter();
@@ -30,11 +34,12 @@ export function useMetricsViewModel() {
 
   const list = periodSessions(sessions, period, now);
   const summary = streakSummary(sessions, now);
-  const best = bestStreak(summary, streakRuns(goalDays(sessions)));
+  const streakScale = Math.max(1, summary.best);
   const fastHours = protocol?.fastHours ?? 0;
 
   return {
     goBack: () => router.back(),
+    periodOptions: PERIOD_OPTIONS,
     period,
     selectPeriod: setPeriod,
     summary: metricsSummary(list),
@@ -49,10 +54,15 @@ export function useMetricsViewModel() {
     weekdays: weekdayGoals(sessions, period, weekStartsOn, now),
     starts: startHours(list),
     streak: {
-      headline: best?.message ?? "Complete um jejum para começar uma sequência.",
-      current: { value: `${summary.current} ${dayUnit(summary.current)}` },
-      record: { value: `${summary.best} ${dayUnit(summary.best)}` },
-      ratio: summary.best ? summary.current / summary.best : 0,
+      headline: streakInsight(summary),
+      current: {
+        value: `${summary.current} ${dayUnit(summary.current)}`,
+        ratio: Math.min(summary.current / streakScale, 1),
+      },
+      record: {
+        value: `${summary.best} ${dayUnit(summary.best)}`,
+        ratio: summary.best / streakScale,
+      },
     },
     isEmpty: list.length === 0,
   };

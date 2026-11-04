@@ -9,6 +9,7 @@ import {
   sessionDay,
   weekdayOf,
 } from "@/features/streak/session-days";
+import { dayUnit } from "@/features/streak/streak";
 import { formatDuration, formatDurationShort, MONTHS_LONG } from "@/utils/format";
 
 const HOUR_MS = 3_600_000;
@@ -19,7 +20,11 @@ const WEEK_DAYS = 7;
 const MAX_HOURS_BAR = 24;
 const AXIS_STEP_DAYS = 7;
 const START_BUCKET_HOURS = 3;
-const MONTH_SCALE_STEP = 20;
+const MONTH_SCALE_STEP = 40;
+const MIN_BAR_RATIO = 0.03;
+const EMPTY_BAR_RATIO = 0.015;
+const MIN_COLUMN_RATIO = 0.04;
+const STABLE_TREND_MS = HOUR_MS / 2;
 
 export type MetricsPeriod = "days" | "months";
 export type BarState = "goal" | "partial" | "empty";
@@ -78,6 +83,7 @@ export function metricsSummary(sessions: Session[]) {
 
   return {
     fasts: String(count),
+    fastsLabel: count === 1 ? "Jejum no período" : "Jejuns no período",
     hours: String(Math.round(totalMs / HOUR_MS)),
     averageValue,
     averageUnit: averageUnit.join(" "),
@@ -88,6 +94,10 @@ export function metricsSummary(sessions: Session[]) {
 function barState(sessions: Session[]): BarState {
   if (sessions.length === 0) return "empty";
   return sessions.some(isCompleteSession) ? "goal" : "partial";
+}
+
+function barRatio(ratio: number) {
+  return ratio > 0 ? Math.max(MIN_BAR_RATIO, Math.min(ratio, 1)) : EMPTY_BAR_RATIO;
 }
 
 export function hoursByDay(sessions: Session[], now: number) {
@@ -101,7 +111,7 @@ export function hoursByDay(sessions: Session[], now: number) {
     const hours = onDay.reduce((sum, session) => sum + finishedHours(session), 0);
     return {
       key: String(day),
-      ratio: Math.min(hours, MAX_HOURS_BAR) / MAX_HOURS_BAR,
+      ratio: barRatio(hours / MAX_HOURS_BAR),
       state: barState(onDay),
     };
   });
@@ -154,25 +164,25 @@ export function hoursByMonth(sessions: Session[], now: number) {
   });
 
   const peak = months.reduce((best, month) => (month.hours > best.hours ? month : best));
-  const step = Math.max(Math.ceil(peak.hours / 2 / MONTH_SCALE_STEP), 1) * MONTH_SCALE_STEP;
-  const top = step * 2;
+  const top =
+    Math.ceil(Math.max(MONTH_SCALE_STEP, peak.hours) / MONTH_SCALE_STEP) * MONTH_SCALE_STEP;
   const name = MONTHS_LONG[peak.month % 12];
 
   return {
     title: "Horas por mês",
     headline: peak.hours
       ? `Mês com mais horas: ${name.toLowerCase()}, com ${Math.round(peak.hours)} h.`
-      : NO_FASTS,
+      : "Sem jejuns nos últimos 12 meses.",
     bars: months.map((month) => ({
       key: String(month.month),
-      ratio: month.hours / top,
+      ratio: barRatio(month.hours / top),
       state: month.state,
     })),
     axis: months.map((month, index) => ({
       text: MONTHS_LONG[month.month % 12].charAt(0),
       position: (index + 0.5) / WINDOW_MONTHS,
     })),
-    scale: { top: `${top} h`, lines: [{ label: `${step} h`, ratio: 0.5 }] },
+    scale: { top: `${top} h`, lines: [{ label: `${top / 2} h`, ratio: 0.5 }] },
     legend: { goal: "Todos com meta", partial: "Algum parcial" },
   };
 }
@@ -201,12 +211,13 @@ export function averageTrend(sessions: Session[], now: number) {
 
   const first = known[0];
   const last = known.at(-1) as number;
-  const verb = last > first ? "subiu" : last < first ? "caiu" : null;
+  const isStable = Math.abs(last - first) < STABLE_TREND_MS;
+  const verb = last > first ? "subiu" : "caiu";
 
   return {
-    headline: verb
-      ? `A média ${verb} de ${formatDurationShort(first)} para ${formatDurationShort(last)}.`
-      : `A média ficou em ${formatDurationShort(last)}.`,
+    headline: isStable
+      ? `Média estável em ${formatDurationShort(last)} por jejum.`
+      : `A média ${verb} de ${formatDurationShort(first)} para ${formatDurationShort(last)}.`,
     points,
     maxHours: MAX_HOURS_BAR,
   };
@@ -223,7 +234,9 @@ export function protocolUsage(sessions: Session[]) {
   const top = rows[0];
 
   return {
-    headline: top ? `${top[0]} foi o mais usado: ${top[1]} de ${total} jejuns.` : NO_FASTS,
+    headline: top
+      ? `${top[0]} foi o mais usado: ${top[1]} de ${total} ${total === 1 ? "jejum" : "jejuns"}.`
+      : NO_FASTS,
     rows: rows.map(([label, count], index) => ({
       label,
       value: `${count} · ${Math.round((count / total) * 100)}%`,
@@ -247,17 +260,16 @@ export function weekdayGoals(
   const offset = weekStartsOn === "monday" ? 1 : 0;
   const order = Array.from({ length: WEEK_DAYS }, (_, index) => (index + offset) % WEEK_DAYS);
   const max = Math.max(...counts);
-  const best = order.find((weekday) => counts[weekday] === max) as number;
 
   return {
     headline: max
-      ? `Você atinge a meta mais vezes ${WEEKDAY_PHRASES[best]}.`
+      ? `Você atinge a meta mais vezes ${WEEKDAY_PHRASES[counts.indexOf(max)]}.`
       : "Sem metas atingidas no período.",
     columns: order.map((weekday) => ({
       key: WEEKDAY_NAMES[weekday],
       label: WEEKDAY_NAMES[weekday],
       value: String(counts[weekday]),
-      ratio: max ? counts[weekday] / max : 0,
+      ratio: max ? Math.max(MIN_COLUMN_RATIO, counts[weekday] / max) : MIN_COLUMN_RATIO,
       highlighted: max > 0 && counts[weekday] === max,
     })),
   };
@@ -281,8 +293,22 @@ export function startHours(sessions: Session[]) {
       key: String(bucket),
       label: `${bucket * START_BUCKET_HOURS}h`,
       value: "",
-      ratio: max ? count / max : 0,
+      ratio: max ? Math.max(MIN_COLUMN_RATIO, count / max) : MIN_COLUMN_RATIO,
       highlighted: max > 0 && count === max,
     })),
   };
+}
+
+interface StreakInsightInput {
+  current: number;
+  best: number;
+}
+
+export function streakInsight({ current, best }: StreakInsightInput) {
+  if (current > 0 && current >= best) {
+    return `Você está no seu recorde: ${current} ${dayUnit(current)} seguidos.`;
+  }
+  if (!best) return "Complete um jejum para começar uma sequência.";
+  const left = best - current + 1;
+  return `Faltam ${left} ${dayUnit(left)} para passar seu recorde.`;
 }

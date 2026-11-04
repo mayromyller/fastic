@@ -4,9 +4,10 @@ import { ColumnChart } from "@/components/screens/metrics/column-chart";
 import { HoursChart } from "@/components/screens/metrics/hours-chart";
 import { MetricGrid } from "@/components/screens/metrics/metric-grid";
 import { MetricSection } from "@/components/screens/metrics/metric-section";
-import { PeriodTabs } from "@/components/screens/metrics/period-tabs";
+import { StreakCompare } from "@/components/screens/metrics/streak-compare";
 import { TrendChart } from "@/components/screens/metrics/trend-chart";
 import { UsageRows } from "@/components/screens/metrics/usage-rows";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { TopBar } from "@/components/ui/top-bar";
 import { useMetricsViewModel } from "@/features/metrics/use-metrics-view-model";
 import { Box, Text } from "@/theme/components";
@@ -22,7 +23,12 @@ export default function MetricsScreen() {
           contentContainerStyle={{ paddingTop: 8, paddingHorizontal: 20, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
         >
-          <PeriodTabs period={vm.period} onSelect={vm.selectPeriod} />
+          <SegmentedControl
+            options={vm.periodOptions}
+            value={vm.period}
+            height={44}
+            onSelect={vm.selectPeriod}
+          />
           <MetricGrid {...vm.summary} />
           <MetricSection title={vm.hours.title} headline={vm.hours.headline}>
             <HoursChart
@@ -44,32 +50,16 @@ export default function MetricsScreen() {
             <UsageRows rows={vm.protocols.rows} />
           </MetricSection>
           <MetricSection title="Dias da semana" headline={vm.weekdays.headline}>
-            <ColumnChart columns={vm.weekdays.columns} />
+            <ColumnChart columns={vm.weekdays.columns} height={80} gap={8} />
           </MetricSection>
           <MetricSection title="Horário de início" headline={vm.starts.headline}>
-            <ColumnChart columns={vm.starts.columns} />
+            <ColumnChart columns={vm.starts.columns} height={96} gap={6} />
           </MetricSection>
           <MetricSection title="Sequência" headline={vm.streak.headline}>
-            <UsageRows
-              labelWidth={92}
-              rows={[
-                {
-                  label: "Atual",
-                  value: vm.streak.current.value,
-                  ratio: vm.streak.ratio,
-                  highlighted: true,
-                },
-                {
-                  label: "Recorde",
-                  value: vm.streak.record.value,
-                  ratio: vm.streak.ratio ? 1 : 0,
-                  highlighted: false,
-                },
-              ]}
-            />
+            <StreakCompare current={vm.streak.current} record={vm.streak.record} />
           </MetricSection>
           {vm.isEmpty && (
-            <Text variant="body" color="inkMuted" marginTop="s8">
+            <Text variant="body" color="inkMuted" marginTop="s6">
               Nenhum jejum neste período. Os gráficos aparecem depois do primeiro jejum.
             </Text>
           )}

@@ -45,12 +45,12 @@ function DayCell({ cell, isSelected, onPress }: DayCellProps) {
         borderRadius="md"
         backgroundColor={background}
         borderWidth={cell.isToday || isSelected ? 2 : 0}
-        borderColor={isSelected ? "ink" : isGoal ? "orange" : "orangeInk"}
+        borderColor={isSelected ? (isGoal ? "orange" : "ink") : "orangeInk"}
         alignItems="center"
         justifyContent="center"
         overflow="hidden"
       >
-        {cell.isToday && isGoal && (
+        {isSelected && isGoal && (
           <Box
             position="absolute"
             top={2}

@@ -136,6 +136,7 @@ export function streakHistory(runs: StreakRun[], current: number) {
           .filter(Boolean)
           .join(" · "),
         ratio: run.length / (record as StreakRun).length,
+        isRecord,
       };
     });
 }

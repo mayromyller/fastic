@@ -3,7 +3,6 @@ import { palette } from "@/theme/theme";
 import type { BarState } from "@/features/metrics/metrics";
 
 const CHART_HEIGHT = 168;
-const EMPTY_BAR_HEIGHT = 2;
 
 interface HoursChartProps {
   bars: { key: string; ratio: number; state: BarState }[];
@@ -82,17 +81,17 @@ export function HoursChart({ bars, axis, scale, legend, goalLine }: HoursChartPr
           top={0}
           flexDirection="row"
           alignItems="flex-end"
-          style={{ gap: bars.length > 12 ? 2 : 6 }}
+          style={{ gap: bars.length > 12 ? 3 : 6 }}
         >
           {bars.map((bar) => (
             <Box
               key={bar.key}
               flex={1}
-              height={bar.state === "empty" ? EMPTY_BAR_HEIGHT : bar.ratio * CHART_HEIGHT}
+              height={bar.ratio * CHART_HEIGHT}
               backgroundColor={
-                bar.state === "goal" ? "orange" : bar.state === "partial" ? "orangeTint" : "track"
+                bar.state === "goal" ? "orange" : bar.state === "partial" ? "orangeTint" : "line"
               }
-              borderWidth={bar.state === "partial" ? 1 : 0}
+              borderWidth={bar.state === "partial" ? 1.5 : 0}
               borderColor="orange"
               style={{ borderTopLeftRadius: 3, borderTopRightRadius: 3 }}
             />

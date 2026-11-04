@@ -14,13 +14,14 @@ export function ToggleRow({ title, caption, value, onChange }: ToggleRowProps) {
       flexDirection="row"
       alignItems="center"
       gap="s4"
+      minHeight={72}
       paddingVertical="s3"
       borderBottomWidth={1}
       borderBottomColor="line"
     >
       <Box flex={1}>
         <Text variant="bodyStrong">{title}</Text>
-        <Text variant="caption" style={{ marginTop: 1 }}>
+        <Text variant="caption" style={{ marginTop: 2 }}>
           {caption}
         </Text>
       </Box>

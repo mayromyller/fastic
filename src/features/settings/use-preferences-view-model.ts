@@ -25,6 +25,10 @@ import { useSettingsGet } from "./use-settings-get";
 import { normalizeUserName, USER_NAME_MAX_LENGTH } from "./user-name";
 
 const REMINDER_STEP_MINUTES = 30;
+const WEEK_OPTIONS: { key: WeekStartsOn; label: string }[] = [
+  { key: "sunday", label: "Domingo" },
+  { key: "monday", label: "Segunda" },
+];
 
 export function usePreferencesViewModel() {
   const router = useRouter();
@@ -107,6 +111,7 @@ export function usePreferencesViewModel() {
     setReminderEnabled,
     reminderEarlier: () => shiftReminder(-REMINDER_STEP_MINUTES),
     reminderLater: () => shiftReminder(REMINDER_STEP_MINUTES),
+    weekOptions: WEEK_OPTIONS,
     weekStartsOn: settings.weekStartsOn,
     selectWeekStart: (weekStartsOn: WeekStartsOn) =>
       updateSettings(settingsRepository, { weekStartsOn }),

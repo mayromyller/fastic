@@ -1,35 +1,37 @@
 import { Box, Text } from "@/theme/components";
-
-const MAX_HEIGHT = 80;
-const EMPTY_HEIGHT = 2;
+import { fonts } from "@/theme/theme";
 
 interface ColumnChartProps {
   columns: { key: string; label: string; value: string; ratio: number; highlighted: boolean }[];
+  height: number;
+  gap: number;
 }
 
-export function ColumnChart({ columns }: ColumnChartProps) {
+export function ColumnChart({ columns, height, gap }: ColumnChartProps) {
   return (
-    <Box flexDirection="row" alignItems="flex-end" gap="s2" marginTop="s5">
+    <Box flexDirection="row" alignItems="flex-end" marginTop="s4" style={{ gap }}>
       {columns.map((column) => (
         <Box key={column.key} flex={1} alignItems="center">
           {column.value !== "" && (
-            <Text variant="label" color={column.highlighted ? "orangeInk" : "ink"}>
+            <Text
+              variant="caption"
+              fontFamily={fonts.semiBold}
+              fontSize={12}
+              lineHeight={16}
+              color={column.highlighted ? "orangeInk" : "inkMuted"}
+              marginBottom="s1"
+            >
               {column.value}
             </Text>
           )}
-          <Box
-            alignSelf="stretch"
-            marginTop="s2"
-            height={column.ratio ? column.ratio * MAX_HEIGHT : EMPTY_HEIGHT}
-            backgroundColor={column.highlighted ? "orange" : column.ratio ? "lineStrong" : "track"}
-            style={{
-              borderTopLeftRadius: 6,
-              borderTopRightRadius: 6,
-              borderBottomLeftRadius: 2,
-              borderBottomRightRadius: 2,
-            }}
-          />
-          <Text variant="caption" fontSize={12} lineHeight={16} marginTop="s2">
+          <Box alignSelf="stretch" justifyContent="flex-end" style={{ height }}>
+            <Box
+              height={column.ratio * height}
+              borderRadius="sm"
+              backgroundColor={column.highlighted ? "orange" : "lineStrong"}
+            />
+          </Box>
+          <Text variant="caption" fontSize={12} lineHeight={16} style={{ marginTop: 6 }}>
             {column.label}
           </Text>
         </Box>

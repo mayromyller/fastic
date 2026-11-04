@@ -6,12 +6,14 @@ export function InfoRow({ label, value }: { label: string; value: string }) {
       flexDirection="row"
       alignItems="center"
       justifyContent="space-between"
-      paddingVertical="s3"
+      paddingVertical="s4"
       borderBottomWidth={1}
       borderBottomColor="line"
     >
-      <Text variant="bodyStrong">{label}</Text>
-      <Text variant="caption">{value}</Text>
+      <Text variant="body">{label}</Text>
+      <Text variant="body" color="inkMuted">
+        {value}
+      </Text>
     </Box>
   );
 }

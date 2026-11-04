@@ -9,6 +9,7 @@ import {
   periodSessions,
   protocolUsage,
   startHours,
+  streakInsight,
   weekdayGoals,
 } from "./metrics";
 
@@ -54,9 +55,16 @@ describe("metricsSummary", () => {
     });
   });
 
+  test("um jejum no singular", () => {
+    const sessions = [finishedSession({ end: october(17), hours: 16 })];
+
+    expect(metricsSummary(sessions).fastsLabel).toBe("Jejum no período");
+  });
+
   test("sem sessoes fica zerado", () => {
     expect(metricsSummary([])).toEqual({
       fasts: "0",
+      fastsLabel: "Jejuns no período",
       hours: "0",
       averageValue: "0",
       averageUnit: "h",
@@ -70,8 +78,8 @@ describe("hoursByDay", () => {
     const sessions = [finishedSession({ end: october(17), hours: 36, targetHours: 36 })];
     const { bars } = hoursByDay(sessions, NOW);
 
-    expect(bars.find((bar) => bar.ratio > 0)?.ratio).toBe(1);
-    expect(bars.filter((bar) => bar.ratio > 0)).toHaveLength(1);
+    expect(bars.find((bar) => bar.state !== "empty")?.ratio).toBe(1);
+    expect(bars.filter((bar) => bar.state !== "empty")).toHaveLength(1);
   });
 
   test("cor pela meta da propria sessao", () => {
@@ -96,6 +104,16 @@ describe("hoursByDay", () => {
   });
 });
 
+describe("barRatio", () => {
+  test("dia vazio e barra curta tem altura minima", () => {
+    const sessions = [finishedSession({ end: october(17), hours: 0.1 })];
+    const { bars } = hoursByDay(sessions, NOW);
+
+    expect(bars.at(-2)?.ratio).toBe(0.03);
+    expect(bars.at(-3)?.ratio).toBe(0.015);
+  });
+});
+
 describe("hoursByMonth", () => {
   test("meses de calendario", () => {
     const sessions = [
@@ -109,9 +127,21 @@ describe("hoursByMonth", () => {
     expect(chart.bars).toHaveLength(12);
     expect(chart.axis[0].text).toBe("N");
     expect(chart.axis.at(-1)?.text).toBe("O");
-    expect(chart.bars[0].ratio).toBeGreaterThan(0);
+    expect(chart.bars[0].state).toBe("goal");
     expect(chart.headline).toBe("Mês com mais horas: setembro, com 20 h.");
     expect(chart.scale.top).toBe("40 h");
+  });
+
+  test("escala em multiplos de 40 h", () => {
+    const sessions = [finishedSession({ end: october(3), hours: 246 })];
+    const { scale } = hoursByMonth(sessions, NOW);
+
+    expect(scale.top).toBe("280 h");
+    expect(scale.lines[0].label).toBe("140 h");
+  });
+
+  test("sem jejuns nos doze meses", () => {
+    expect(hoursByMonth([], NOW).headline).toBe("Sem jejuns nos últimos 12 meses.");
   });
 
   test("marca algum parcial", () => {
@@ -156,6 +186,15 @@ describe("averageTrend", () => {
     );
   });
 
+  test("media estavel", () => {
+    const sessions = [
+      finishedSession({ end: october(18), hours: 16 }),
+      finishedSession({ end: october(10), hours: 16.25 }),
+    ];
+
+    expect(averageTrend(sessions, NOW).headline).toBe("Média estável em 16 h por jejum.");
+  });
+
   test("sem dois pontos nao ha tendencia", () => {
     const sessions = [finishedSession({ end: october(18), hours: 15 })];
 
@@ -178,6 +217,12 @@ describe("protocolUsage", () => {
       ["16:8", "3 · 75%", 1],
       ["18:6", "1 · 25%", 1 / 3],
     ]);
+  });
+
+  test("um jejum no singular", () => {
+    const sessions = [finishedSession({ end: october(1), hours: 16, label: "16:8" })];
+
+    expect(protocolUsage(sessions).headline).toBe("16:8 foi o mais usado: 1 de 1 jejum.");
   });
 
   test("sem jejuns", () => {
@@ -213,6 +258,19 @@ describe("weekdayGoals", () => {
   test("sem metas", () => {
     expect(weekdayGoals([], "days", "sunday", NOW).headline).toBe(
       "Sem metas atingidas no período.",
+    );
+  });
+});
+
+describe("streakInsight", () => {
+  test("frases por estado", () => {
+    expect(streakInsight({ current: 9, best: 9 })).toBe(
+      "Você está no seu recorde: 9 dias seguidos.",
+    );
+    expect(streakInsight({ current: 2, best: 9 })).toBe("Faltam 8 dias para passar seu recorde.");
+    expect(streakInsight({ current: 0, best: 9 })).toBe("Faltam 10 dias para passar seu recorde.");
+    expect(streakInsight({ current: 0, best: 0 })).toBe(
+      "Complete um jejum para começar uma sequência.",
     );
   });
 });

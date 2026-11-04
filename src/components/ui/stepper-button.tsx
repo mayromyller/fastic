@@ -7,6 +7,7 @@ interface StepperButtonProps {
   icon: LucideIcon;
   label: string;
   disabled?: boolean;
+  size?: number;
   onPress: () => void;
 }
 
@@ -14,6 +15,7 @@ export function StepperButton({
   icon: Icon,
   label,
   disabled = false,
+  size = 44,
   onPress,
 }: StepperButtonProps) {
   return (
@@ -25,8 +27,8 @@ export function StepperButton({
     >
       {({ pressed }) => (
         <Box
-          width={44}
-          height={44}
+          width={size}
+          height={size}
           borderRadius="md"
           borderWidth={1.5}
           borderColor={disabled ? "line" : "lineStrong"}

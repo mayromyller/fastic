@@ -181,6 +181,12 @@ const theme = createTheme({
       lineHeight: 22,
       color: "ink",
     },
+    metricLabel: {
+      fontFamily: fonts.displayBold,
+      fontSize: 17,
+      lineHeight: 22,
+      color: "ink",
+    },
     bannerTitle: {
       fontFamily: fonts.semiBold,
       fontSize: 13,
