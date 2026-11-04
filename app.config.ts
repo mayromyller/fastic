@@ -25,6 +25,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-router",
     "expo-sqlite",
     "expo-font",
+    "@lottiefiles/dotlottie-react-native/plugin",
     [
       "expo-splash-screen",
       {
