@@ -1,20 +1,15 @@
 import { useCallback, useEffect, useRef } from "react";
 import * as Notifications from "expo-notifications";
 import { usePathname, useRootNavigationState, useRouter, type Href } from "expo-router";
-import { useRepository } from "@/infra/repositories/repository-context";
-import { activeFastPath } from "@/services/notificationService";
 
-// Leva o usuário ao jejum em andamento ao abrir o app (ícone ou notificação),
-// em vez de começar na escolha de protocolo.
+// Toque nas notificações do jejum: abrir pelo ícone fica no Início.
 export function useResumeActiveFast() {
   const router = useRouter();
-  const { session } = useRepository();
   const pathname = usePathname();
   const ready = Boolean(useRootNavigationState()?.key);
 
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
-  const resumedRef = useRef(false);
 
   // O deep link da notificação fixa pode já ter aberto a tela: não empilha outra.
   const openActiveFast = useCallback(
@@ -24,13 +19,6 @@ export function useResumeActiveFast() {
     },
     [router],
   );
-
-  useEffect(() => {
-    if (!ready || resumedRef.current) return;
-    resumedRef.current = true;
-    const active = session.findActive();
-    if (active) openActiveFast(activeFastPath(active.protocolId));
-  }, [ready, openActiveFast, session]);
 
   // Toque na notificação "Meta atingida" (expo-notifications), com o app fechado ou aberto.
   useEffect(() => {

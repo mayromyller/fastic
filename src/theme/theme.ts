@@ -75,6 +75,28 @@ const theme = createTheme({
       letterSpacing: -2.16,
       color: "ink",
     },
+    homeHero: {
+      fontFamily: fonts.displayBold,
+      fontSize: 32,
+      lineHeight: 36,
+      letterSpacing: -0.64,
+      color: "ink",
+    },
+    homeMetric: {
+      fontFamily: fonts.displayBold,
+      fontSize: 28,
+      lineHeight: 32,
+      letterSpacing: -0.56,
+      color: "ink",
+    },
+    eyebrow: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 16,
+      letterSpacing: 0.96,
+      textTransform: "uppercase",
+      color: "inkMuted",
+    },
     titleXl: {
       fontFamily: fonts.displayBold,
       fontSize: 34,

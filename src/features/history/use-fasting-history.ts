@@ -1,24 +1,12 @@
 import { useMemo } from "react";
 import { useSessionFindAll } from "@/features/fasting/use-session-find-all";
 import type { Session } from "@/features/fasting/session";
-import { calculateStreak, localDayKey } from "./streak";
+import { currentStreak as calculateCurrentStreak } from "@/features/streak/streak";
 
 export function useFastingHistory() {
   const sessions = useSessionFindAll();
 
-  const currentStreak = useMemo(() => {
-    // O dia conta se alguma sessão encerrada nele bateu a meta; interrompida nunca bate.
-    const metGoalByDay: Record<string, boolean> = {};
-
-    sessions.forEach((s) => {
-      if (s.status === "active") return;
-      const day = localDayKey(s.startedAt);
-      const metGoal = s.status === "completed" && (s.actualDurationMs ?? 0) >= s.targetDurationMs;
-      metGoalByDay[day] = metGoalByDay[day] || metGoal;
-    });
-
-    return calculateStreak(metGoalByDay);
-  }, [sessions]);
+  const currentStreak = useMemo(() => calculateCurrentStreak(sessions, Date.now()), [sessions]);
 
   const sessionsByMonth = useMemo(() => {
     const grouped: Record<string, Session[]> = {};

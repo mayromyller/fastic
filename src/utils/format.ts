@@ -67,6 +67,15 @@ export function formatClock(ts: number): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+/** "hoje", "ontem", "3 de out." */
+export function formatRelativeDay(ts: number, now = Date.now()): string {
+  const diff = daysBetween(ts, now);
+  if (diff === 0) return "hoje";
+  if (diff === 1) return "ontem";
+  const d = new Date(ts);
+  return `${d.getDate()} de ${MONTHS_SHORT[d.getMonth()]}`;
+}
+
 /** "20:30", "Ontem, 20:30", "Amanhã, 12:42", "sex., 21:00" */
 export function formatDayTime(ts: number, now = Date.now()): string {
   const diff = daysBetween(now, ts);
