@@ -22,7 +22,7 @@ O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de prog
 - O card **Personalizado** abre uma folha inferior onde o usuário define as horas de jejum e de alimentação. O protocolo personalizado fica salvo.
 - Botões **Escolher Plano** (vai para a tela do cronômetro) e **Consultar Histórico**.
 
-### 2. Jejum ativo (`/jejum-ativo?protocolId=...` → `ActiveFastScreen`)
+### 2. Jejum ativo (`/active-fast?protocolId=...` → `ActiveFastScreen`)
 
 - Anel de progresso em SVG animado com Reanimated, com o tempo restante no centro (HH:MM:SS).
 - Três estados: **Próximo jejum** (preparação) → **Em andamento** → **Encerrado**.
@@ -30,7 +30,7 @@ O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de prog
 - Se o app for fechado e reaberto, a sessão ativa é retomada a partir do `startedAt` salvo. Se a meta já tiver sido atingida, a sessão é marcada como concluída.
 - Com um jejum em andamento, o botão voltar do Android pergunta se o usuário quer sair do app.
 
-### 3. Histórico (`/historico` → `HistoryScreen`)
+### 3. Histórico (`/history` → `HistoryScreen`)
 
 - Cards de estatística: **Total de Jejuns** (sessões concluídas no mês selecionado) e **Sequência Atual** (dias seguidos, até hoje, em que a meta foi batida; considera todo o histórico).
 - Filtro por ano (`YearPicker`) e por mês (pílulas em `MonthPillSelector`).
@@ -58,8 +58,8 @@ app/                       # telas (expo-router): só renderizam, com a lógica 
 ├─ _layout.tsx             # carrega fontes, inicializa store, pede permissão de notificação,
 │                          # providers (TinyBase, Restyle, Lucide), Stack raiz e retomada do jejum
 ├─ index.tsx               # escolha do protocolo
-├─ jejum-ativo.tsx         # jejum ativo
-└─ historico.tsx           # histórico
+├─ active-fast.tsx         # jejum ativo
+└─ history.tsx           # histórico
 
 src/                       # importado sempre pelo alias @/
 ├─ features/               # só lógica (.ts), por domínio
