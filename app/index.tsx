@@ -34,8 +34,8 @@ export default function HomeScreen() {
           <Box gap="s2" marginTop="s2">
             <SummaryCard
               icon={Flame}
-              iconColor="orangeInk"
-              iconBackground="orangeTint"
+              iconColor="ink"
+              iconBackground="surfaceRaised"
               title="Sequência"
               accessibilityLabel="Abrir sequência"
               value={vm.streakCard.value}
