@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useProtocolFindById } from "@/features/protocols/use-protocol-find-by-id";
 import { useRepository } from "@/infra/repositories/repository-context";
-import type { Session } from "./session";
+import { buildNewSession, targetDurationMs } from "./new-session";
 import {
   startFastingNotification,
   cancelFastingNotification,
@@ -20,7 +20,7 @@ export function useActiveFast(protocolId: string) {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
 
-  const targetMs = (protocol?.fastHours || 16) * 60 * 60 * 1000;
+  const targetMs = targetDurationMs(protocol?.fastHours);
 
   // Restaurar sessão ativa ao montar
   useEffect(() => {
@@ -66,22 +66,15 @@ export function useActiveFast(protocolId: string) {
   }, []);
 
   const startFast = () => {
-    const id = `session-${Date.now()}`;
+    if (!protocol) return;
+
     const now = Date.now();
     startTimeRef.current = now;
 
-    const session: Session = {
-      id,
-      protocolId,
-      startedAt: now,
-      endedAt: null,
-      targetDurationMs: targetMs,
-      actualDurationMs: null,
-      status: "active",
-    };
+    const session = buildNewSession(protocol, now);
 
     sessionRepository.save(session);
-    setSessionId(id);
+    setSessionId(session.id);
     setStartedAt(now);
     setEndedAt(null);
     setStatus("active");
@@ -89,7 +82,7 @@ export function useActiveFast(protocolId: string) {
 
     startFastingNotification({
       protocolId,
-      protocolLabel: protocol?.label || "Jejum",
+      protocolLabel: protocol.label,
       startedAt: now,
       targetMs,
     });
