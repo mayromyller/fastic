@@ -41,7 +41,12 @@ export default function HistoryScreen() {
                 onOpenMonth={vm.monthSheet.open}
                 onOpenYear={vm.yearSheet.open}
               />
-              <MonthCalendar weekdays={vm.weekdays} weeks={vm.weeks} onPressDay={vm.pressDay} />
+              <MonthCalendar
+                weekdays={vm.weekdays}
+                weeks={vm.weeks}
+                selectedDay={vm.selectedDay}
+                onPressDay={vm.pressDay}
+              />
               {vm.dayHeading && (
                 <Box
                   marginTop="s8"

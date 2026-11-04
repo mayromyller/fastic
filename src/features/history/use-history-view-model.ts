@@ -64,6 +64,7 @@ export function useHistoryViewModel() {
     canGoForward: navigation.canGoForward,
     previousMonth: () => showMonth(monthIndex - 1),
     nextMonth: () => showMonth(monthIndex + 1),
+    selectedDay: day,
     pressDay: setPickedDay,
     dayHeading: day === null ? null : dayTitle(day, listed.length, now),
     emptyDay: day !== null && listed.length === 0 ? emptyDayText(day, now) : null,

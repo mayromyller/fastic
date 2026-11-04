@@ -5,6 +5,7 @@ import { Box, Text } from "@/theme/components";
 interface MonthCalendarProps {
   weekdays: string[];
   weeks: (CalendarDay | null)[][];
+  selectedDay: number | null;
   onPressDay: (day: number) => void;
 }
 
@@ -13,7 +14,13 @@ const CELL_GAP = 6;
 
 const stateLabel = { goal: "meta atingida", partial: "parcial", none: "sem jejum" };
 
-function DayCell({ cell, onPress }: { cell: CalendarDay; onPress: (day: number) => void }) {
+interface DayCellProps {
+  cell: CalendarDay;
+  isSelected: boolean;
+  onPress: (day: number) => void;
+}
+
+function DayCell({ cell, isSelected, onPress }: DayCellProps) {
   const isGoal = cell.state === "goal";
   const isPartial = cell.state === "partial";
   const background = isGoal
@@ -30,14 +37,15 @@ function DayCell({ cell, onPress }: { cell: CalendarDay; onPress: (day: number) 
       onPress={() => onPress(cell.day)}
       disabled={cell.isFuture}
       accessibilityRole="button"
+      accessibilityState={{ selected: isSelected, disabled: cell.isFuture }}
       accessibilityLabel={`Dia ${cell.label}, ${cell.isToday ? "hoje, " : ""}${stateLabel[cell.state]}`}
     >
       <Box
         height={CELL_HEIGHT}
         borderRadius="md"
         backgroundColor={background}
-        borderWidth={cell.isToday ? 2 : 0}
-        borderColor={isGoal ? "orange" : "ink"}
+        borderWidth={cell.isToday || isSelected ? 2 : 0}
+        borderColor={isSelected ? "ink" : isGoal ? "orange" : "orangeInk"}
         alignItems="center"
         justifyContent="center"
         overflow="hidden"
@@ -92,7 +100,7 @@ function LegendItem({ label, swatch }: { label: string; swatch: React.ReactNode 
   );
 }
 
-export function MonthCalendar({ weekdays, weeks, onPressDay }: MonthCalendarProps) {
+export function MonthCalendar({ weekdays, weeks, selectedDay, onPressDay }: MonthCalendarProps) {
   return (
     <Box>
       <Box flexDirection="row" marginTop="s4" marginBottom="s3" style={{ gap: CELL_GAP }}>
@@ -109,7 +117,12 @@ export function MonthCalendar({ weekdays, weeks, onPressDay }: MonthCalendarProp
           <Box key={week.find(Boolean)?.day} flexDirection="row" style={{ gap: CELL_GAP }}>
             {week.map((cell, index) =>
               cell ? (
-                <DayCell key={cell.day} cell={cell} onPress={onPressDay} />
+                <DayCell
+                  key={cell.day}
+                  cell={cell}
+                  isSelected={cell.day === selectedDay}
+                  onPress={onPressDay}
+                />
               ) : (
                 <Box key={`blank-${index}`} flex={1} />
               ),
