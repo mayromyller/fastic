@@ -14,6 +14,10 @@ pre-commit:
       glob: "*.{ts,tsx}"
       run: bun x tsc --noEmit
 
+    - name: test
+      glob: "*.{ts,tsx}"
+      run: bun run test
+
 pre-push:
   parallel: true
   jobs:
@@ -26,3 +30,6 @@ pre-push:
 
     - name: tsc
       run: bun x tsc --noEmit
+
+    - name: test
+      run: bun run test

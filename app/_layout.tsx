@@ -4,9 +4,9 @@ import { StatusBar } from "expo-status-bar";
 import { LucideProvider } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
-import { Provider } from "tinybase/ui-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { useResumeActiveFast } from "@/features/fasting/use-resume-active-fast";
+import { ResumeActiveFast } from "@/components/ui/resume-active-fast";
+import { RepositoryProvider } from "@/infra/repositories/repository-provider";
 import { requestNotificationPermission } from "@/services/notificationService";
 import { initStore, store } from "@/store/store";
 import { useCustomFonts } from "@/theme/fonts";
@@ -20,11 +20,11 @@ export default function RootLayout() {
   const [storeReady, setStoreReady] = useState(false);
 
   useEffect(() => {
-    initStore().then(() => setStoreReady(true));
+    initStore()
+      .then(() => setStoreReady(true))
+      .catch((error) => console.error("Não foi possível abrir o banco de dados.", error));
     requestNotificationPermission();
   }, []);
-
-  useResumeActiveFast(fontsLoaded && storeReady);
 
   // Carregamento: continua o splash nativo laranja com o lockup branco.
   if (!fontsLoaded || !storeReady) {
@@ -47,7 +47,8 @@ export default function RootLayout() {
 
   return (
     <View style={{ flex: 1, backgroundColor: palette.ground }}>
-      <Provider store={store}>
+      <RepositoryProvider store={store}>
+        <ResumeActiveFast />
         <StatusBar style="dark" animated />
         <ThemeProvider theme={theme}>
           <LucideProvider color={palette.ink} size={24} strokeWidth={1.75}>
@@ -65,7 +66,7 @@ export default function RootLayout() {
             </Stack>
           </LucideProvider>
         </ThemeProvider>
-      </Provider>
+      </RepositoryProvider>
     </View>
   );
 }

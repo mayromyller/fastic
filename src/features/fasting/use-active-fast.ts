@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { useRow } from "tinybase/ui-react";
-import { store } from "@/store/store";
-import { findActiveSession } from "./sessions";
-import type { SessionRow } from "@/store/schema";
+import { useProtocolFindById } from "@/features/protocols/use-protocol-find-by-id";
+import { useRepository } from "@/infra/repositories/repository-context";
+import { buildNewSession, targetDurationMs } from "./new-session";
 import {
   startFastingNotification,
   cancelFastingNotification,
@@ -11,7 +10,8 @@ import {
 type FastStatus = "preparing" | "active" | "completed";
 
 export function useActiveFast(protocolId: string) {
-  const protocol = useRow("protocols", protocolId);
+  const { session: sessionRepository } = useRepository();
+  const protocol = useProtocolFindById(protocolId);
   const [status, setStatus] = useState<FastStatus>("preparing");
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -20,11 +20,11 @@ export function useActiveFast(protocolId: string) {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
 
-  const targetMs = ((protocol?.fastHours as number) || 16) * 60 * 60 * 1000;
+  const targetMs = targetDurationMs(protocol?.fastHours);
 
   // Restaurar sessão ativa ao montar
   useEffect(() => {
-    const active = findActiveSession(store, protocolId);
+    const active = sessionRepository.findActive(protocolId);
 
     if (active) {
       const { id: activeId, ...session } = active;
@@ -36,8 +36,8 @@ export function useActiveFast(protocolId: string) {
       setStartedAt(session.startedAt);
 
       if (elapsed >= session.targetDurationMs) {
-        store.setRow("sessions", activeId, {
-          ...session,
+        sessionRepository.save({
+          ...active,
           endedAt: now,
           actualDurationMs: elapsed,
           status: "completed",
@@ -53,7 +53,7 @@ export function useActiveFast(protocolId: string) {
         // Repõe a notificação fixa caso o usuário a tenha dispensado com o app fechado.
         startFastingNotification({
           protocolId,
-          protocolLabel: (protocol?.label as string) || "Jejum",
+          protocolLabel: protocol?.label || "Jejum",
           startedAt: session.startedAt,
           targetMs: session.targetDurationMs,
         });
@@ -66,21 +66,15 @@ export function useActiveFast(protocolId: string) {
   }, []);
 
   const startFast = () => {
-    const id = `session-${Date.now()}`;
+    if (!protocol) return;
+
     const now = Date.now();
     startTimeRef.current = now;
 
-    const session: SessionRow = {
-      protocolId,
-      startedAt: now,
-      endedAt: null,
-      targetDurationMs: targetMs,
-      actualDurationMs: null,
-      status: "active",
-    };
+    const session = buildNewSession(protocol, now);
 
-    store.setRow("sessions", id, session as any);
-    setSessionId(id);
+    sessionRepository.save(session);
+    setSessionId(session.id);
     setStartedAt(now);
     setEndedAt(null);
     setStatus("active");
@@ -88,7 +82,7 @@ export function useActiveFast(protocolId: string) {
 
     startFastingNotification({
       protocolId,
-      protocolLabel: (protocol?.label as string) || "Jejum",
+      protocolLabel: protocol.label,
       startedAt: now,
       targetMs,
     });
@@ -106,10 +100,11 @@ export function useActiveFast(protocolId: string) {
 
     cancelFastingNotification();
 
-    if (sessionId) {
+    const existingSession = sessionId ? sessionRepository.findById(sessionId) : null;
+
+    if (existingSession) {
       const now = Date.now();
-      const existingSession = store.getRow("sessions", sessionId) as any;
-      store.setRow("sessions", sessionId, {
+      sessionRepository.save({
         ...existingSession,
         endedAt: now,
         actualDurationMs: now - existingSession.startedAt,

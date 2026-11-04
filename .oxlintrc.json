@@ -29,7 +29,13 @@
     "android",
     "ios",
     "expo-env.d.ts",
-    "node_modules"
+    "node_modules",
+    ".agents",
+    ".claude",
+    ".specs",
+    ".vscode",
+    "docs",
+    "**/*.md"
   ],
   "globals": {
     "__DEV__": "readonly"
@@ -44,6 +50,7 @@
     "react/purity": "off",
     "react/react-in-jsx-scope": "off",
     "react/refs": "off",
-    "react/set-state-in-effect": "off"
+    "react/set-state-in-effect": "off",
+    "unicorn/no-array-sort": "off"
   }
 }
