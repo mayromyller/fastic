@@ -7,6 +7,11 @@ export function dayNumber(ts: number): number {
   return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
 }
 
+export function dayToTime(day: number): number {
+  const date = new Date(day * DAY_MS);
+  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12).getTime();
+}
+
 export function weekdayOf(day: number): number {
   return new Date(day * DAY_MS).getUTCDay();
 }

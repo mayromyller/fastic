@@ -67,13 +67,27 @@ export function formatClock(ts: number): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+/** "3 de out." */
+export function formatDayMonth(ts: number): string {
+  const d = new Date(ts);
+  return `${d.getDate()} de ${MONTHS_SHORT[d.getMonth()]}`;
+}
+
+/** "10 a 18 de set.", "23 de jan. a 18 de out." */
+export function formatDayRange(startTs: number, endTs: number): string {
+  const start = new Date(startTs);
+  const end = new Date(endTs);
+  const sameMonth =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+  return `${sameMonth ? start.getDate() : formatDayMonth(startTs)} a ${formatDayMonth(endTs)}`;
+}
+
 /** "hoje", "ontem", "3 de out." */
 export function formatRelativeDay(ts: number, now = Date.now()): string {
   const diff = daysBetween(ts, now);
   if (diff === 0) return "hoje";
   if (diff === 1) return "ontem";
-  const d = new Date(ts);
-  return `${d.getDate()} de ${MONTHS_SHORT[d.getMonth()]}`;
+  return formatDayMonth(ts);
 }
 
 /** "20:30", "Ontem, 20:30", "Amanhã, 12:42", "sex., 21:00" */

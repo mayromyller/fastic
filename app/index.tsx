@@ -41,6 +41,7 @@ export default function HomeScreen() {
               value={vm.streakCard.value}
               unit={vm.streakCard.unit}
               caption={vm.streakCard.caption}
+              onPress={vm.openStreak}
             >
               <WeekBars days={vm.streakCard.days} />
             </SummaryCard>

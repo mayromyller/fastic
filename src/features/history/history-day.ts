@@ -1,8 +1,8 @@
 import type { Session } from "@/features/fasting/session";
 import {
   creditedDays,
-  DAY_MS,
   dayNumber,
+  dayToTime,
   goalDays,
   isCompleteSession,
   isFinishedSession,
@@ -51,9 +51,7 @@ export function defaultDay(sessions: Session[], monthIndex: number, now: number)
 }
 
 export function dayTitle(day: number, count: number, now: number) {
-  const date = new Date(day * DAY_MS);
-  const local = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12);
-  const title = sentenceCase(formatRelativeDay(local.getTime(), now));
+  const title = sentenceCase(formatRelativeDay(dayToTime(day), now));
   return count ? `${title} · ${count} ${count === 1 ? "jejum" : "jejuns"}` : title;
 }
 

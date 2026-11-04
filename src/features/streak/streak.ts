@@ -1,5 +1,5 @@
 import type { Session } from "@/features/fasting/session";
-import { dayNumber, goalDays, weekdayOf } from "./session-days";
+import { DAY_MS, dayNumber, goalDays, weekdayOf } from "./session-days";
 
 export const WEEKDAY_LETTERS = "DSTQQSS";
 const FIRST_MILESTONE = 3;
@@ -85,6 +85,7 @@ export function lastSevenDays(sessions: Session[], now: number) {
     return {
       day,
       label: WEEKDAY_LETTERS[weekdayOf(day)],
+      dayOfMonth: String(new Date(day * DAY_MS).getUTCDate()),
       done: met.has(day),
       isToday: day === today,
     };

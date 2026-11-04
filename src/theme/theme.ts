@@ -45,6 +45,7 @@ const theme = createTheme({
     s5: 20,
     s6: 24,
     s8: 32,
+    s10: 40,
     s12: 48,
     s16: 64,
   },
@@ -160,6 +161,19 @@ const theme = createTheme({
       fontSize: 14,
       lineHeight: 20,
       color: "inkMuted",
+    },
+    streakHero: {
+      fontFamily: fonts.displayBold,
+      fontSize: 96,
+      lineHeight: 100,
+      letterSpacing: -2.4,
+      color: "ink",
+    },
+    headline: {
+      fontFamily: fonts.bold,
+      fontSize: 18,
+      lineHeight: 26,
+      color: "ink",
     },
     calendarDay: {
       fontFamily: fonts.displaySemiBold,

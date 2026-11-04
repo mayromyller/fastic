@@ -51,6 +51,7 @@ export function useHistoryViewModel() {
 
   return {
     goBack: () => router.back(),
+    openStreak: () => router.push("/streak"),
     total: String(monthFasts(sessions, monthIndex)),
     streakValue: String(streak.value),
     streakUnit: dayUnit(streak.value),
