@@ -1,5 +1,4 @@
-import type { ProtocolRow } from "@/store/schema";
-import { store } from "@/store/store";
+import type { Protocol } from "./protocol";
 
 export const CUSTOM_PROTOCOL_ID = "protocol-6";
 
@@ -7,8 +6,9 @@ export const CUSTOM_PROTOCOL_ID = "protocol-6";
 export const DEFAULT_CUSTOM_FAST_HOURS = 16;
 export const DEFAULT_CUSTOM_EAT_HOURS = 8;
 
-export function saveCustomProtocol(fastHours: number, eatHours: number) {
-  const protocol: ProtocolRow = {
+export function buildCustomProtocol(fastHours: number, eatHours: number): Protocol {
+  return {
+    id: CUSTOM_PROTOCOL_ID,
     label: `${fastHours}:${eatHours}`,
     levelLabel: "CRIE O SEU",
     level: "personalizado",
@@ -17,5 +17,4 @@ export function saveCustomProtocol(fastHours: number, eatHours: number) {
     iconName: "SlidersHorizontal",
     accent: "muted",
   };
-  store.setRow("protocols", CUSTOM_PROTOCOL_ID, { ...protocol });
 }

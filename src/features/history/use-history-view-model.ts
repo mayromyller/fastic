@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
+import { useProtocolFindAll } from "@/features/protocols/use-protocol-find-all";
 import { formatDayBadge, formatDuration, formatGoalStatus, MONTHS_LONG } from "@/utils/format";
 import { useFastingHistory } from "./use-fasting-history";
 
@@ -14,7 +15,8 @@ function pickMonth(monthsOfYear: string[], year: string): string {
 
 export function useHistoryViewModel() {
   const router = useRouter();
-  const { currentStreak, sessionsByMonth, protocols } = useFastingHistory();
+  const { currentStreak, sessionsByMonth } = useFastingHistory();
+  const protocols = useProtocolFindAll();
 
   const [selectedYear, setSelectedYear] = useState(() => String(new Date().getFullYear()));
   const [monthSheetVisible, setMonthSheetVisible] = useState(false);
@@ -53,7 +55,7 @@ export function useHistoryViewModel() {
 
   // Sem memo: "hoje" e "ontem" dependem da data atual, como no renderItem de antes.
   const rows = monthSessions.map((item) => {
-    const protocol = protocols[item.protocolId];
+    const protocol = protocols.find((candidate) => candidate.id === item.protocolId);
     const actualMs = item.actualDurationMs ?? 0;
     const isInterrupted = item.status === "interrupted";
     const metGoal = actualMs >= item.targetDurationMs;
@@ -62,7 +64,7 @@ export function useHistoryViewModel() {
       id: item.id,
       day: badge.day,
       dayCaption: badge.caption,
-      protocolLabel: (protocol?.label as string) || "16:8",
+      protocolLabel: protocol?.label || "16:8",
       duration: formatDuration(actualMs),
       statusText: isInterrupted
         ? "Interrompido"

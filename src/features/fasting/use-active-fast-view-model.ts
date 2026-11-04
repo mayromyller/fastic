@@ -102,7 +102,7 @@ export function useActiveFastViewModel() {
   ];
 
   return {
-    title: (protocol?.label as string) || "",
+    title: protocol?.label || "",
     status,
     progress,
     targetHours,
@@ -112,7 +112,7 @@ export function useActiveFastViewModel() {
     caption,
     message,
     details,
-    startLabel: `Começar ${(protocol?.label as string) || "jejum"}`,
+    startLabel: `Começar ${protocol?.label || "jejum"}`,
     goBack,
     openHistory: () => router.push("/historico"),
     startFast,
