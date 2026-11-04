@@ -75,6 +75,27 @@ describe("initStore", () => {
     expect(autoSaveCalls).toBe(0);
   });
 
+  test("rejeita quando o erro ignorado nao tem valor", async () => {
+    const store = createStore();
+    const loadErrors = createLoadErrorTracker();
+    let autoSaveCalls = 0;
+    const persister = {
+      load: async () => loadErrors.onIgnoredError(undefined),
+      startAutoSave: async () => {
+        autoSaveCalls++;
+      },
+    };
+
+    const rejected = await bootStore(store, persister, loadErrors).then(
+      () => false,
+      () => true,
+    );
+
+    expect(rejected).toBe(true);
+    expect(store.getRowCount("protocols")).toBe(0);
+    expect(autoSaveCalls).toBe(0);
+  });
+
   test("preserva as 3 sessoes do arquivo quando o load falha", async () => {
     const db = new Database(":memory:");
     await seedDatabase(db, ["session-1", "session-2", "session-3"]);

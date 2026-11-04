@@ -38,8 +38,8 @@ export async function bootStore(
 ) {
   await persister.load();
 
-  const [loadError] = loadErrors.take();
-  if (loadError !== undefined) throw loadError;
+  const errors = loadErrors.take();
+  if (errors.length > 0) throw errors[0];
 
   seedProtocols(store);
 
