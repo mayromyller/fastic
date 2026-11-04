@@ -14,8 +14,8 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export const activeFastPath = (protocolId: string) =>
-  `/active-fast?protocolId=${encodeURIComponent(protocolId)}`;
+export const activeFastPath = (protocolId: string, sessionId: string) =>
+  `/active-fast?protocolId=${encodeURIComponent(protocolId)}&sessionId=${encodeURIComponent(sessionId)}`;
 
 async function ensureGoalChannel() {
   if (Platform.OS === "android") {
@@ -32,6 +32,7 @@ export async function requestNotificationPermission() {
 }
 
 interface FastingNotificationInput {
+  sessionId: string;
   protocolId: string;
   protocolLabel: string;
   startedAt: number;
@@ -41,13 +42,14 @@ interface FastingNotificationInput {
 // Notificação fixa com o tempo restante (cronômetro nativo) + aviso agendado para quando a meta for atingida.
 // As duas usam id fixo: chamar de novo substitui, sem duplicar.
 export async function startFastingNotification({
+  sessionId,
   protocolId,
   protocolLabel,
   startedAt,
   targetMs,
 }: FastingNotificationInput) {
   const endsAt = startedAt + targetMs;
-  const path = activeFastPath(protocolId);
+  const path = activeFastPath(protocolId, sessionId);
 
   await FastingNotification.showOngoing({
     title: "Jejum em andamento",
@@ -77,4 +79,8 @@ export async function startFastingNotification({
 export async function cancelFastingNotification() {
   await FastingNotification.cancelOngoing();
   await Notifications.cancelScheduledNotificationAsync(GOAL_NOTIFICATION_ID);
+}
+
+export async function finishFastingNotification() {
+  await FastingNotification.cancelOngoing();
 }

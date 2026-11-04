@@ -2,6 +2,7 @@ import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { History } from "lucide-react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
+import { FastingBanner } from "@/components/screens/active-fast/fasting-banner";
 import { FastingDial } from "@/components/screens/active-fast/fasting-dial";
 import { KeyValueRow } from "@/components/screens/active-fast/key-value-row";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,11 @@ export default function ActiveFastScreen() {
           action={{ icon: History, label: "Histórico", onPress: vm.openHistory }}
         />
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Animated.View key={vm.status} entering={FadeIn.duration(duration.slow)}>
+          <Animated.View
+            key={vm.status}
+            entering={FadeIn.duration(duration.slow)}
+            style={{ marginTop: -8 }}
+          >
             <FastingDial progress={vm.progress} targetHours={vm.targetHours} state={vm.status}>
               <Text variant="label" color={vm.stateColor}>
                 {vm.stateLabel}
@@ -38,13 +43,15 @@ export default function ActiveFastScreen() {
             </FastingDial>
           </Animated.View>
 
-          <Box paddingHorizontal="s5" paddingTop="s4" paddingBottom="s4">
+          <Box paddingHorizontal="s5" paddingTop="s1" paddingBottom="s4">
             <Text variant="bodyLg">{vm.message}</Text>
             <Box marginTop="s6">
-              <KeyValueRow items={vm.details} />
+              <KeyValueRow items={vm.details} closed={vm.status !== "active"} />
             </Box>
           </Box>
         </ScrollView>
+
+        {vm.banner && <FastingBanner content={vm.banner} />}
 
         <Dock>
           {vm.status === "preparing" && (

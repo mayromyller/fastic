@@ -161,6 +161,18 @@ const theme = createTheme({
       lineHeight: 20,
       color: "inkMuted",
     },
+    bannerTitle: {
+      fontFamily: fonts.semiBold,
+      fontSize: 14,
+      lineHeight: 20,
+      color: "orange",
+    },
+    bannerBody: {
+      fontFamily: fonts.regular,
+      fontSize: 15,
+      lineHeight: 21,
+      color: "ground",
+    },
     label: {
       fontFamily: fonts.semiBold,
       fontSize: 13,

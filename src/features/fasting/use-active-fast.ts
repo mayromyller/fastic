@@ -1,140 +1,100 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useProtocolFindById } from "@/features/protocols/use-protocol-find-by-id";
 import { useRepository } from "@/infra/repositories/repository-context";
-import { buildNewSession, targetDurationMs } from "./new-session";
 import {
-  startFastingNotification,
   cancelFastingNotification,
+  startFastingNotification,
 } from "@/services/notificationService";
+import { screenSession, startSession, stopFast as stopSession } from "./fast-cycle";
+import { targetDurationMs } from "./new-session";
+import type { Session } from "./session";
+import { useSessionFindAll } from "./use-session-find-all";
 
 type FastStatus = "preparing" | "active" | "completed";
 
-export function useActiveFast(protocolId: string) {
+function fastStatus(session: Session | null): FastStatus {
+  if (!session) return "preparing";
+  return session.status === "active" ? "active" : "completed";
+}
+
+function fastElapsedMs(session: Session | null, now: number) {
+  if (!session) return 0;
+  if (session.status !== "active") return session.actualDurationMs ?? 0;
+  return Math.min(Math.max(now - session.startedAt, 0), session.targetDurationMs);
+}
+
+export function useActiveFast(protocolId: string, notifiedSessionId?: string) {
   const { session: sessionRepository } = useRepository();
   const protocol = useProtocolFindById(protocolId);
-  const [status, setStatus] = useState<FastStatus>("preparing");
-  const [elapsedMs, setElapsedMs] = useState(0);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [endedAt, setEndedAt] = useState<number | null>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const startTimeRef = useRef<number>(0);
+  const sessions = useSessionFindAll();
+  const [sessionId, setSessionId] = useState(
+    () => screenSession(sessionRepository, protocolId, notifiedSessionId)?.id ?? null,
+  );
+  const [openedAt, setOpenedAt] = useState(() => Date.now());
+  const [now, setNow] = useState(openedAt);
 
-  const targetMs = targetDurationMs(protocol?.fastHours);
+  const session = sessions.find((candidate) => candidate.id === sessionId) ?? null;
+  const status = fastStatus(session);
+  const targetMs = session?.targetDurationMs ?? targetDurationMs(protocol?.fastHours);
+  const elapsedMs = fastElapsedMs(session, now);
 
-  // Restaurar sessão ativa ao montar
   useEffect(() => {
-    const active = sessionRepository.findActive(protocolId);
+    if (status === "completed") return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [status]);
 
-    if (active) {
-      const { id: activeId, ...session } = active;
-      const now = Date.now();
-      const elapsed = now - session.startedAt;
-
-      startTimeRef.current = session.startedAt;
-      setSessionId(activeId);
-      setStartedAt(session.startedAt);
-
-      if (elapsed >= session.targetDurationMs) {
-        sessionRepository.save({
-          ...active,
-          endedAt: now,
-          actualDurationMs: elapsed,
-          status: "completed",
-        });
-        setStatus("completed");
-        setEndedAt(now);
-        setElapsedMs(session.targetDurationMs);
-        cancelFastingNotification();
-      } else {
-        setStatus("active");
-        setElapsedMs(elapsed);
-
-        // Repõe a notificação fixa caso o usuário a tenha dispensado com o app fechado.
-        startFastingNotification({
-          protocolId,
-          protocolLabel: protocol?.label || "Jejum",
-          startedAt: session.startedAt,
-          targetMs: session.targetDurationMs,
-        });
-
-        intervalRef.current = setInterval(() => {
-          setElapsedMs(Date.now() - session.startedAt);
-        }, 1000);
-      }
-    }
+  // Repõe a notificação fixa caso o usuário a tenha dispensado com o app fechado.
+  useEffect(() => {
+    if (session?.status !== "active") return;
+    startFastingNotification({
+      sessionId: session.id,
+      protocolId: session.protocolId,
+      protocolLabel: session.protocolLabel,
+      startedAt: session.startedAt,
+      targetMs: session.targetDurationMs,
+    });
   }, []);
 
   const startFast = () => {
     if (!protocol) return;
 
-    const now = Date.now();
-    startTimeRef.current = now;
-
-    const session = buildNewSession(protocol, now);
-
-    sessionRepository.save(session);
-    setSessionId(session.id);
-    setStartedAt(now);
-    setEndedAt(null);
-    setStatus("active");
-    setElapsedMs(0);
+    const startedAt = Date.now();
+    const started = startSession(sessionRepository, protocol, startedAt);
+    setSessionId(started.id);
+    setOpenedAt(startedAt);
+    setNow(startedAt);
 
     startFastingNotification({
-      protocolId,
-      protocolLabel: protocol.label,
-      startedAt: now,
-      targetMs,
+      sessionId: started.id,
+      protocolId: started.protocolId,
+      protocolLabel: started.protocolLabel,
+      startedAt: started.startedAt,
+      targetMs: started.targetDurationMs,
     });
-
-    intervalRef.current = setInterval(() => {
-      setElapsedMs(Date.now() - now);
-    }, 1000);
   };
 
   const stopFast = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-
-    cancelFastingNotification();
-
-    const existingSession = sessionId ? sessionRepository.findById(sessionId) : null;
-
-    if (existingSession) {
-      const now = Date.now();
-      sessionRepository.save({
-        ...existingSession,
-        endedAt: now,
-        actualDurationMs: now - existingSession.startedAt,
-        status: "completed",
-      });
-      setElapsedMs(now - existingSession.startedAt);
-      setEndedAt(now);
-    }
-
-    setStatus("completed");
+    if (!sessionId) return;
+    stopSession({
+      sessions: sessionRepository,
+      sessionId,
+      now: Date.now(),
+      cancelNotifications: cancelFastingNotification,
+    });
   };
 
-  useEffect(() => {
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, []);
-
-  const progress = Math.min(elapsedMs / targetMs, 1);
-  const remainingMs = Math.max(targetMs - elapsedMs, 0);
-
   return {
-    protocol,
+    label: session?.protocolLabel ?? protocol?.label ?? "",
     status,
-    progress,
+    progress: Math.min(elapsedMs / targetMs, 1),
     elapsedMs,
-    remainingMs,
+    remainingMs: Math.max(targetMs - elapsedMs, 0),
     targetMs,
-    startedAt,
-    endedAt,
+    startedAt: session?.startedAt ?? null,
+    endedAt: session?.endedAt ?? null,
+    now,
+    openedMs: now - openedAt,
     startFast,
     stopFast,
   };
