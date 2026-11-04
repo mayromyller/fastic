@@ -20,7 +20,9 @@ export default function RootLayout() {
   const [storeReady, setStoreReady] = useState(false);
 
   useEffect(() => {
-    initStore().then(() => setStoreReady(true));
+    initStore()
+      .then(() => setStoreReady(true))
+      .catch((error) => console.error("Não foi possível abrir o banco de dados.", error));
     requestNotificationPermission();
   }, []);
 
