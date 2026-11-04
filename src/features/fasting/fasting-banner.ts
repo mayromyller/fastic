@@ -44,6 +44,7 @@ const PHASES = [
 const TIPS = [
   "Água, café e chá sem açúcar não quebram o jejum.",
   "A fome costuma vir em ondas de 15 a 20 minutos e passa sozinha.",
+  "Os horários das fases são aproximados e variam com a última refeição e a atividade física.",
   "Se sentir tontura ou mal-estar, encerre o jejum e coma algo leve.",
 ];
 

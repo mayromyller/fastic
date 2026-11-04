@@ -42,8 +42,9 @@ describe("bannerContent", () => {
     expect(titleAt(1)).toEqual(["Dica", "Água, café e chá sem açúcar não quebram o jejum."]);
     expect(titleAt(2)?.[0]).toBe("0–4 h · Digestão");
     expect(titleAt(3)?.[1]).toContain("ondas de 15 a 20 minutos");
-    expect(titleAt(5)?.[1]).toContain("tontura ou mal-estar");
-    expect(titleAt(7)?.[1]).toContain("não quebram o jejum");
+    expect(titleAt(5)?.[1]).toContain("horários das fases são aproximados");
+    expect(titleAt(7)?.[1]).toContain("tontura ou mal-estar");
+    expect(titleAt(9)?.[1]).toContain("não quebram o jejum");
   });
 
   test("desligado nao mostra banner", () => {
