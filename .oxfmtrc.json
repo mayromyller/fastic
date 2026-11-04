@@ -9,6 +9,7 @@
     "android",
     "docs",
     "node_modules",
+    "src/assets/lottie",
     "**/*.md"
   ]
 }

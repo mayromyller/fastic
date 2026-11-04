@@ -14,3 +14,9 @@ export const timing = (ms: number) => ({
   easing: easeOut,
   reduceMotion: ReduceMotion.System,
 });
+
+export const screenAnimation = {
+  drillDown: "slide_from_right",
+  context: "fade_from_bottom",
+  reduced: "fade",
+} as const;

@@ -1,4 +1,5 @@
 import { Modal, Pressable, StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { Box, Text } from "@/theme/components";
 import { palette } from "@/theme/theme";
@@ -25,6 +26,8 @@ export function ConfirmDialog({
   onCancel,
   onConfirm,
 }: ConfirmDialogProps) {
+  const insets = useSafeAreaInsets();
+
   return (
     <Modal
       visible={visible}
@@ -37,7 +40,11 @@ export function ConfirmDialog({
       <Animated.View
         entering={FadeIn.duration(duration.base)}
         exiting={FadeOut.duration(duration.fast)}
-        style={[StyleSheet.absoluteFill, styles.scrim]}
+        style={[
+          StyleSheet.absoluteFill,
+          styles.scrim,
+          { paddingTop: insets.top, paddingBottom: insets.bottom },
+        ]}
       >
         <Pressable
           style={StyleSheet.absoluteFill}

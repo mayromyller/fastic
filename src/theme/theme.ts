@@ -19,6 +19,7 @@ export const palette = {
   windowMark: "#67917E",
   danger: "#981B44",
   scrim: "rgba(0,0,0,0.55)",
+  welcomeHero: "#FCF3EA",
 };
 
 export const fonts = {
@@ -44,6 +45,7 @@ const theme = createTheme({
     s5: 20,
     s6: 24,
     s8: 32,
+    s10: 40,
     s12: 48,
     s16: 64,
   },
@@ -73,6 +75,28 @@ const theme = createTheme({
       lineHeight: 72,
       letterSpacing: -2.16,
       color: "ink",
+    },
+    homeHero: {
+      fontFamily: fonts.displayBold,
+      fontSize: 32,
+      lineHeight: 36,
+      letterSpacing: -0.64,
+      color: "ink",
+    },
+    homeMetric: {
+      fontFamily: fonts.displayBold,
+      fontSize: 28,
+      lineHeight: 32,
+      letterSpacing: -0.56,
+      color: "ink",
+    },
+    eyebrow: {
+      fontFamily: fonts.regular,
+      fontSize: 12,
+      lineHeight: 16,
+      letterSpacing: 0.96,
+      textTransform: "uppercase",
+      color: "inkMuted",
     },
     titleXl: {
       fontFamily: fonts.displayBold,
@@ -137,6 +161,44 @@ const theme = createTheme({
       fontSize: 14,
       lineHeight: 20,
       color: "inkMuted",
+    },
+    streakHero: {
+      fontFamily: fonts.displayBold,
+      fontSize: 96,
+      lineHeight: 100,
+      letterSpacing: -2.4,
+      color: "ink",
+    },
+    headline: {
+      fontFamily: fonts.semiBold,
+      fontSize: 18,
+      lineHeight: 26,
+      color: "ink",
+    },
+    calendarDay: {
+      fontFamily: fonts.displayBold,
+      fontSize: 16,
+      lineHeight: 22,
+      color: "ink",
+    },
+    metricLabel: {
+      fontFamily: fonts.displayBold,
+      fontSize: 17,
+      lineHeight: 22,
+      color: "ink",
+    },
+    bannerTitle: {
+      fontFamily: fonts.semiBold,
+      fontSize: 13,
+      lineHeight: 20,
+      letterSpacing: 0.13,
+      color: "orange",
+    },
+    bannerBody: {
+      fontFamily: fonts.regular,
+      fontSize: 15,
+      lineHeight: 21,
+      color: "ground",
     },
     label: {
       fontFamily: fonts.semiBold,

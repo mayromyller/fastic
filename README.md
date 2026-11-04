@@ -1,40 +1,43 @@
 # Fastic
 
-App mobile de **acompanhamento de jejum intermitente** para **Android**, feito com Expo + React Native + TypeScript. Toda a interface está em português do Brasil e usa um tema escuro único (fundo quase-preto azulado com acento índigo).
+App mobile de **acompanhamento de jejum intermitente** para **Android**, feito com Expo + React Native + TypeScript. Toda a interface está em português do Brasil, com tema claro e acento laranja.
 
-O usuário escolhe um protocolo de jejum, inicia um cronômetro com anel de progresso animado e consulta o histórico de sessões com estatísticas. Todos os dados ficam salvos localmente no aparelho; não há backend nem conta de usuário.
+O usuário escolhe um protocolo de jejum, acompanha o tempo em um mostrador animado e consulta histórico, sequência e métricas. Todos os dados ficam salvos localmente no aparelho; não há backend nem conta de usuário.
 
 ## O que o app faz
 
-### 1. Escolha do protocolo (`/` → `ProtocolSelectionScreen`)
+### Início (`/` → `HomeScreen`)
 
-- Mostra uma grade 2×N com os protocolos disponíveis:
+- Saudação pelo nome, bloco **Agora** com o estado do jejum e resumo de Sequência, Histórico e Métricas.
+- Na primeira abertura, as boas-vindas (`/welcome`) pedem o nome e a permissão de notificações.
 
-  | Protocolo     | Nível                           | Jejum / Alimentação   |
-  | ------------- | ------------------------------- | --------------------- |
-  | 13:11         | Iniciante                       | 13h / 11h             |
-  | 16:8          | Intermediário (pré-selecionado) | 16h / 8h              |
-  | 18:6          | Avançado                        | 18h / 6h              |
-  | 20:4          | Guerreiro                       | 20h / 4h              |
-  | 36h           | Monge                           | 36h / —               |
-  | Personalizado | Crie o seu                      | definido pelo usuário |
+### Protocolo (`/protocol` → `ProtocolSelectionScreen`)
 
-- O card **Personalizado** abre uma folha inferior onde o usuário define as horas de jejum e de alimentação. O protocolo personalizado fica salvo.
-- Botões **Escolher Plano** (vai para a tela do cronômetro) e **Consultar Histórico**.
+- Cinco protocolos fixos e o **Personalizado**, com o padrão já selecionado. Trocar aqui vale só para hoje.
+- A folha do personalizado define as horas de jejum e de alimentação, e o protocolo fica salvo.
 
-### 2. Jejum ativo (`/jejum-ativo?protocolId=...` → `ActiveFastScreen`)
+### Jejum (`/active-fast?protocolId=...` → `ActiveFastScreen`)
 
-- Anel de progresso em SVG animado com Reanimated, com o tempo restante no centro (HH:MM:SS).
-- Três estados: **Próximo jejum** (preparação) → **Em andamento** → **Encerrado**.
-- Ao iniciar, cria uma sessão `active` no banco local e exibe uma **notificação** "Jejum em andamento" com o tempo restante, atualizada a cada 30 s.
-- Se o app for fechado e reaberto, a sessão ativa é retomada a partir do `startedAt` salvo. Se a meta já tiver sido atingida, a sessão é marcada como concluída.
-- Com um jejum em andamento, o botão voltar do Android pergunta se o usuário quer sair do app.
+- Mostrador segmentado com o tempo restante e três estados: **Próximo jejum**, **Em andamento** e **Encerrado**.
+- Banner com a fase do jejum e dicas, com o mascote animado.
+- O jejum termina sozinho na meta e nunca conta além dela, com o app aberto ou fechado. "Encerrar jejum" grava a sessão como interrompida.
+- A notificação fixa mostra o tempo restante, e o aviso "Meta atingida" abre a tela Encerrado.
 
-### 3. Histórico (`/historico` → `HistoryScreen`)
+### Histórico (`/history` → `HistoryScreen`)
 
-- Cards de estatística: **Total de Jejuns** (sessões concluídas no mês selecionado) e **Sequência Atual** (dias seguidos, até hoje, em que a meta foi batida; considera todo o histórico).
-- Filtro por ano (`YearPicker`) e por mês (pílulas em `MonthPillSelector`).
-- Lista das sessões do mês com dia ("Hoje", "Ontem", "24 de Mai"), duração, protocolo e % da meta atingida.
+- Total de jejuns e sequência do mês selecionado, calendário com meta, parcial e hoje, e lista por dia.
+
+### Sequência (`/streak` → `StreakScreen`)
+
+- Sequência atual, últimos 7 dias, recorde, marcos e histórico de sequências.
+
+### Métricas (`/metrics` → `MetricsScreen`)
+
+- Abas de 30 dias e 12 meses: horas, duração média, protocolos, dias da semana e horário de início.
+
+### Preferências (`/preferences` → `PreferencesScreen`)
+
+- Nome, protocolo padrão, frases, aviso de meta, lembrete diário e início da semana.
 
 ## Stack
 
@@ -58,8 +61,8 @@ app/                       # telas (expo-router): só renderizam, com a lógica 
 ├─ _layout.tsx             # carrega fontes, inicializa store, pede permissão de notificação,
 │                          # providers (TinyBase, Restyle, Lucide), Stack raiz e retomada do jejum
 ├─ index.tsx               # escolha do protocolo
-├─ jejum-ativo.tsx         # jejum ativo
-└─ historico.tsx           # histórico
+├─ active-fast.tsx         # jejum ativo
+└─ history.tsx           # histórico
 
 src/                       # importado sempre pelo alias @/
 ├─ features/               # só lógica (.ts), por domínio
