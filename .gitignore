@@ -46,3 +46,5 @@ modules/*/android/build/
 # instruções locais de agentes de IA
 AGENTS.md
 CLAUDE.md
+
+docs/
