@@ -73,7 +73,7 @@ export function ProtocolListItem({
             <Text variant="numeral" color={isEmptyCustom ? "inkMuted" : "ink"}>
               {label}
             </Text>
-            <Text variant="bodyStrong" color={isSelected ? "ink" : "inkMuted"}>
+            <Text variant="bodyStrong" color="inkMuted">
               {level}
             </Text>
           </Box>

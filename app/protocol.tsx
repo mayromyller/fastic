@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CustomProtocolSheet } from "@/components/screens/protocol-selection/custom-protocol-sheet";
@@ -11,16 +12,21 @@ import { Box, Text } from "@/theme/components";
 export default function ProtocolSelectionScreen() {
   const vm = useProtocolSelectionViewModel();
 
+  if (vm.activeFastRoute) return <Redirect href={vm.activeFastRoute} />;
+
   return (
     <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
       <Box flex={1} backgroundColor="ground">
-        <TopBar logo />
+        <TopBar title="Protocolo" onBack={vm.goBack} />
         <ScrollView
-          contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 20, paddingBottom: 24 }}
+          contentContainerStyle={{ paddingTop: 8, paddingHorizontal: 20, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
         >
-          <Text variant="titleXl" accessibilityRole="header">
+          <Text variant="title" accessibilityRole="header">
             Qual jejum hoje?
+          </Text>
+          <Text variant="body" color="inkMuted" marginTop="s1">
+            {vm.hint}
           </Text>
           <Box gap="s2" marginTop="s8">
             {vm.items.map((item) => (
@@ -29,8 +35,7 @@ export default function ProtocolSelectionScreen() {
           </Box>
         </ScrollView>
         <Dock divider>
-          <Button label={vm.selectLabel} onPress={vm.startFast} block />
-          <Button label="Consultar histórico" variant="ghost" onPress={vm.openHistory} block />
+          <Button label={vm.selectLabel} onPress={vm.openPreparation} block />
         </Dock>
       </Box>
 
