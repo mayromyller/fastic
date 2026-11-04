@@ -20,11 +20,11 @@ export default function StreakScreen() {
       <Box flex={1} backgroundColor="ground">
         <TopBar title="Sequência" onBack={vm.goBack} />
         <ScrollView
-          contentContainerStyle={{ paddingTop: 12, paddingHorizontal: 20, paddingBottom: 24 }}
+          contentContainerStyle={{ paddingTop: 10, paddingHorizontal: 20, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
         >
           <StreakHero value={vm.value} unit={vm.unit} flame={vm.flame} />
-          <Text variant="headline" marginTop="s4">
+          <Text variant="headline" style={{ marginTop: 18 }}>
             {vm.message.title}
           </Text>
           <Text variant="body" color="inkMuted" marginTop="s1">
