@@ -29,7 +29,13 @@
     "android",
     "ios",
     "expo-env.d.ts",
-    "node_modules"
+    "node_modules",
+    ".agents",
+    ".claude",
+    ".specs",
+    ".vscode",
+    "docs",
+    "**/*.md"
   ],
   "globals": {
     "__DEV__": "readonly"

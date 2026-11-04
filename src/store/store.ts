@@ -1,29 +1,24 @@
 import { createStore } from "tinybase";
 import { createExpoSqlitePersister } from "tinybase/persisters/persister-expo-sqlite";
 import { openDatabaseSync } from "expo-sqlite";
+import { bootStore, createLoadErrorTracker, persisterTables } from "./init-store";
 
 export const store = createStore();
 
 const db = openDatabaseSync("jejum.db");
+const loadErrors = createLoadErrorTracker();
 
-export const persister = createExpoSqlitePersister(store, db, {
-  mode: "tabular",
-  tables: {
-    load: { protocols: "protocols", sessions: "sessions" },
-    save: { protocols: "protocols", sessions: "sessions" },
+export const persister = createExpoSqlitePersister(
+  store,
+  db,
+  {
+    mode: "tabular",
+    tables: { load: persisterTables, save: persisterTables },
   },
-});
+  undefined,
+  loadErrors.onIgnoredError,
+);
 
-import { seedProtocols } from "./seed";
-
-export async function initStore() {
-  await persister.load();
-  seedProtocols(store);
-
-  const sessions = store.getTable("sessions");
-  Object.keys(sessions).forEach((id) => {
-    if (id.startsWith("test-")) store.delRow("sessions", id);
-  });
-
-  await persister.startAutoSave();
+export function initStore() {
+  return bootStore(store, persister, loadErrors);
 }
