@@ -48,6 +48,23 @@ describe("settings repository", () => {
     expect(repository.get().weekStartsOn).toBe("monday");
   });
 
+  test("linha com todas as celulas nulas devolve os padroes", () => {
+    const store = createStore();
+    const repository = createTinybaseSettingsRepository(store);
+
+    store.setRow("settings", "default", {
+      userName: null,
+      defaultProtocolId: null,
+      showFastingTips: null,
+      notifyOnGoal: null,
+      reminderEnabled: null,
+      reminderTime: null,
+      weekStartsOn: null,
+    });
+
+    expect(repository.get()).toEqual(DEFAULT_SETTINGS);
+  });
+
   test("subscribe avisa no save e para ao cancelar", () => {
     const repository = createTinybaseSettingsRepository(createStore());
     let calls = 0;

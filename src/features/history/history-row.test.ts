@@ -39,4 +39,11 @@ describe("toHistoryRow", () => {
     expect(below.statusText).toBe("50% da meta");
     expect(below.tone).toBe("below");
   });
+
+  test("interrompido na meta continua interrompido", () => {
+    const row = toHistoryRow(buildSession({ status: "interrupted" }));
+
+    expect(row.statusText).toBe("Interrompido");
+    expect(row.tone).toBe("interrupted");
+  });
 });

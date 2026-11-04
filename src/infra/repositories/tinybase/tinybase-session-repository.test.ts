@@ -57,6 +57,14 @@ describe("session repository", () => {
     expect(repository.findActive()).toEqual(active);
   });
 
+  test("findActive encontra a sessao do protocolo pedido", () => {
+    const repository = createTinybaseSessionRepository(createStore());
+    const active = buildSession({ id: "session-2", protocolId: "protocol-3" });
+    repository.save(active);
+
+    expect(repository.findActive("protocol-3")).toEqual(active);
+  });
+
   test("protocolLabel nao muda quando o personalizado muda", () => {
     const store = createStore();
     const sessions = createTinybaseSessionRepository(store);

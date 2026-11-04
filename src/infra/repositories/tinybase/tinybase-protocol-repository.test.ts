@@ -40,6 +40,17 @@ describe("protocol repository", () => {
     expect(repository.findAll()).toHaveLength(6);
   });
 
+  test("save apaga celulas que a entidade nao tem", () => {
+    const store = createStore();
+    seedProtocols(store);
+    store.setCell("protocols", "protocol-6", "obsoleta", "valor");
+    const repository = createTinybaseProtocolRepository(store);
+
+    repository.save(buildCustomProtocol(18, 6));
+
+    expect(store.hasCell("protocols", "protocol-6", "obsoleta")).toBe(false);
+  });
+
   test("subscribe avisa no save e para ao cancelar", () => {
     const repository = createSeededRepository();
     let calls = 0;
