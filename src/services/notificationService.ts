@@ -1,3 +1,4 @@
+import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { Linking, Platform } from "react-native";
 import FastingNotification from "../../modules/fasting-notification";
@@ -6,7 +7,7 @@ const GOAL_CHANNEL_ID = "fasting-goal";
 const GOAL_NOTIFICATION_ID = "fasting-goal";
 const REMINDER_CHANNEL_ID = "fasting-reminder";
 const REMINDER_NOTIFICATION_ID = "fasting-reminder";
-const ANDROID_PACKAGE = "com.mmdev11.fastic";
+const ANDROID_PACKAGE = Constants.expoConfig?.android?.package ?? "br.com.mmdev.fastic";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({

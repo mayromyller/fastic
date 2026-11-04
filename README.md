@@ -100,6 +100,6 @@ O projeto usa módulos nativos (`expo-sqlite`, `expo-notifications`, `@expo/ui`)
 
 ## Observações
 
-- Plataforma alvo: só Android (`app.config.ts` → `platforms: ["android"]`, pacote `com.mmdev11.fastic`).
+- Plataforma alvo: só Android (`app.config.ts` → `platforms: ["android"]`, pacote `br.com.mmdev.fastic`).
 - O status `interrupted` existe no schema, mas hoje o botão **Encerrar Jejum** sempre grava a sessão como `completed`. A diferença entre meta batida ou não aparece só pela % exibida no histórico.
 - Na inicialização, sessões cujo id começa com `test-` são apagadas do banco.
