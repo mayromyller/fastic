@@ -67,6 +67,29 @@ export function formatClock(ts: number): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+/** "3 de out." */
+export function formatDayMonth(ts: number): string {
+  const d = new Date(ts);
+  return `${d.getDate()} de ${MONTHS_SHORT[d.getMonth()]}`;
+}
+
+/** "10 a 18 de set.", "23 de jan. a 18 de out." */
+export function formatDayRange(startTs: number, endTs: number): string {
+  const start = new Date(startTs);
+  const end = new Date(endTs);
+  const sameMonth =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+  return `${sameMonth ? start.getDate() : formatDayMonth(startTs)} a ${formatDayMonth(endTs)}`;
+}
+
+/** "hoje", "ontem", "3 de out." */
+export function formatRelativeDay(ts: number, now = Date.now()): string {
+  const diff = daysBetween(ts, now);
+  if (diff === 0) return "hoje";
+  if (diff === 1) return "ontem";
+  return formatDayMonth(ts);
+}
+
 /** "20:30", "Ontem, 20:30", "Amanhã, 12:42", "sex., 21:00" */
 export function formatDayTime(ts: number, now = Date.now()): string {
   const diff = daysBetween(now, ts);
@@ -83,14 +106,4 @@ export function formatDayBadge(ts: number, now = Date.now()): { day: string; cap
   const d = new Date(ts);
   const caption = diff === 0 ? "hoje" : diff === 1 ? "ontem" : MONTHS_SHORT[d.getMonth()];
   return { day: String(d.getDate()), caption };
-}
-
-/** "Meta atingida", "Meta atingida · +2 h além", "73% da meta" */
-export function formatGoalStatus(actualMs: number, targetMs: number): string {
-  const ratio = actualMs / targetMs;
-  if (ratio >= 1) {
-    const extraHours = Math.floor((actualMs - targetMs) / HOUR_MS);
-    return extraHours >= 1 ? `Meta atingida · +${extraHours} h além` : "Meta atingida";
-  }
-  return `${Math.floor(ratio * 100)}% da meta`;
 }

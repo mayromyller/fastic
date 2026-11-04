@@ -7,7 +7,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: "Fastic",
   slug: "fastic",
   owner: "mmdev11",
-  version: "1.1.0",
+  version: "2.0.0",
   orientation: "portrait",
   scheme: "fastic",
   platforms: ["android"],
@@ -25,6 +25,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-router",
     "expo-sqlite",
     "expo-font",
+    "@lottiefiles/dotlottie-react-native/plugin",
     [
       "expo-splash-screen",
       {

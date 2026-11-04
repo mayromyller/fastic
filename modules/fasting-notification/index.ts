@@ -5,7 +5,7 @@ export interface OngoingNotificationOptions {
   body: string;
   /** Fim da meta (epoch ms): o cronômetro conta até aqui e a notificação some ao chegar. */
   endsAt: number;
-  /** Link aberto ao tocar na notificação, ex. fastic://jejum-ativo?protocolId=protocol-2 */
+  /** Link aberto ao tocar na notificação, ex. fastic://active-fast?protocolId=protocol-2 */
   deepLink: string;
 }
 

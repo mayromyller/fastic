@@ -2,7 +2,7 @@ import { CircleCheck, CircleX } from "lucide-react-native";
 import { Box, Text } from "@/theme/components";
 import { fonts, palette, type ColorKey } from "@/theme/theme";
 
-type SessionTone = "met" | "below" | "interrupted";
+type SessionTone = "met" | "interrupted";
 
 interface SessionListItemProps {
   day: string;
@@ -15,7 +15,6 @@ interface SessionListItemProps {
 
 const toneColor: Record<SessionTone, ColorKey> = {
   met: "orangeInk",
-  below: "inkMuted",
   interrupted: "danger",
 };
 

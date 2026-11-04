@@ -1,49 +1,30 @@
 import { describe, expect, test } from "bun:test";
-import type { Session } from "@/features/fasting/session";
+import { finishedSession } from "@/features/streak/test-sessions";
 import { toHistoryRow } from "./history-row";
 
-const HOUR_MS = 3_600_000;
+const NOW = new Date(2026, 9, 18, 18, 13).getTime();
 
-function buildSession(overrides: Partial<Session> = {}): Session {
-  return {
-    id: "session-1",
-    protocolId: "protocol-6",
-    protocolLabel: "18:6",
-    startedAt: new Date(2026, 9, 1, 20).getTime(),
-    endedAt: new Date(2026, 9, 2, 14).getTime(),
-    targetDurationMs: 18 * HOUR_MS,
-    actualDurationMs: 18 * HOUR_MS,
-    status: "completed",
-    ...overrides,
-  };
-}
-
-describe("toHistoryRow", () => {
+describe("historyRow", () => {
   test("usa a etiqueta da sessao", () => {
-    expect(toHistoryRow.length).toBe(1);
-    expect(toHistoryRow(buildSession()).protocolLabel).toBe("18:6");
+    const session = finishedSession({ end: new Date(2026, 9, 2, 14), hours: 18, label: "18:6" });
+
+    expect(toHistoryRow(session, NOW).protocolLabel).toBe("18:6");
   });
 
-  test("mantem status e tom das 3 situacoes", () => {
+  test("resultado meta atingida e interrompido", () => {
+    const met = toHistoryRow(finishedSession({ end: new Date(2026, 9, 18, 8), hours: 16 }), NOW);
     const interrupted = toHistoryRow(
-      buildSession({ status: "interrupted", actualDurationMs: 9 * HOUR_MS }),
+      finishedSession({ end: new Date(2026, 9, 18, 8), hours: 9 }),
+      NOW,
     );
-    expect(interrupted.statusText).toBe("Interrompido");
-    expect(interrupted.tone).toBe("interrupted");
 
-    const met = toHistoryRow(buildSession());
-    expect(met.statusText).toBe("Meta atingida");
-    expect(met.tone).toBe("met");
-
-    const below = toHistoryRow(buildSession({ actualDurationMs: 9 * HOUR_MS }));
-    expect(below.statusText).toBe("50% da meta");
-    expect(below.tone).toBe("below");
+    expect(met).toMatchObject({ statusText: "Meta atingida", tone: "met" });
+    expect(interrupted).toMatchObject({ statusText: "Interrompido", tone: "interrupted" });
   });
 
-  test("interrompido na meta continua interrompido", () => {
-    const row = toHistoryRow(buildSession({ status: "interrupted" }));
+  test("o dia vem do fim do jejum", () => {
+    const session = finishedSession({ end: new Date(2026, 9, 18, 1), hours: 16 });
 
-    expect(row.statusText).toBe("Interrompido");
-    expect(row.tone).toBe("interrupted");
+    expect(toHistoryRow(session, NOW)).toMatchObject({ day: "18", dayCaption: "hoje" });
   });
 });

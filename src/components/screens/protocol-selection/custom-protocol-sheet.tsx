@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { Pressable } from "react-native";
 import { Minus, Plus } from "lucide-react-native";
 import { Box, Text } from "@/theme/components";
-import { palette } from "@/theme/theme";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { Ruler } from "@/components/ui/ruler";
+import { StepperButton } from "@/components/ui/stepper-button";
 
 interface CustomProtocolSheetProps {
   visible: boolean;
@@ -13,39 +12,6 @@ interface CustomProtocolSheetProps {
   initialEatHours: number;
   onDismiss: () => void;
   onSave: (fastHours: number, eatHours: number) => void;
-}
-
-interface StepperButtonProps {
-  icon: typeof Plus;
-  label: string;
-  disabled: boolean;
-  onPress: () => void;
-}
-
-function StepperButton({ icon: Icon, label, disabled, onPress }: StepperButtonProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-    >
-      {({ pressed }) => (
-        <Box
-          width={44}
-          height={44}
-          borderRadius="md"
-          borderWidth={1.5}
-          borderColor={disabled ? "line" : "lineStrong"}
-          backgroundColor={pressed ? "surfaceRaised" : "transparent"}
-          alignItems="center"
-          justifyContent="center"
-        >
-          <Icon size={24} color={disabled ? palette.inkFaint : palette.ink} strokeWidth={1.75} />
-        </Box>
-      )}
-    </Pressable>
-  );
 }
 
 interface StepperRowProps {
