@@ -114,7 +114,7 @@ export function useActiveFastViewModel() {
     details,
     startLabel: `Começar ${protocol?.label || "jejum"}`,
     goBack,
-    openHistory: () => router.push("/historico"),
+    openHistory: () => router.push("/history"),
     startFast,
     stopFast,
     exitDialog: {

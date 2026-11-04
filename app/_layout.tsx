@@ -60,7 +60,7 @@ export default function RootLayout() {
             >
               {/* Mesmo id: o link da notificação volta para o jejum já aberto em vez de empilhar outro. */}
               <Stack.Screen
-                name="jejum-ativo"
+                name="active-fast"
                 dangerouslySingular={(_, params) => params?.protocolId as string | undefined}
               />
             </Stack>

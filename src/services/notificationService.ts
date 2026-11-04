@@ -15,7 +15,7 @@ Notifications.setNotificationHandler({
 });
 
 export const activeFastPath = (protocolId: string) =>
-  `/jejum-ativo?protocolId=${encodeURIComponent(protocolId)}`;
+  `/active-fast?protocolId=${encodeURIComponent(protocolId)}`;
 
 async function ensureGoalChannel() {
   if (Platform.OS === "android") {

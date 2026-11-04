@@ -19,7 +19,7 @@ export function useResumeActiveFast() {
   // O deep link da notificação fixa pode já ter aberto a tela: não empilha outra.
   const openActiveFast = useCallback(
     (path: string) => {
-      if (pathnameRef.current === "/jejum-ativo") return;
+      if (pathnameRef.current === "/active-fast") return;
       router.push(path as Href);
     },
     [router],

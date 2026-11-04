@@ -49,8 +49,8 @@ export function useProtocolSelectionViewModel() {
     items,
     selectLabel: `Selecionar ${protocols.find((protocol) => protocol.id === selectedId)?.label ?? ""}`,
     pressProtocol,
-    startFast: () => router.push({ pathname: "/jejum-ativo", params: { protocolId: selectedId } }),
-    openHistory: () => router.push("/historico"),
+    startFast: () => router.push({ pathname: "/active-fast", params: { protocolId: selectedId } }),
+    openHistory: () => router.push("/history"),
     customSheet: {
       visible: customSheetVisible,
       initialFastHours: custom?.fastHours || DEFAULT_CUSTOM_FAST_HOURS,
