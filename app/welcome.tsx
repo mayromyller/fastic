@@ -21,13 +21,13 @@ export default function WelcomeScreen() {
       style={{ paddingTop: vm.insets.top, paddingBottom: vm.insets.bottom }}
     >
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <WelcomeHero height={vm.heroHeight} />
         <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{ paddingTop: 28, paddingHorizontal: 20, paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <WelcomeHero height={vm.heroHeight} />
           <Box
             flex={1}
             backgroundColor="ground"
