@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CustomProtocolSheet } from "@/components/screens/protocol-selection/custom-protocol-sheet";
@@ -6,10 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Dock } from "@/components/ui/dock";
 import { TopBar } from "@/components/ui/top-bar";
 import { useProtocolSelectionViewModel } from "@/features/protocols/use-protocol-selection-view-model";
+import { useWelcomeGate } from "@/features/settings/use-welcome-gate";
 import { Box, Text } from "@/theme/components";
 
 export default function ProtocolSelectionScreen() {
   const vm = useProtocolSelectionViewModel();
+  const welcomeRoute = useWelcomeGate();
+
+  if (welcomeRoute) return <Redirect href={welcomeRoute} />;
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>

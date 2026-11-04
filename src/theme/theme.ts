@@ -19,6 +19,7 @@ export const palette = {
   windowMark: "#67917E",
   danger: "#981B44",
   scrim: "rgba(0,0,0,0.55)",
+  welcomeHero: "#FCF3EA",
 };
 
 export const fonts = {

@@ -3,11 +3,11 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { LucideProvider } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { ResumeActiveFast } from "@/components/ui/resume-active-fast";
 import { RepositoryProvider } from "@/infra/repositories/repository-provider";
-import { requestNotificationPermission } from "@/services/notificationService";
 import { initStore, store } from "@/store/store";
 import { useCustomFonts } from "@/theme/fonts";
 import theme, { palette } from "@/theme/theme";
@@ -23,7 +23,6 @@ export default function RootLayout() {
     initStore()
       .then(() => setStoreReady(true))
       .catch((error) => console.error("Não foi possível abrir o banco de dados.", error));
-    requestNotificationPermission();
   }, []);
 
   // Carregamento: continua o splash nativo laranja com o lockup branco.
@@ -40,7 +39,7 @@ export default function RootLayout() {
       >
         <StatusBar style="light" />
         <BrandLogo variant="white" height={44} />
-        <ActivityIndicator color={palette.onOrange} size="large" accessibilityLabel="Carregando" />
+        <LoadingSpinner />
       </View>
     );
   }
