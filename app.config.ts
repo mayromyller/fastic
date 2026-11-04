@@ -2,18 +2,24 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
 
 const BRAND_COLOR = "#F25914";
 
+const IS_PREVIEW = process.env.APP_VARIANT === "preview";
+
+const APP_NAME = IS_PREVIEW ? "Fastic Preview" : "Fastic";
+
+const ANDROID_PACKAGE = IS_PREVIEW ? "br.com.mmdev.fastic.preview" : "br.com.mmdev.fastic";
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "Fastic",
+  name: APP_NAME,
   slug: "fastic",
   owner: "mmdev11",
-  version: "2.0.0",
+  version: "2.1.0",
   orientation: "portrait",
   scheme: "fastic",
   platforms: ["android"],
   icon: "./assets/icon.png",
   android: {
-    package: "com.mmdev11.fastic",
+    package: ANDROID_PACKAGE,
     adaptiveIcon: {
       foregroundImage: "./assets/android-icon-foreground.png",
       backgroundImage: "./assets/android-icon-background.png",
