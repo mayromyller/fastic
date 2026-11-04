@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    ".agents",
+    ".claude",
+    ".expo",
+    ".specs",
+    ".vscode",
+    "android",
+    "docs",
+    "node_modules",
+    "**/*.md"
+  ]
+}
