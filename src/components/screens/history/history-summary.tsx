@@ -23,7 +23,7 @@ export function HistorySummary({
       flexDirection="row"
       alignItems="flex-end"
       paddingTop="s2"
-      paddingBottom="s6"
+      style={{ paddingBottom: 22 }}
       borderBottomWidth={1}
       borderBottomColor="line"
     >
@@ -32,7 +32,7 @@ export function HistorySummary({
           <Text variant="summary" numberOfLines={1} adjustsFontSizeToFit>
             {total}
           </Text>
-          <Text variant="caption" fontSize={15} marginTop="s1" numberOfLines={1}>
+          <Text variant="caption" marginTop="s1" numberOfLines={1}>
             Total de jejuns
           </Text>
         </Box>
@@ -51,7 +51,7 @@ export function HistorySummary({
             accessibilityLabel="Abrir sequência"
           >
             <Box flexDirection="row" alignItems="center" gap="s1" marginTop="s1">
-              <Text variant="caption" fontSize={15} numberOfLines={1}>
+              <Text variant="caption" numberOfLines={1}>
                 {streakLabel}
               </Text>
               <ChevronRight size={16} color={palette.inkMuted} strokeWidth={1.75} />
@@ -61,7 +61,7 @@ export function HistorySummary({
       </Box>
       <Image
         source={require("@/assets/images/mascot/mascot-thinking.png")}
-        style={{ width: 96, height: 96, marginRight: -6 }}
+        style={{ width: 96, height: 96, marginRight: -6, marginBottom: -10 }}
       />
     </Box>
   );

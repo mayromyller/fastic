@@ -44,7 +44,9 @@ export default function ActiveFastScreen() {
           </Animated.View>
 
           <Box paddingHorizontal="s5" paddingTop="s1" paddingBottom="s4">
-            <Text variant="bodyLg">{vm.message}</Text>
+            <Text variant="bodyLg" textBreakStrategy="balanced">
+              {vm.message}
+            </Text>
             <Box marginTop="s6">
               <KeyValueRow items={vm.details} closed={vm.status !== "active"} />
             </Box>

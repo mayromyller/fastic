@@ -15,23 +15,23 @@ export default function WelcomeScreen() {
   }, [vm.keyboardOpen]);
 
   return (
-    <Box
-      flex={1}
-      backgroundColor="welcomeHero"
-      style={{ paddingTop: vm.insets.top, paddingBottom: vm.insets.bottom }}
-    >
+    <Box flex={1} backgroundColor="ground" style={{ paddingBottom: vm.insets.bottom }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <WelcomeHero height={vm.heroHeight} />
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ paddingTop: 28, paddingHorizontal: 20, paddingBottom: 24 }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+        <Box backgroundColor="welcomeHero" style={{ paddingTop: vm.insets.top }}>
+          <WelcomeHero height={vm.heroHeight} />
+        </Box>
+        <Box
+          flex={1}
+          backgroundColor="ground"
+          overflow="hidden"
+          style={{ marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}
         >
-          <Box
-            flex={1}
-            backgroundColor="ground"
-            style={{ marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}
+          <ScrollView
+            ref={scrollRef}
+            style={{ flex: 1 }}
+            contentContainerStyle={{ paddingTop: 28, paddingHorizontal: 20, paddingBottom: 24 }}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
           >
             <Text variant="titleXl" accessibilityRole="header">
               Boas-vindas ao Fastic
@@ -53,10 +53,10 @@ export default function WelcomeScreen() {
               returnKeyType="done"
               maxLength={vm.maxLength}
             />
+          </ScrollView>
+          <Box paddingHorizontal="s5" paddingTop="s3" paddingBottom="s4">
+            <Button label="Continuar" onPress={vm.submit} disabled={!vm.canContinue} block />
           </Box>
-        </ScrollView>
-        <Box paddingHorizontal="s5" paddingTop="s3" paddingBottom="s4">
-          <Button label="Continuar" onPress={vm.submit} disabled={!vm.canContinue} block />
         </Box>
       </KeyboardAvoidingView>
     </Box>

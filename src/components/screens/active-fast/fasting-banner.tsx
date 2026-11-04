@@ -14,10 +14,10 @@ export function FastingBanner({ content }: FastingBannerProps) {
 
   if (content.kind === "entrance") {
     return (
-      <Box paddingHorizontal="s4" accessibilityLabel="Mascote do Fastic acenando">
+      <Box paddingHorizontal="s5" accessibilityLabel="Mascote do Fastic acenando">
         <DotLottie
           source={require("@/assets/lottie/mascot-waving.lottie")}
-          style={{ width: 144, height: 144 }}
+          style={{ width: 150, height: 150 }}
           autoplay={!reduceMotion}
           loop
         />

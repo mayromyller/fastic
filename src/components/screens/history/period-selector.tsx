@@ -99,7 +99,7 @@ export function PeriodSelector({
           onPress={onNext}
         />
       </Box>
-      <Text variant="caption" textAlign="center" fontSize={15}>
+      <Text variant="caption" textAlign="center">
         {summary}
       </Text>
     </Box>

@@ -13,10 +13,10 @@ export function NowBlock({ label, title, subtitle, progress }: NowBlockProps) {
       <Text variant="label" color={progress === null ? "inkMuted" : "orangeInk"}>
         {label}
       </Text>
-      <Text variant="homeHero" marginTop="s1">
+      <Text variant="homeHero" style={{ marginTop: 5 }}>
         {title}
       </Text>
-      <Text variant="body" color="inkMuted" marginTop="s1">
+      <Text variant="body" color="inkMuted" style={{ marginTop: 3 }}>
         {subtitle}
       </Text>
       {progress !== null && (

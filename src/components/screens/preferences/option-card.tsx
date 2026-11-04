@@ -19,14 +19,18 @@ export function OptionCard({ title, caption, selected, onPress }: OptionCardProp
       <Box
         minHeight={caption ? 64 : 48}
         justifyContent="center"
-        paddingVertical="s2"
         borderRadius="md"
         borderWidth={selected ? 2 : 1}
         borderColor={selected ? "orange" : "line"}
         backgroundColor={selected ? "orangeTint" : "surface"}
-        style={{ paddingHorizontal: selected ? 9 : 10 }}
+        style={{ paddingHorizontal: selected ? 9 : 10, paddingVertical: 7 }}
       >
-        <Text variant={caption ? "numeral" : "bodyStrong"} numberOfLines={1}>
+        <Text
+          variant={caption ? "numeral" : "bodyStrong"}
+          fontSize={caption ? 20 : 16}
+          lineHeight={caption ? 26 : 24}
+          numberOfLines={1}
+        >
           {title}
         </Text>
         {caption && (

@@ -24,7 +24,9 @@ function GridLine({ ratio, label }: { ratio: number; label: string }) {
       style={{ bottom: ratio * CHART_HEIGHT }}
     >
       <Box position="absolute" right={0} bottom={2}>
-        <Text variant="caption">{label}</Text>
+        <Text variant="caption" fontSize={12} lineHeight={16}>
+          {label}
+        </Text>
       </Box>
     </Box>
   );
@@ -106,7 +108,9 @@ export function HoursChart({ bars, axis, scale, legend, goalLine }: HoursChartPr
             alignItems="center"
             style={{ left: `${label.position * 100}%`, marginLeft: -14 }}
           >
-            <Text variant="caption">{label.text}</Text>
+            <Text variant="caption" fontSize={12} lineHeight={16}>
+              {label.text}
+            </Text>
           </Box>
         ))}
       </Box>

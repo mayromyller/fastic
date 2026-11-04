@@ -50,6 +50,13 @@ export function BottomSheet({ visible, onDismiss, title, caption, children }: Bo
         containerColor={palette.surface}
         scrimColor={palette.scrim}
       >
+        <ModalBottomSheet.DragHandle>
+          <RNHostView matchContents>
+            <Box width={width} height={32} alignItems="center" style={{ paddingTop: 9 }}>
+              <Box width={36} height={4} borderRadius="full" backgroundColor="lineStrong" />
+            </Box>
+          </RNHostView>
+        </ModalBottomSheet.DragHandle>
         <Column modifiers={[padding(SIDE_PADDING, 0, SIDE_PADDING, 0)]}>
           <RNHostView matchContents>
             {/* Com matchContents o RN mede pelo conteúdo: a largura fixa faz as linhas ocuparem a folha toda. */}

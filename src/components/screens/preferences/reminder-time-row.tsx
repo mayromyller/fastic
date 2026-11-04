@@ -18,7 +18,7 @@ export function ReminderTimeRow({ time, onEarlier, onLater }: ReminderTimeRowPro
       borderBottomWidth={1}
       borderBottomColor="line"
     >
-      <Text variant="barTitle">Horário do lembrete</Text>
+      <Text variant="bodyStrong">Horário do lembrete</Text>
       <Box flexDirection="row" alignItems="center" gap="s2">
         <StepperButton icon={Minus} label="30 minutos antes" onPress={onEarlier} />
         <Box minWidth={72} alignItems="center">

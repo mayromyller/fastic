@@ -51,9 +51,7 @@ export function SummaryCard({
       style={animatedStyle}
     >
       <Box
-        gap="s2"
-        paddingVertical="s3"
-        style={{ paddingHorizontal: 14 }}
+        style={{ gap: 7, paddingVertical: 11, paddingHorizontal: 14 }}
         borderRadius="md"
         backgroundColor="surface"
         borderWidth={1}
@@ -75,8 +73,8 @@ export function SummaryCard({
           </Text>
           <ChevronRight size={20} color={palette.inkMuted} strokeWidth={1.75} />
         </Box>
-        <Box flexDirection="row" alignItems="flex-end" justifyContent="space-between" gap="s4">
-          <Box flex={1} style={{ gap: 2 }}>
+        <Box flexDirection="row" alignItems="flex-end" justifyContent="space-between" gap="s2">
+          <Box flex={1} style={{ gap: 3 }}>
             <Box flexDirection="row" alignItems="baseline" flexWrap="wrap" style={{ gap: 6 }}>
               <Text variant="homeMetric" numberOfLines={1}>
                 {value}

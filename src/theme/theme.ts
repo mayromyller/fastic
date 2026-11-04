@@ -170,21 +170,22 @@ const theme = createTheme({
       color: "ink",
     },
     headline: {
-      fontFamily: fonts.bold,
+      fontFamily: fonts.semiBold,
       fontSize: 18,
       lineHeight: 26,
       color: "ink",
     },
     calendarDay: {
-      fontFamily: fonts.displaySemiBold,
+      fontFamily: fonts.displayBold,
       fontSize: 16,
       lineHeight: 22,
       color: "ink",
     },
     bannerTitle: {
       fontFamily: fonts.semiBold,
-      fontSize: 14,
+      fontSize: 13,
       lineHeight: 20,
+      letterSpacing: 0.13,
       color: "orange",
     },
     bannerBody: {

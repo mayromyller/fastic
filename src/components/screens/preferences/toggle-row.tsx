@@ -19,8 +19,8 @@ export function ToggleRow({ title, caption, value, onChange }: ToggleRowProps) {
       borderBottomColor="line"
     >
       <Box flex={1}>
-        <Text variant="barTitle">{title}</Text>
-        <Text variant="body" fontSize={15} lineHeight={20} color="inkMuted" marginTop="s1">
+        <Text variant="bodyStrong">{title}</Text>
+        <Text variant="caption" style={{ marginTop: 1 }}>
           {caption}
         </Text>
       </Box>

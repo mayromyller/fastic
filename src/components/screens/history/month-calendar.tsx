@@ -103,7 +103,7 @@ function LegendItem({ label, swatch }: { label: string; swatch: React.ReactNode 
 export function MonthCalendar({ weekdays, weeks, selectedDay, onPressDay }: MonthCalendarProps) {
   return (
     <Box>
-      <Box flexDirection="row" marginTop="s4" marginBottom="s3" style={{ gap: CELL_GAP }}>
+      <Box flexDirection="row" style={{ gap: CELL_GAP, marginTop: 15, marginBottom: 10 }}>
         {weekdays.map((letter, index) => (
           <Box key={`${letter}-${index}`} flex={1} alignItems="center">
             <Text variant="label" color="inkMuted">

@@ -70,7 +70,7 @@ export function TrendChart({ points, maxHours, goalHours }: TrendChartProps) {
       </Svg>
       <Box flexDirection="row" justifyContent="space-between" marginTop="s4">
         {AXIS.map((label) => (
-          <Text key={label} variant="caption">
+          <Text key={label} variant="caption" fontSize={12} lineHeight={16}>
             {label}
           </Text>
         ))}

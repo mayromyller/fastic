@@ -10,10 +10,8 @@ export function InfoRow({ label, value }: { label: string; value: string }) {
       borderBottomWidth={1}
       borderBottomColor="line"
     >
-      <Text variant="barTitle">{label}</Text>
-      <Text variant="body" color="inkMuted">
-        {value}
-      </Text>
+      <Text variant="bodyStrong">{label}</Text>
+      <Text variant="caption">{value}</Text>
     </Box>
   );
 }

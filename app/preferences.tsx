@@ -24,12 +24,12 @@ export default function PreferencesScreen() {
       <Box flex={1} backgroundColor="ground">
         <TopBar title="Preferências" onBack={vm.goBack} />
         <ScrollView
-          contentContainerStyle={{ paddingTop: 12, paddingHorizontal: 20, paddingBottom: 8 }}
+          contentContainerStyle={{ paddingTop: 13, paddingHorizontal: 20, paddingBottom: 8 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
           <PreferenceSection title="Perfil">
-            <Text variant="barTitle" marginTop="s4" marginBottom="s2">
+            <Text variant="bodyStrong" marginBottom="s2" style={{ marginTop: 14 }}>
               Como você quer ser chamado?
             </Text>
             <TextField
@@ -50,10 +50,10 @@ export default function PreferencesScreen() {
           </PreferenceSection>
 
           <PreferenceSection title="Jejum">
-            <Text variant="barTitle" marginTop="s4">
+            <Text variant="bodyStrong" style={{ marginTop: 14 }}>
               Protocolo padrão
             </Text>
-            <Text variant="body" fontSize={15} lineHeight={20} color="inkMuted" marginTop="s1">
+            <Text variant="caption" style={{ marginTop: 3 }}>
               Já vem selecionado quando você abre o app.
             </Text>
             <Box
@@ -106,7 +106,7 @@ export default function PreferencesScreen() {
           </PreferenceSection>
 
           <PreferenceSection title="Calendário">
-            <Text variant="barTitle" marginTop="s4" marginBottom="s3">
+            <Text variant="bodyStrong" marginTop="s4" marginBottom="s3">
               A semana começa em
             </Text>
             <Box flexDirection="row" gap="s2">

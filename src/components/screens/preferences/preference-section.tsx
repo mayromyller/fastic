@@ -8,7 +8,7 @@ interface PreferenceSectionProps {
 
 export function PreferenceSection({ title, children }: PreferenceSectionProps) {
   return (
-    <Box marginBottom="s12">
+    <Box style={{ marginBottom: 46 }}>
       <Text variant="bannerTitle" color="inkMuted" accessibilityRole="header">
         {title}
       </Text>

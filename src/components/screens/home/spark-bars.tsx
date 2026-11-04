@@ -17,8 +17,8 @@ export function SparkBars({ bars }: SparkBarsProps) {
         <Box
           key={index}
           width={5}
-          height={40 * scale}
-          style={{ borderRadius: 2 }}
+          height={empty ? 5 : 40 * scale}
+          style={{ borderRadius: empty ? 1 : 2 }}
           backgroundColor={empty ? "lineStrong" : "orange"}
         />
       ))}

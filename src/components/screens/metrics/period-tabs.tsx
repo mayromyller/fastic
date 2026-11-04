@@ -41,7 +41,7 @@ export function PeriodTabs({ period, onSelect }: PeriodTabsProps) {
               alignItems="center"
               justifyContent="center"
             >
-              <Text variant="barTitle" color={selected ? "ink" : "inkMuted"}>
+              <Text variant="bodyStrong" color={selected ? "ink" : "inkMuted"}>
                 {tab.label}
               </Text>
             </Box>

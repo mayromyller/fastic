@@ -17,7 +17,7 @@ export function HowItWorks({ rules }: { rules: string[] }) {
             borderBottomColor="line"
           >
             <Box width={16}>
-              <Text variant="homeMetric" color="orangeInk">
+              <Text variant="numeral" color="orangeInk">
                 {index + 1}
               </Text>
             </Box>

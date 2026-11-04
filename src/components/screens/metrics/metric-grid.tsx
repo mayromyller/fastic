@@ -6,12 +6,12 @@ function Metric({ value, unit, label }: { value: string; unit?: string; label: s
       <Box flexDirection="row" alignItems="baseline" gap="s1">
         <Text variant="numeralLg">{value}</Text>
         {unit !== undefined && (
-          <Text variant="barTitle" color="inkMuted">
+          <Text variant="bodyStrong" color="inkMuted">
             {unit}
           </Text>
         )}
       </Box>
-      <Text variant="caption" fontSize={15} marginTop="s1">
+      <Text variant="caption" style={{ marginTop: 2 }}>
         {label}
       </Text>
     </Box>
@@ -35,11 +35,21 @@ export function MetricGrid({
 }: MetricGridProps) {
   return (
     <Box marginTop="s6" borderTopWidth={1} borderTopColor="line">
-      <Box flexDirection="row" paddingVertical="s4" borderBottomWidth={1} borderBottomColor="line">
+      <Box
+        flexDirection="row"
+        borderBottomWidth={1}
+        borderBottomColor="line"
+        style={{ paddingVertical: 15 }}
+      >
         <Metric value={fasts} label="Jejuns no período" />
         <Metric value={hours} unit="h" label="Em jejum" />
       </Box>
-      <Box flexDirection="row" paddingVertical="s4" borderBottomWidth={1} borderBottomColor="line">
+      <Box
+        flexDirection="row"
+        borderBottomWidth={1}
+        borderBottomColor="line"
+        style={{ paddingVertical: 15 }}
+      >
         <Metric value={averageValue} unit={averageUnit} label="Média por jejum" />
         <Metric value={goalPercent} unit="%" label="Com meta atingida" />
       </Box>

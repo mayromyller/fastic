@@ -9,11 +9,11 @@ interface MetricSectionProps {
 
 export function MetricSection({ title, headline, children }: MetricSectionProps) {
   return (
-    <Box marginTop="s10">
+    <Box style={{ marginTop: 38 }}>
       <Text variant="bannerTitle" color="inkMuted" accessibilityRole="header">
         {title}
       </Text>
-      <Text variant="headline" fontSize={17} lineHeight={24} marginTop="s2">
+      <Text variant="bodyStrong" style={{ marginTop: 6 }}>
         {headline}
       </Text>
       {children}

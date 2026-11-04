@@ -90,10 +90,10 @@ function MilestoneRow({ item, current }: { item: MilestoneItem; current: number 
         <Icon size={26} color={style.icon} strokeWidth={1.75} />
       </Box>
       <Box flex={1}>
-        <Text variant="barTitle" color={style.name}>
+        <Text variant="bodyStrong" color={style.name}>
           {item.name}
         </Text>
-        <Text variant="body" fontSize={15} color={style.caption}>
+        <Text variant="caption" lineHeight={24} color={style.caption}>
           {item.caption}
         </Text>
         {item.state === "next" && (
@@ -103,10 +103,10 @@ function MilestoneRow({ item, current }: { item: MilestoneItem; current: number 
         )}
       </Box>
       <Box alignItems="flex-end">
-        <Text variant="homeMetric" color={style.number}>
+        <Text variant="homeMetric" fontSize={24} lineHeight={28} color={style.number}>
           {item.days}
         </Text>
-        <Text variant="caption" fontFamily={fonts.medium}>
+        <Text variant="caption" fontSize={13} fontFamily={fonts.medium}>
           dias
         </Text>
       </Box>

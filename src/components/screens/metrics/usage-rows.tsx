@@ -14,11 +14,11 @@ interface UsageRowsProps {
 
 export function UsageRows({ rows, labelWidth = 60 }: UsageRowsProps) {
   return (
-    <Box gap="s4" marginTop="s5">
+    <Box gap="s2" marginTop="s5">
       {rows.map((row) => (
         <Box key={row.label} flexDirection="row" alignItems="center" gap="s4">
           <Box width={labelWidth}>
-            <Text variant="numeral" numberOfLines={1}>
+            <Text variant="numeral" fontSize={20} lineHeight={26} numberOfLines={1}>
               {row.label}
             </Text>
           </Box>
@@ -31,9 +31,7 @@ export function UsageRows({ rows, labelWidth = 60 }: UsageRowsProps) {
             />
           </Box>
           <Box minWidth={60} alignItems="flex-end">
-            <Text variant="caption" fontSize={15}>
-              {row.value}
-            </Text>
+            <Text variant="caption">{row.value}</Text>
           </Box>
         </Box>
       ))}

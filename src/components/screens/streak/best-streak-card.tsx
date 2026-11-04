@@ -39,7 +39,7 @@ export function BestStreakCard({
       <Box marginTop="s3" marginBottom="s2">
         <SegmentBar filled={filled} total={total} />
       </Box>
-      <Text variant="bodyStrong" fontSize={15} lineHeight={20}>
+      <Text variant="bodyStrong" fontSize={14} lineHeight={20}>
         {message}
       </Text>
     </Box>

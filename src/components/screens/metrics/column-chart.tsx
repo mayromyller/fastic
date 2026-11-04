@@ -29,7 +29,7 @@ export function ColumnChart({ columns }: ColumnChartProps) {
               borderBottomRightRadius: 2,
             }}
           />
-          <Text variant="caption" marginTop="s2">
+          <Text variant="caption" fontSize={12} lineHeight={16} marginTop="s2">
             {column.label}
           </Text>
         </Box>
