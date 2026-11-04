@@ -27,7 +27,7 @@ export const monthIndexOf = (ts: number) => {
   return date.getFullYear() * 12 + date.getMonth();
 };
 
-const monthIndexOfDay = (day: number) => {
+export const monthIndexOfDay = (day: number) => {
   const date = new Date(day * DAY_MS);
   return date.getUTCFullYear() * 12 + date.getUTCMonth();
 };

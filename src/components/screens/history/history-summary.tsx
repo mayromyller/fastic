@@ -7,6 +7,7 @@ interface HistorySummaryProps {
   total: string;
   streakValue: string;
   streakUnit: string;
+  streakLabel: string;
   onOpenStreak?: () => void;
 }
 
@@ -14,6 +15,7 @@ export function HistorySummary({
   total,
   streakValue,
   streakUnit,
+  streakLabel,
   onOpenStreak,
 }: HistorySummaryProps) {
   return (
@@ -50,7 +52,7 @@ export function HistorySummary({
           >
             <Box flexDirection="row" alignItems="center" gap="s1" marginTop="s1">
               <Text variant="caption" fontSize={15} numberOfLines={1}>
-                Sequência atual
+                {streakLabel}
               </Text>
               <ChevronRight size={16} color={palette.inkMuted} strokeWidth={1.75} />
             </Box>

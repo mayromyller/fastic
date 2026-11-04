@@ -28,6 +28,7 @@ export default function HistoryScreen() {
                 total={vm.total}
                 streakValue={vm.streakValue}
                 streakUnit={vm.streakUnit}
+                streakLabel={vm.streakLabel}
               />
               <PeriodSelector
                 monthName={vm.monthName}

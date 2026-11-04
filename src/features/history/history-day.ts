@@ -1,18 +1,30 @@
 import type { Session } from "@/features/fasting/session";
 import {
   creditedDays,
+  DAY_MS,
   dayNumber,
+  goalDays,
   isCompleteSession,
   isFinishedSession,
   sessionDay,
 } from "@/features/streak/session-days";
+import { currentStreak, streakRuns } from "@/features/streak/streak";
 import { formatRelativeDay, sentenceCase } from "@/utils/format";
-import { monthIndexOf } from "./month-calendar";
+import { monthIndexOf, monthIndexOfDay } from "./month-calendar";
 
-const DAY_MS = 86_400_000;
+export function monthFasts(sessions: Session[], monthIndex: number) {
+  return sessions
+    .filter(isFinishedSession)
+    .filter((session) => monthIndexOfDay(sessionDay(session) as number) === monthIndex).length;
+}
 
-export function totalFasts(sessions: Session[]) {
-  return sessions.filter(isFinishedSession).length;
+export function monthStreak(sessions: Session[], monthIndex: number, now: number) {
+  if (monthIndex === monthIndexOf(now)) {
+    return { value: currentStreak(sessions, now), label: "Sequência atual" };
+  }
+  const days = [...goalDays(sessions)].filter((day) => monthIndexOfDay(day) === monthIndex);
+  const longest = streakRuns(new Set(days)).reduce((best, run) => Math.max(best, run.length), 0);
+  return { value: longest, label: "Melhor do mês" };
 }
 
 function coversDay(session: Session, day: number) {
@@ -29,17 +41,12 @@ export function daySessions(sessions: Session[], day: number) {
     .sort((a, b) => (b.endedAt as number) - (a.endedAt as number));
 }
 
-function monthOfDay(day: number) {
-  const date = new Date(day * DAY_MS);
-  return date.getUTCFullYear() * 12 + date.getUTCMonth();
-}
-
 export function defaultDay(sessions: Session[], monthIndex: number, now: number) {
   if (monthIndexOf(now) === monthIndex) return dayNumber(now);
   const days = sessions
     .filter(isFinishedSession)
     .map((session) => sessionDay(session) as number)
-    .filter((day) => monthOfDay(day) === monthIndex);
+    .filter((day) => monthIndexOfDay(day) === monthIndex);
   return days.length ? Math.max(...days) : null;
 }
 

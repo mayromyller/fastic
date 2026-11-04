@@ -3,9 +3,16 @@ import { useRouter } from "expo-router";
 import { useCurrentTime } from "@/features/fasting/use-current-time";
 import { useSessionFindAll } from "@/features/fasting/use-session-find-all";
 import { useSettingsGet } from "@/features/settings/use-settings-get";
-import { currentStreak, dayUnit } from "@/features/streak/streak";
+import { dayUnit } from "@/features/streak/streak";
 import { MONTHS_LONG } from "@/utils/format";
-import { dayTitle, daySessions, defaultDay, emptyDayText, totalFasts } from "./history-day";
+import {
+  dayTitle,
+  daySessions,
+  defaultDay,
+  emptyDayText,
+  monthFasts,
+  monthStreak,
+} from "./history-day";
 import { toHistoryRow } from "./history-row";
 import {
   monthCalendar,
@@ -30,7 +37,7 @@ export function useHistoryViewModel() {
 
   const months = useMemo(() => sessionMonths(sessions), [sessions]);
   const year = yearOfMonth(monthIndex);
-  const streak = currentStreak(sessions, now);
+  const streak = monthStreak(sessions, monthIndex, now);
   const calendar = monthCalendar(sessions, monthIndex, weekStartsOn, now);
   const navigation = monthNavigation(sessions, monthIndex, now);
 
@@ -44,9 +51,10 @@ export function useHistoryViewModel() {
 
   return {
     goBack: () => router.back(),
-    total: String(totalFasts(sessions)),
-    streakValue: String(streak),
-    streakUnit: dayUnit(streak),
+    total: String(monthFasts(sessions, monthIndex)),
+    streakValue: String(streak.value),
+    streakUnit: dayUnit(streak.value),
+    streakLabel: streak.label,
     monthName: MONTHS_LONG[monthOfMonth(monthIndex)],
     year: String(year),
     calendarSummary: calendar.summary,
