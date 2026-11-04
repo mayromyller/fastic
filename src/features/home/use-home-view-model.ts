@@ -43,5 +43,6 @@ export function useHomeViewModel() {
     pressCta: () => router.push(cta.href),
     openHistory: () => router.push("/history"),
     openStreak: () => router.push("/streak"),
+    openMetrics: () => router.push("/metrics"),
   };
 }

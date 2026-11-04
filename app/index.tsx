@@ -67,6 +67,7 @@ export default function HomeScreen() {
               value={vm.metricsCard.value}
               unit="dias"
               caption={vm.metricsCard.caption}
+              onPress={vm.openMetrics}
             >
               <SparkBars bars={vm.metricsCard.bars} />
             </SummaryCard>
