@@ -26,7 +26,7 @@ export default function HomeScreen() {
           contentContainerStyle={{ paddingTop: 12, paddingHorizontal: 20, paddingBottom: 12 }}
           showsVerticalScrollIndicator={false}
         >
-          <HomeHeader greeting={vm.greeting} />
+          <HomeHeader greeting={vm.greeting} onOpenPreferences={vm.openPreferences} />
           <NowBlock {...vm.hero} />
           <Text variant="label" color="inkMuted" marginTop="s5">
             Seu resumo

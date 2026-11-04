@@ -44,5 +44,6 @@ export function useHomeViewModel() {
     openHistory: () => router.push("/history"),
     openStreak: () => router.push("/streak"),
     openMetrics: () => router.push("/metrics"),
+    openPreferences: () => router.push("/preferences"),
   };
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useProtocolFindById } from "@/features/protocols/use-protocol-find-by-id";
+import { goalNotifyAt } from "@/features/settings/preferences";
+import { useSettingsGet } from "@/features/settings/use-settings-get";
 import { useRepository } from "@/infra/repositories/repository-context";
 import {
   cancelFastingNotification,
@@ -27,6 +29,7 @@ export function useActiveFast(protocolId: string, notifiedSessionId?: string) {
   const { session: sessionRepository } = useRepository();
   const protocol = useProtocolFindById(protocolId);
   const sessions = useSessionFindAll();
+  const { notifyOnGoal } = useSettingsGet();
   const [sessionId, setSessionId] = useState(
     () => screenSession(sessionRepository, protocolId, notifiedSessionId)?.id ?? null,
   );
@@ -53,6 +56,7 @@ export function useActiveFast(protocolId: string, notifiedSessionId?: string) {
       protocolLabel: session.protocolLabel,
       startedAt: session.startedAt,
       targetMs: session.targetDurationMs,
+      goalAt: goalNotifyAt(notifyOnGoal, session.startedAt + session.targetDurationMs, Date.now()),
     });
   }, []);
 
@@ -71,6 +75,7 @@ export function useActiveFast(protocolId: string, notifiedSessionId?: string) {
       protocolLabel: started.protocolLabel,
       startedAt: started.startedAt,
       targetMs: started.targetDurationMs,
+      goalAt: goalNotifyAt(notifyOnGoal, started.startedAt + started.targetDurationMs, startedAt),
     });
   };
 

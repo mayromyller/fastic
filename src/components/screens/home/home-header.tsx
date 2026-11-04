@@ -5,9 +5,10 @@ import { palette } from "@/theme/theme";
 
 interface HomeHeaderProps {
   greeting: string;
+  onOpenPreferences: () => void;
 }
 
-export function HomeHeader({ greeting }: HomeHeaderProps) {
+export function HomeHeader({ greeting, onOpenPreferences }: HomeHeaderProps) {
   return (
     <Box
       flexDirection="row"
@@ -24,7 +25,11 @@ export function HomeHeader({ greeting }: HomeHeaderProps) {
         <Text variant="eyebrow">Bem-vindo(a)</Text>
         <Text variant="title">{greeting}</Text>
       </Box>
-      <Pressable accessibilityRole="button" accessibilityLabel="Preferências">
+      <Pressable
+        onPress={onOpenPreferences}
+        accessibilityRole="button"
+        accessibilityLabel="Preferências"
+      >
         <Box
           width={48}
           height={48}
