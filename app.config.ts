@@ -13,7 +13,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: APP_NAME,
   slug: "fastic",
   owner: "mmdev11",
-  version: "2.0.0",
+  version: "2.1.0",
   orientation: "portrait",
   scheme: "fastic",
   platforms: ["android"],
